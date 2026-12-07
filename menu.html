@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Menu | Lilys Catering</title>
+    <link rel="stylesheet" href="css/site.css">
+    <script src="js/menu.js" defer></script>
+  </head>
+  <body class="menu-page">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-name">Lilys Catering</span>
+          <span class="brand-location">Bundaberg, Queensland</span>
+        </a>
+        <nav aria-label="Main" class="header-nav">
+          <a href="index.html">Home</a>
+          <a href="menu.html" aria-current="page">Menu</a>
+          <a href="index.html#about">About</a>
+        </nav>
+      </div>
+    </header>
+    <main id="menu" class="menu" data-menu-carousel aria-labelledby="menu-title">
+      <div class="menu-inner">
+        <div class="menu-heading">
+          <div class="menu-intro">
+            <h1 id="menu-title" class="section-title">On the menu</h1>
+            <p class="menu-lead">Select a dish to see its photo.</p>
+          </div>
+          <div hidden class="carousel-controls">
+            <button type="button" class="rotation-button" aria-controls="menu-cards">Pause rotation</button>
+            <div class="carousel-arrows">
+              <button type="button" aria-label="Previous menu item" data-step="previous" aria-controls="menu-cards" class="arrow-button">
+                <svg aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <path d="M15 6l-6 6 6 6"></path>
+                </svg>
+              </button>
+              <button type="button" aria-label="Next menu item" data-step="next" aria-controls="menu-cards" class="arrow-button">
+                <svg aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                  <path d="M9 6l6 6-6 6"></path>
+                </svg>
+              </button>
+            </div>
+          </div>
+        </div>
+        <div class="menu-viewport" id="menu-cards" tabindex="0" aria-label="Menu items" role="region">
+          <div class="menu-track">
+            <article id="gourmet-sandwiches" class="menu-card">
+              <p class="category">Sandwiches</p>
+              <h3 class="card-title"><a class="menu-item" href="assets/images/gourmet-sandwiches.jpg" data-photo-alt="Gourmet focaccia sandwiches cut in halves, filled with ham, chicken, salami, cheese, tomato and salad leaves">Gourmet sandwiches</a></h3>
+              <p class="card-description">Focaccia sandwiches with ham, chicken or salami, cheese, tomato and fresh salad.</p>
+              <p class="card-action" aria-hidden="true">View photo <span>↗</span></p>
+            </article>
+            <article id="tiered-sandwiches" class="menu-card">
+              <p class="category">Sandwiches</p>
+              <h3 class="card-title"><a class="menu-item" href="assets/images/finger-sandwiches.jpg" data-photo-alt="A box of soft white finger sandwiches with ham, cheese, tomato and rocket, topped with edible flowers">Two and three tier sandwiches</a></h3>
+              <p class="card-description">Classic finger sandwiches with ham, cheese, tomato and fresh leaves, in two or three tier sets.</p>
+              <p class="card-action" aria-hidden="true">View photo <span>↗</span></p>
+            </article>
+            <article id="antipasto-platters" class="menu-card">
+              <p class="category">Platters</p>
+              <h3 class="card-title"><a class="menu-item" href="assets/images/antipasto-platter.jpg" data-photo-alt="Close view of an antipasto platter with sliced cheese, kabana sticks, salami, strawberries, blueberries, carrot, mixed nuts, olives and edible flowers">Antipasto platters</a></h3>
+              <p class="card-description">Cheeses, cured meats, fresh fruit, dips, olives and nuts, finished with edible flowers.</p>
+              <p class="card-action" aria-hidden="true">View photo <span>↗</span></p>
+            </article>
+            <article id="fruit-platters" class="menu-card">
+              <p class="category">Platters</p>
+              <h3 class="card-title"><a class="menu-item" href="#fruit-photo" aria-describedby="fruit-photo">Fruit platters</a></h3>
+              <p class="card-description">Fresh fruit, cut and arranged to share.</p>
+              <p class="card-action" id="fruit-photo">Photo coming soon</p>
+            </article>
+            <article id="sweet-platters" class="menu-card">
+              <p class="category">Platters</p>
+              <h3 class="card-title"><a class="menu-item" href="#sweet-photo" aria-describedby="sweet-photo">Sweet platters</a></h3>
+              <p class="card-description">A selection of sweet treats for morning teas and celebrations.</p>
+              <p class="card-action" id="sweet-photo">Photo coming soon</p>
+            </article>
+            <article id="fresh-scones" class="menu-card">
+              <p class="category">Baking</p>
+              <h3 class="card-title"><a class="menu-item" href="#scone-photo" aria-describedby="scone-photo">Fresh scones</a></h3>
+              <p class="card-description">Freshly baked scones for morning and afternoon teas.</p>
+              <p class="card-action" id="scone-photo">Photo coming soon</p>
+            </article>
+          </div>
+        </div>
+      </div>
+    </main>
+    <dialog class="menu-photo-dialog" aria-labelledby="photo-title">
+      <div class="menu-photo-heading">
+        <h2 id="photo-title" class="card-title">Menu photo</h2>
+        <button type="button" class="rotation-button photo-close" autofocus>Close</button>
+      </div>
+      <div class="menu-photo-content"></div>
+    </dialog>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <p class="footer-name">Lilys Catering</p>
+            <p class="footer-tagline">Indigenous owned catering in Bundaberg, Queensland.</p>
+          </div>
+          <nav aria-label="Footer" class="footer-nav">
+            <a href="index.html" class="footer-link">Home</a>
+            <a href="menu.html" aria-current="page" class="footer-link">Menu</a>
+            <a href="index.html#about" class="footer-link">About</a>
+          </nav>
+        </div>
+        <p class="footer-legal">© 2026 Lilys Catering</p>
+      </div>
+    </footer>
+  </body>
+</html>

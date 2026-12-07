@@ -1,21 +1,21 @@
 # Lilys Catering
 
-A one-page static catering website for Bundaberg, Queensland.
+A static catering website for Bundaberg, Queensland with a homepage and a dedicated menu page.
 
 ## Preview and deploy
 
-Open `index.html` in a browser. Publish the project folder to a static host with `index.html` at its root and keep the relative paths to `css/`, `js/` and `assets/`. The site has no build step. Mulish is bundled with its licence. Playfair Display loads when Google Fonts is available, with Georgia as the offline fallback.
+Open `index.html` in your browser and use “See the menu” to open `menu.html`. Publish both HTML files at the root of the static host and keep the relative paths to `css/`, `js/` and `assets/`. No build step is needed. Mulish is bundled with its licence. Playfair Display loads when Google Fonts is available, with Georgia as the offline fallback.
 
-The menu shows one, two or three cards depending on screen width. Visitors can swipe, scroll or use the previous, next and dot buttons. With the menu viewport focused, Left and Right move one card, Home goes to the start and End goes to the last set of cards. The carousel advances manually and uses immediate scrolling for visitors who prefer reduced motion.
+## Menu
 
-## Quote enquiries
+The rotating homepage preview shows the supplied food photos and links each dish to its card on `menu.html`. The selected dish stays in view until the visitor resumes rotation.
 
-The site is missing an approved hosted form endpoint. The form at `#quote` is labelled as a preview with every field and the submit button disabled.
+Both carousels rotate while in view. Visitors can pause rotation, use the arrow buttons or swipe. With the carousel focused, Left and Right move one card and Home and End go to the first and last positions. Rotation stops during hover, keyboard focus or photo viewing, and is off when reduced motion is enabled.
 
-Once the owner approves a hosted form service and confirms the recipient, configure the service for the live domain. Set the form’s `action` to the approved HTTPS endpoint and keep `method="post"` if supported by the service. Map the five existing field names in the service if needed, remove `disabled` from the form fieldset, and update the preview notice and its `aria-describedby` reference. Use the service’s confirmed submission page or a success state that appears only after the service confirms receipt. From the deployed site, verify that a test enquiry reaches the recipient with all five fields and that a failed request shows no success message.
+On `menu.html`, selecting a dish opens its supplied photo with descriptive alt text. Fruit platters, sweet platters and fresh scones show “Photo coming soon”.
 
 ## Owner handover
 
 - Confirm what pricing, testimonials, ABN and contact details to publish.
-- Supply photos for the fruit platters, sweet platters and fresh scones if available. Replace each placeholder with the supplied photo and descriptive alt text.
-- Provide the exact approved wording or materials for any further cultural content.
+- Supply photos for the fruit platters, sweet platters and fresh scones when available.
+- Provide the exact approved wording or materials for any further cultural content. The homepage’s Taribelang Bunda wording draws on the [Taribelang Aboriginal Corporation](https://taribelang.com.au/).

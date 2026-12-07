@@ -15,10 +15,9 @@
           <span class="brand-location">Bundaberg, Queensland</span>
         </a>
         <nav aria-label="Main" class="header-nav">
-          <a href="#home">Home</a>
-          <a href="#menu">Menu</a>
+          <a href="#home" aria-current="page">Home</a>
+          <a href="menu.html">Menu</a>
           <a href="#about">About</a>
-          <a href="#quote" class="button">Get a quote</a>
         </nav>
       </div>
     </header>
@@ -30,8 +29,7 @@
             <h1 class="hero-title">Good food that brings <em class="hero-emphasis">people</em> together</h1>
             <p class="hero-summary">Platters, sandwiches and scones for workplaces, families and community events around Bundaberg.</p>
             <div class="hero-actions">
-              <a href="#quote" class="button">Get a quote</a>
-              <a href="#menu" class="button button-secondary">See the menu</a>
+              <a href="menu.html" class="button">See the menu</a>
             </div>
           </div>
           <div class="hero-media">
@@ -39,82 +37,73 @@
           </div>
         </div>
       </section>
-      <section id="menu" class="menu">
+      <section id="menu-preview" class="menu menu-preview" data-menu-carousel aria-labelledby="menu-preview-title">
         <div class="menu-inner">
           <div class="menu-heading">
-            <div class="menu-intro">
-              <h2 class="section-title">On the menu</h2>
-              <p class="menu-lead">Sandwiches, platters and fresh baking made to share.</p>
+            <h2 id="menu-preview-title" class="section-title">On the menu</h2>
+            <div hidden class="carousel-controls">
+              <button type="button" class="rotation-button" aria-controls="menu-preview-cards">Pause rotation</button>
+              <div class="carousel-arrows">
+                <button type="button" aria-label="Previous menu item" data-step="previous" aria-controls="menu-preview-cards" class="arrow-button">
+                  <svg aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <path d="M15 6l-6 6 6 6"></path>
+                  </svg>
+                </button>
+                <button type="button" aria-label="Next menu item" data-step="next" aria-controls="menu-preview-cards" class="arrow-button">
+                  <svg aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
+                    <path d="M9 6l6 6-6 6"></path>
+                  </svg>
+                </button>
+              </div>
             </div>
-            <a href="#quote" class="text-link">Get a quote →</a>
           </div>
-          <div class="menu-viewport" id="menu-cards" tabindex="0" aria-label="Menu items" role="region">
+          <div class="menu-viewport" id="menu-preview-cards" tabindex="0" aria-label="Menu preview items" role="region">
             <div class="menu-track">
               <article class="menu-card">
-                <img src="assets/images/gourmet-sandwiches.jpg" alt="Gourmet focaccia sandwiches cut in halves, filled with ham, chicken, salami, cheese, tomato and salad leaves" class="card-photo">
-                <div class="card-copy">
+                <img class="menu-preview-media" src="assets/images/gourmet-sandwiches.jpg" alt="Gourmet focaccia sandwiches cut in halves, filled with ham, chicken, salami, cheese, tomato and salad leaves" loading="lazy" decoding="async">
+                <div class="menu-preview-copy">
                   <p class="category">Sandwiches</p>
-                  <h3 class="card-title">Gourmet sandwiches</h3>
-                  <p class="card-description">Focaccia sandwiches with ham, chicken or salami, cheese, tomato and fresh salad.</p>
+                  <h3 class="card-title"><a class="menu-item" href="menu.html#gourmet-sandwiches">Gourmet sandwiches</a></h3>
                 </div>
               </article>
               <article class="menu-card">
-                <img src="assets/images/finger-sandwiches.jpg" alt="A box of soft white finger sandwiches with ham, cheese, tomato and rocket, topped with edible flowers" class="card-photo">
-                <div class="card-copy">
+                <img class="menu-preview-media" src="assets/images/finger-sandwiches.jpg" alt="A box of soft white finger sandwiches with ham, cheese, tomato and rocket, topped with edible flowers" loading="lazy" decoding="async">
+                <div class="menu-preview-copy">
                   <p class="category">Sandwiches</p>
-                  <h3 class="card-title">Two and three tier sandwiches</h3>
-                  <p class="card-description">Classic finger sandwiches with ham, cheese, tomato and fresh leaves, in two or three tier sets.</p>
+                  <h3 class="card-title"><a class="menu-item" href="menu.html#tiered-sandwiches">Two and three tier sandwiches</a></h3>
                 </div>
               </article>
               <article class="menu-card">
-                <img src="assets/images/antipasto-platter.jpg" alt="Close view of an antipasto platter with sliced cheese, kabana sticks, salami, strawberries, blueberries, carrot, mixed nuts, olives and edible flowers" class="card-photo">
-                <div class="card-copy">
+                <img class="menu-preview-media" src="assets/images/antipasto-platter.jpg" alt="Close view of an antipasto platter with sliced cheese, kabana sticks, salami, strawberries, blueberries, carrot, mixed nuts, olives and edible flowers" loading="lazy" decoding="async">
+                <div class="menu-preview-copy">
                   <p class="category">Platters</p>
-                  <h3 class="card-title">Antipasto platters</h3>
-                  <p class="card-description">Cheeses, cured meats, fresh fruit, dips, olives and nuts, finished with edible flowers.</p>
+                  <h3 class="card-title"><a class="menu-item" href="menu.html#antipasto-platters">Antipasto platters</a></h3>
                 </div>
               </article>
               <article class="menu-card">
-                <div class="fruit-placeholder">Photo coming soon</div>
-                <div class="card-copy">
+                <p class="menu-preview-media menu-preview-placeholder">Photo coming soon</p>
+                <div class="menu-preview-copy">
                   <p class="category">Platters</p>
-                  <h3 class="card-title">Fruit platters</h3>
-                  <p class="card-description">Fresh fruit, cut and arranged to share.</p>
+                  <h3 class="card-title"><a class="menu-item" href="menu.html#fruit-platters">Fruit platters</a></h3>
                 </div>
               </article>
               <article class="menu-card">
-                <div class="sweet-placeholder">Photo coming soon</div>
-                <div class="card-copy">
+                <p class="menu-preview-media menu-preview-placeholder">Photo coming soon</p>
+                <div class="menu-preview-copy">
                   <p class="category">Platters</p>
-                  <h3 class="card-title">Sweet platters</h3>
-                  <p class="card-description">A selection of sweet treats for morning teas and celebrations.</p>
+                  <h3 class="card-title"><a class="menu-item" href="menu.html#sweet-platters">Sweet platters</a></h3>
                 </div>
               </article>
               <article class="menu-card">
-                <div class="scone-placeholder">Photo coming soon</div>
-                <div class="card-copy">
+                <p class="menu-preview-media menu-preview-placeholder">Photo coming soon</p>
+                <div class="menu-preview-copy">
                   <p class="category">Baking</p>
-                  <h3 class="card-title">Fresh scones</h3>
-                  <p class="card-description">Freshly baked scones for morning and afternoon teas.</p>
+                  <h3 class="card-title"><a class="menu-item" href="menu.html#fresh-scones">Fresh scones</a></h3>
                 </div>
               </article>
             </div>
           </div>
-          <div hidden="" class="carousel-controls">
-            <div class="menu-dots"></div>
-            <div class="carousel-arrows">
-              <button type="button" aria-label="Previous menu items" data-step="previous" aria-controls="menu-cards" class="arrow-button">
-                <svg aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                  <path d="M15 6l-6 6 6 6"></path>
-                </svg>
-              </button>
-              <button type="button" aria-label="Next menu items" data-step="next" aria-controls="menu-cards" class="arrow-button">
-                <svg aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                  <path d="M9 6l6 6-6 6"></path>
-                </svg>
-              </button>
-            </div>
-          </div>
+          <a href="menu.html" class="full-menu-link">View full menu <span aria-hidden="true">→</span></a>
         </div>
       </section>
       <section id="about" class="about">
@@ -122,6 +111,7 @@
           <div class="about-intro">
             <h2 class="section-title">Grounded in community</h2>
             <p class="about-summary">We are a Bundaberg catering business, Indigenous owned and run. We cook for workplaces, families and community events, and we care about the people we feed.</p>
+            <p class="about-summary">The <strong>Taribelang Bunda</strong> people are Traditional Custodians in the Bundaberg region, with an ongoing connection to Country and culture.</p>
           </div>
           <div id="values" class="values">
             <div class="value">
@@ -143,41 +133,6 @@
           </div>
         </div>
       </section>
-      <section id="quote" class="quote" aria-labelledby="quote-title">
-        <div class="quote-inner">
-          <div class="quote-intro">
-            <h2 id="quote-title" class="section-title">Quote enquiries</h2>
-            <p id="quote-preview" class="quote-preview">Form preview. Online enquiries aren’t available yet.</p>
-          </div>
-          <form class="quote-form" aria-labelledby="quote-title" aria-describedby="quote-preview" method="post">
-            <fieldset disabled aria-label="Enquiry details">
-              <div class="form-fields">
-                <label>
-                  Name
-                  <input type="text" name="name" autocomplete="name" required>
-                </label>
-                <label>
-                  Email
-                  <input type="email" name="email" autocomplete="email" required>
-                </label>
-                <label>
-                  Event date
-                  <input type="date" name="event_date" required>
-                </label>
-                <label>
-                  Guest count
-                  <input type="number" name="guest_count" min="1" step="1" required>
-                </label>
-                <label class="form-wide">
-                  Catering needs
-                  <textarea name="catering_needs" rows="4" required></textarea>
-                </label>
-              </div>
-              <button class="button" type="submit">Send enquiry</button>
-            </fieldset>
-          </form>
-        </div>
-      </section>
     </main>
     <footer class="site-footer">
       <div class="footer-inner">
@@ -187,10 +142,9 @@
             <p class="footer-tagline">Indigenous owned catering in Bundaberg, Queensland.</p>
           </div>
           <nav aria-label="Footer" class="footer-nav">
-            <a href="#home" class="footer-link">Home</a>
-            <a href="#menu" class="footer-link">Menu</a>
+            <a href="#home" class="footer-link" aria-current="page">Home</a>
+            <a href="menu.html" class="footer-link">Menu</a>
             <a href="#about" class="footer-link">About</a>
-            <a href="#quote" class="footer-link">Get a quote</a>
           </nav>
         </div>
         <p class="footer-legal">© 2026 Lilys Catering</p>
