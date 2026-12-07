@@ -1,10 +1,10 @@
 # Lilys Catering
 
-A static catering website for Bundaberg, Queensland with a homepage and a dedicated menu page.
+A static catering website for Bundaberg, Queensland with homepage, menu, About and quote pages.
 
 ## Preview and deploy
 
-Open `index.html` in your browser and use “See the menu” to open `menu.html`. Publish both HTML files at the root of the static host and keep the relative paths to `css/`, `js/` and `assets/`. No build step is needed. Mulish is bundled with its licence. Playfair Display loads when Google Fonts is available, with Georgia as the offline fallback.
+Open `index.html` in your browser. Publish all four HTML files at the root of the static host and keep the relative paths to `css/`, `js/` and `assets/`. No build step is needed. Mulish is bundled with its licence. Playfair Display loads when Google Fonts is available, with Georgia as the offline fallback.
 
 ## Menu
 
@@ -14,7 +14,9 @@ The homepage carousel rotates while in view. Visitors can pause rotation, use th
 
 On `menu.html`, selecting a dish opens its supplied photo with descriptive alt text. Fruit platters, sweet platters and fresh scones show “Photo coming soon”.
 
-“Enquire about catering” is disabled pending an approved enquiry URL, email address or phone number.
+## Quote requests
+
+`quote.html` contains a form preview with submission disabled. Once the owner approves a hosted form endpoint and confirms the recipient, set the form’s `action` to the approved HTTPS URL, verify the five field names with the provider, and remove the fieldset’s `disabled` attribute. Remove the preview notice and its `aria-describedby` reference. Use the provider’s confirmed submission response and verify delivery from the deployed site.
 
 ## Owner handover
 

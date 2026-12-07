@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en-AU">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Get a quote | Lilys Catering</title>
+    <link rel="stylesheet" href="css/site.css">
+  </head>
+  <body class="quote-page">
+    <header class="site-header">
+      <div class="header-inner">
+        <a href="index.html" class="brand">
+          <span class="brand-name">Lilys Catering</span>
+          <span class="brand-location">Bundaberg, Queensland</span>
+        </a>
+        <nav aria-label="Main" class="header-nav">
+          <a href="index.html">Home</a>
+          <a href="menu.html">Menu</a>
+          <a href="about.html">About</a>
+          <a href="quote.html" class="button nav-quote" aria-current="page">Get a quote</a>
+        </nav>
+      </div>
+    </header>
+    <main class="quote-main" aria-labelledby="quote-title">
+      <div class="quote-inner">
+        <div class="quote-intro">
+          <h1 id="quote-title" class="section-title">Get a quote now</h1>
+          <p>Tell us when you’re getting together, how many people are coming and what you’d like on the table.</p>
+          <a href="menu.html" class="full-menu-link">View full menu <span aria-hidden="true">→</span></a>
+        </div>
+        <form class="quote-form" method="post" aria-labelledby="quote-form-title" aria-describedby="quote-status">
+          <h2 id="quote-form-title" class="card-title">Your event details</h2>
+          <p id="quote-status" class="quote-status">Form preview. Online quote requests aren’t available yet.</p>
+          <fieldset disabled>
+            <div class="quote-fields">
+              <label for="quote-name">Name
+                <input id="quote-name" name="name" autocomplete="name" required>
+              </label>
+              <label for="quote-email">Email
+                <input id="quote-email" name="email" type="email" autocomplete="email" required>
+              </label>
+              <label for="quote-date">Event date
+                <input id="quote-date" name="event_date" type="date" required>
+              </label>
+              <label for="quote-guests">Guest count
+                <input id="quote-guests" name="guest_count" type="number" inputmode="numeric" min="1" step="1" required>
+              </label>
+              <label class="quote-needs" for="quote-needs">Catering needs
+                <textarea id="quote-needs" name="catering_needs" rows="4" required></textarea>
+              </label>
+            </div>
+            <button type="submit" class="button">Send enquiry</button>
+          </fieldset>
+        </form>
+      </div>
+    </main>
+    <footer class="site-footer">
+      <div class="footer-inner">
+        <div class="footer-top">
+          <div class="footer-brand">
+            <p class="footer-name">Lilys Catering</p>
+            <p class="footer-tagline">Indigenous owned catering in Bundaberg, Queensland.</p>
+          </div>
+          <nav aria-label="Footer" class="footer-nav">
+            <a href="index.html" class="footer-link">Home</a>
+            <a href="menu.html" class="footer-link">Menu</a>
+            <a href="about.html" class="footer-link">About</a>
+            <a href="quote.html" class="footer-link" aria-current="page">Get a quote</a>
+          </nav>
+        </div>
+        <p class="footer-legal">© 2026 Lilys Catering</p>
+      </div>
+    </footer>
+  </body>
+</html>
