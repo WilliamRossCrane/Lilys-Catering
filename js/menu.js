@@ -5,30 +5,6 @@ const cards = Array.from(track.children);
 const controls = menu.querySelector('.carousel-controls');
 const rotationButton = controls.querySelector('.rotation-button');
 const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-const photoDialog = document.querySelector('.menu-photo-dialog');
-const photoTitle = photoDialog?.querySelector('#photo-title');
-const photoContent = photoDialog?.querySelector('.menu-photo-content');
-
-function openPhoto(event, link) {
-  if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-  event.preventDefault();
-  photoTitle.textContent = link.textContent;
-
-  if (link.dataset.photoAlt) {
-    const image = new Image();
-    image.alt = link.dataset.photoAlt;
-    image.src = link.href;
-    photoContent.replaceChildren(image);
-  } else {
-    const placeholder = document.createElement('p');
-    placeholder.className = 'photo-placeholder';
-    placeholder.textContent = document.querySelector(link.hash).textContent;
-    photoContent.replaceChildren(placeholder);
-  }
-
-  photoDialog.showModal();
-  updatePlayback();
-}
 
 // Repeat enough cards to fill the widest viewport as the track wraps.
 const repeatedCards = cards.slice(0, 3).map((card) => {
@@ -40,10 +16,7 @@ const repeatedCards = cards.slice(0, 3).map((card) => {
   link.removeAttribute('href');
   link.removeAttribute('aria-describedby');
   repeat.querySelector('[id]')?.removeAttribute('id');
-  repeat.addEventListener('click', (event) => {
-    if (photoDialog) openPhoto(event, originalLink);
-    else originalLink.click();
-  });
+  repeat.addEventListener('click', () => originalLink.click());
   return repeat;
 });
 track.append(...repeatedCards);
@@ -68,7 +41,7 @@ function rotate(time) {
 
 function updatePlayback() {
   const canPlay = inView && loopDistance > 0 && !paused && !mouseOver &&
-    !document.hidden && !photoDialog?.open && !viewport.matches(':focus-within');
+    !document.hidden && !viewport.matches(':focus-within');
 
   if (canPlay && !frame) {
     position = viewport.scrollLeft;
@@ -157,26 +130,8 @@ viewport.addEventListener('focusout', () => queueMicrotask(updatePlayback));
 document.addEventListener('visibilitychange', updatePlayback);
 reducedMotion.addEventListener('change', applyMotionPreference);
 
-function showLinkedDish() {
-  const index = cards.findIndex((card) => card.id && '#' + card.id === location.hash);
-  if (index === -1) return;
-  setPaused(true);
-  goTo(Math.min(index, lastIndex()));
-}
-
 controls.hidden = false;
 applyMotionPreference();
-if (photoDialog) {
-  cards.forEach((card) => {
-    const link = card.querySelector('.menu-item');
-    link.setAttribute('aria-haspopup', 'dialog');
-    link.addEventListener('click', (event) => openPhoto(event, link));
-  });
-  photoDialog.querySelector('.photo-close').addEventListener('click', () => photoDialog.close());
-  photoDialog.addEventListener('close', updatePlayback);
-  window.addEventListener('hashchange', showLinkedDish);
-  showLinkedDish();
-}
 new ResizeObserver(measureTrack).observe(viewport);
 new IntersectionObserver(([entry]) => {
   inView = entry.isIntersecting;

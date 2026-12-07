@@ -8,11 +8,13 @@ Open `index.html` in your browser and use “See the menu” to open `menu.html`
 
 ## Menu
 
-The rotating homepage preview shows the supplied food photos and links each dish to its card on `menu.html`. The selected dish stays in view until the visitor resumes rotation.
+The rotating homepage preview shows the supplied food photos and links each dish to its position in the category grid on `menu.html`.
 
-Both carousels rotate while in view. Visitors can pause rotation, use the arrow buttons or swipe. With the carousel focused, Left and Right move one card and Home and End go to the first and last positions. Rotation stops during hover, keyboard focus or photo viewing, and is off when reduced motion is enabled.
+The homepage carousel rotates while in view. Visitors can pause rotation, use the arrow buttons or swipe. With the carousel focused, Left and Right move one card and Home and End go to the first and last positions. Rotation stops during hover or keyboard focus, and is off when reduced motion is enabled.
 
 On `menu.html`, selecting a dish opens its supplied photo with descriptive alt text. Fruit platters, sweet platters and fresh scones show “Photo coming soon”.
+
+“Enquire about catering” is disabled pending an approved enquiry URL, email address or phone number.
 
 ## Owner handover
 
