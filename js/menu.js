@@ -10,17 +10,17 @@ function visibleCount() {
 }
 
 function cardSpacing() {
-  return cards.length > 1 ? cards[1].offsetLeft - cards[0].offsetLeft : viewport.clientWidth;
+  return cards[1].getBoundingClientRect().left - cards[0].getBoundingClientRect().left;
 }
 
 function currentIndex() {
   return Math.min(dots.childElementCount - 1, Math.round(viewport.scrollLeft / cardSpacing()));
 }
 
-function goTo(index) {
+function goTo(index, behavior = reducedMotion.matches ? 'instant' : 'smooth') {
   viewport.scrollTo({
     left: index * cardSpacing(),
-    behavior: reducedMotion.matches ? 'instant' : 'smooth'
+    behavior
   });
 }
 
@@ -45,7 +45,8 @@ function updateControls() {
       const dot = document.createElement('button');
       dot.type = 'button';
       dot.setAttribute('aria-controls', viewport.id);
-      dot.setAttribute('aria-label', 'Show menu items starting with ' + cards[index].querySelector('h3').textContent);
+      const title = cards[index].querySelector('h3').textContent;
+      dot.setAttribute('aria-label', 'Show menu items starting with ' + title);
       dot.addEventListener('click', () => goTo(index));
       dots.append(dot);
     }
@@ -55,12 +56,19 @@ function updateControls() {
 
 controls.querySelector('[data-step="previous"]').addEventListener('click', () => step(-1));
 controls.querySelector('[data-step="next"]').addEventListener('click', () => step(1));
+viewport.addEventListener('keydown', (event) => {
+  const lastIndex = dots.childElementCount - 1;
+  let index = currentIndex();
+  switch (event.key) {
+    case 'ArrowLeft': index = Math.max(0, index - 1); break;
+    case 'ArrowRight': index = Math.min(lastIndex, index + 1); break;
+    case 'Home': index = 0; break;
+    case 'End': index = lastIndex; break;
+    default: return;
+  }
+  event.preventDefault();
+  goTo(index, 'instant');
+});
 viewport.addEventListener('scroll', updateIndicator, { passive: true });
 updateControls();
 new ResizeObserver(updateControls).observe(viewport);
-
-window.setInterval(() => {
-  if (!document.hidden && !reducedMotion.matches && !menu.matches(':hover, :focus-within')) {
-    step(1);
-  }
-}, 4000);

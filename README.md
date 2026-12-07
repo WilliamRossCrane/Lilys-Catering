@@ -1,24 +1,21 @@
-# Bundaberg Catering
+# Lilys Catering
 
-A static homepage for an Indigenous-owned catering business in Bundaberg, Queensland. It includes the original food photography, six menu items and the community values section from the supplied design.
+A one-page static catering website for Bundaberg, Queensland.
 
-## Preview
+## Preview and deploy
 
-Open `index.html` in a browser. The site uses plain HTML, CSS and JavaScript and requires no build step.
+Open `index.html` in a browser. Publish the project folder to a static host with `index.html` at its root and keep the relative paths to `css/`, `js/` and `assets/`. The site has no build step. Mulish is bundled with its licence. Playfair Display loads when Google Fonts is available, with Georgia as the offline fallback.
 
-## Customise
+The menu shows one, two or three cards depending on screen width. Visitors can swipe, scroll or use the previous, next and dot buttons. With the menu viewport focused, Left and Right move one card, Home goes to the start and End goes to the last set of cards. The carousel advances manually and uses immediate scrolling for visitors who prefer reduced motion.
 
-- Edit `index.html` to replace `[YOUR BUSINESS NAME]`, `[ABN]` and `[Booking email or phone number]`. The quote buttons lead to the booking details in the footer. Link the real address or number there before publishing.
-- Update the six menu cards in `index.html`. The fruit platter, sweet platter and scone cards have photo placeholders. Put new photos in `assets/images/` and add descriptive alt text.
-- Edit `css/site.css` for colours, spacing and responsive layouts. Mulish is bundled with its licence. Playfair Display loads from Google Fonts when available, with Georgia as the offline fallback.
-- Edit `js/menu.js` for carousel controls and the four-second rotation. The menu shows one, two or three cards depending on screen width and supports manual scrolling.
+## Quote enquiries
 
-## First commit
+The site is missing an approved hosted form endpoint. The form at `#quote` is labelled as a preview with every field and the submit button disabled.
 
-Run these commands from the extracted project folder.
+Once the owner approves a hosted form service and confirms the recipient, configure the service for the live domain. Set the form’s `action` to the approved HTTPS endpoint and keep `method="post"` if supported by the service. Map the five existing field names in the service if needed, remove `disabled` from the form fieldset, and update the preview notice and its `aria-describedby` reference. Use the service’s confirmed submission page or a success state that appears only after the service confirms receipt. From the deployed site, verify that a test enquiry reaches the recipient with all five fields and that a failed request shows no success message.
 
-```sh
-git init -b main
-git add .
-git commit -m "feat: add Bundaberg catering homepage template"
-```
+## Owner handover
+
+- Confirm what pricing, testimonials, ABN and contact details to publish.
+- Supply photos for the fruit platters, sweet platters and fresh scones if available. Replace each placeholder with the supplied photo and descriptive alt text.
+- Provide the exact approved wording or materials for any further cultural content.
