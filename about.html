@@ -3,54 +3,106 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>About Lilys Catering | Bundaberg</title>
+    <title>About Lily’s Catering | Bundaberg</title>
     <link rel="stylesheet" href="css/site.css">
+    <script src="js/welcome.js" defer></script>
   </head>
   <body class="about-page">
     <header class="site-header">
       <div class="header-inner">
         <a href="index.html" class="brand">
-          <span class="brand-name">Lilys Catering</span>
+          <span class="brand-name">Lily’s Catering</span>
           <span class="brand-location">Bundaberg, Queensland</span>
         </a>
         <nav aria-label="Main" class="header-nav">
-          <a href="index.html">Home</a>
-          <a href="menu.html">Menu</a>
-          <a href="about.html" aria-current="page">About</a>
+          <a href="index.html">Home</a><a href="menu.html">Menu</a><a href="about.html" aria-current="page">About</a>
           <a href="quote.html" class="button nav-quote">Get a quote</a>
         </nav>
       </div>
     </header>
-    <main class="about-story" aria-labelledby="about-page-title">
-      <div class="about-inner">
-        <div>
-          <h1 id="about-page-title" class="section-title">About Lilys Catering</h1>
-          <p class="about-summary">Lilys Catering is proudly Indigenous owned and run, right here in Bundaberg.</p>
-          <p class="about-summary">We cook for family celebrations, workplace lunches and community gatherings. Whatever brings you together, we’ll take care of the food.</p>
-          <div class="about-story-actions">
-            <a class="button" href="quote.html">Get a quote</a>
-            <a class="full-menu-link" href="menu.html">See the menu <span aria-hidden="true">→</span></a>
+    <main aria-labelledby="about-page-title">
+      <header class="page-banner">
+        <div class="page-inner">
+          <p class="eyebrow">100% Indigenous owned</p>
+          <h1 id="about-page-title" class="section-title">About Lily’s Catering</h1>
+          <p class="lead">Quality food, beautiful presentation and friendly service, right here in Bundaberg.</p>
+        </div>
+      </header>
+      <div class="page-inner about-grid">
+        <div class="about-copy">
+          <p class="about-greeting">My name is Hilary Little, and I am a proud Taribelang Bunda and Djakunda woman.</p>
+          <p>My passion for food has been a big part of my journey. I take great pride in my work and in being able to share my knowledge, skills and experience with others.</p>
+          <p>With 15 years of experience as a chef and an established background in catering, I bring knowledge, skill and a genuine passion for creating quality food. I believe good food is about more than just what’s on the plate. It’s about bringing people together, making people feel welcome and being part of special moments and occasions.</p>
+          <p>As a 100% Indigenous-owned catering business, I provide catering for all types of events and occasions, from corporate functions to private celebrations and family gatherings. My focus is on quality food, presentation and friendly service.</p>
+          <p>With food prepared, packaged and ready for pick-up or delivery, I make catering convenient without compromising on quality.</p>
+        </div>
+        <aside class="about-aside" aria-label="Lily’s Catering at a glance">
+          <img class="about-photo" src="assets/images/gourmet-sandwiches.jpg" alt="Gourmet focaccia sandwiches cut in halves, filled with ham, chicken, salami, cheese, tomato and salad leaves">
+          <div class="fact-card">
+            <h2>At a glance</h2>
+            <ul class="fact-list" role="list">
+              <li><strong>15</strong><span>years of experience as a chef</span></li>
+              <li><strong>100%</strong><span>Indigenous owned and run</span></li>
+              <li><strong>Ready</strong><span>prepared, packaged and ready for pick-up or delivery</span></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+      <section class="occasions" aria-labelledby="occasions-title">
+        <div class="page-inner occasions-inner">
+          <p class="eyebrow">Every kind of event</p>
+          <h2 id="occasions-title" class="section-title">Catering for all types of occasions</h2>
+          <ul class="occasion-grid" role="list">
+            <li><h3>Corporate functions</h3><p>Workplace lunches, meetings and morning teas.</p></li>
+            <li><h3>Private celebrations</h3><p>Birthdays and special moments, with food that looks as good as it tastes.</p></li>
+            <li><h3>Family gatherings</h3><p>Platters and treats to share around the table.</p></li>
+          </ul>
+        </div>
+      </section>
+      <section class="cta-band" aria-labelledby="cta-title">
+        <div class="page-inner cta-inner">
+          <div>
+            <h2 id="cta-title" class="section-title">Ready to plan your event?</h2>
+            <p>Tell us when you’re getting together and what you’d like on the table.</p>
+          </div>
+          <div class="cta-actions">
+            <a href="quote.html" class="button button-light">Get a quote</a>
+            <a href="menu.html" class="button button-outline-light">See the menu</a>
           </div>
         </div>
-        <img class="about-illustration" src="assets/images/kitchen-illustration.png" width="768" height="512" alt="" decoding="async">
-      </div>
+      </section>
     </main>
     <footer class="site-footer">
       <div class="footer-inner">
         <div class="footer-top">
           <div class="footer-brand">
-            <p class="footer-name">Lilys Catering</p>
+            <p class="footer-name">Lily’s Catering</p>
             <p class="footer-tagline">Indigenous owned catering in Bundaberg, Queensland.</p>
+            <p class="footer-badge">Indigenous owned</p>
           </div>
-          <nav aria-label="Footer" class="footer-nav">
-            <a href="index.html" class="footer-link">Home</a>
-            <a href="menu.html" class="footer-link">Menu</a>
-            <a href="about.html" class="footer-link" aria-current="page">About</a>
-            <a href="quote.html" class="footer-link">Get a quote</a>
-          </nav>
+          <div class="footer-contact">
+            <h2 class="footer-heading">Get in touch</h2>
+            <p>Catering for Bundaberg and surrounds, ready for pick-up or delivery.</p>
+            <!-- Add the approved phone number and email address here once confirmed. -->
+            <a href="quote.html" class="button button-light">Get a quote</a>
+          </div>
         </div>
-        <p class="footer-legal">© 2026 Lilys Catering</p>
+        <nav aria-label="Footer" class="footer-nav">
+          <a href="index.html">Home</a>
+          <a href="menu.html">Menu</a>
+          <a href="about.html" aria-current="page">About</a>
+          <a href="quote.html">Get a quote</a>
+        </nav>
+        <p class="footer-legal">© 2026 Lily’s Catering</p>
+        <section class="ack-panel" aria-labelledby="ack-title">
+          <svg class="ack-mark" aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="22" cy="22" r="6"/><path d="M22 4v6M22 34v6M4 22h6M34 22h6M9.3 9.3l4.2 4.2M30.5 30.5l4.2 4.2M9.3 34.7l4.2-4.2M30.5 13.5l4.2-4.2"/></svg>
+          <div>
+            <h2 class="ack-heading" id="ack-title">Acknowledgement</h2>
+            <p class="ack-text">I acknowledge and pay my respects to all First Nations peoples, their heritage and ongoing cultural connections, to Elders past and present, and to emerging Community Leaders.</p>
+          </div>
+        </section>
       </div>
     </footer>
+    <div class="mobile-quote-bar"><a href="quote.html" class="button">Get a quote</a></div>
   </body>
 </html>

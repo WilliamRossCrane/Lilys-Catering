@@ -3,21 +3,20 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Lilys Catering | Bundaberg</title>
+    <title>Lily’s Catering | Bundaberg</title>
     <link rel="stylesheet" href="css/site.css">
+    <script src="js/welcome.js" defer></script>
     <script src="js/menu.js" defer></script>
   </head>
-  <body id="home">
+  <body class="home-page">
     <header class="site-header">
       <div class="header-inner">
-        <a href="#home" class="brand">
-          <span class="brand-name">Lilys Catering</span>
+        <a href="index.html" class="brand">
+          <span class="brand-name">Lily’s Catering</span>
           <span class="brand-location">Bundaberg, Queensland</span>
         </a>
         <nav aria-label="Main" class="header-nav">
-          <a href="#home" aria-current="page">Home</a>
-          <a href="menu.html">Menu</a>
-          <a href="about.html">About</a>
+          <a href="index.html" aria-current="page">Home</a><a href="menu.html">Menu</a><a href="about.html">About</a>
           <a href="quote.html" class="button nav-quote">Get a quote</a>
         </nav>
       </div>
@@ -30,13 +29,22 @@
             <h1 class="hero-title">Good food that brings <em class="hero-emphasis">people</em> together</h1>
             <p class="hero-summary">Platters, sandwiches and scones for workplaces, families and community events around Bundaberg.</p>
             <div class="hero-actions">
-              <a href="quote.html" class="button">Get a quote now</a>
-              <a href="menu.html" class="button button-secondary">See the menu</a>
+              <a href="quote.html" class="button button-light">Get a quote now</a>
+              <a href="menu.html" class="button button-outline-light">See the menu</a>
             </div>
           </div>
           <div class="hero-media">
             <img src="assets/images/antipasto-box.jpg" alt="An antipasto platter in a box with sliced cheese, cubed cheese, cured meats, green grapes, strawberries, carrot sticks, cucumber, dips and edible flowers" class="hero-photo">
           </div>
+        </div>
+      </section>
+      <section class="highlights" aria-label="Why Lily’s Catering">
+        <div class="page-inner">
+          <ul class="highlight-list">
+            <li><span class="highlight-value">15 years</span><span class="highlight-label">as a chef, with an established background in catering</span></li>
+            <li><span class="highlight-value">100%</span><span class="highlight-label">Indigenous owned and run in Bundaberg</span></li>
+            <li><span class="highlight-value">Ready to go</span><span class="highlight-label">prepared and packaged for pick-up or delivery</span></li>
+          </ul>
         </div>
       </section>
       <section id="menu-preview" class="menu menu-preview" data-menu-carousel aria-labelledby="menu-preview-title">
@@ -46,16 +54,8 @@
             <div hidden class="carousel-controls">
               <button type="button" class="rotation-button" aria-controls="menu-preview-cards">Pause rotation</button>
               <div class="carousel-arrows">
-                <button type="button" aria-label="Previous menu item" data-step="previous" aria-controls="menu-preview-cards" class="arrow-button">
-                  <svg aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                    <path d="M15 6l-6 6 6 6"></path>
-                  </svg>
-                </button>
-                <button type="button" aria-label="Next menu item" data-step="next" aria-controls="menu-preview-cards" class="arrow-button">
-                  <svg aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24">
-                    <path d="M9 6l6 6-6 6"></path>
-                  </svg>
-                </button>
+                <button type="button" aria-label="Previous menu item" data-step="previous" aria-controls="menu-preview-cards" class="arrow-button"><svg aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg></button>
+                <button type="button" aria-label="Next menu item" data-step="next" aria-controls="menu-preview-cards" class="arrow-button"><svg aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></button>
               </div>
             </div>
           </div>
@@ -111,14 +111,22 @@
           </div>
         </div>
       </section>
-      <section id="about" class="about" aria-labelledby="about-title">
-        <div class="about-inner">
-          <div>
-            <h2 id="about-title" class="section-title">Around our table</h2>
-            <p class="about-summary">Lilys Catering is proudly Indigenous owned and run in Bundaberg. We make platters, sandwiches and scones for family celebrations, workplace lunches and community gatherings.</p>
-            <a class="about-link" href="about.html">About Lilys Catering <span aria-hidden="true">→</span></a>
+      <section id="about" class="story" aria-labelledby="about-title">
+        <div class="page-inner story-inner">
+          <div class="story-photos" aria-hidden="true">
+            <img class="story-photo-main" src="assets/images/antipasto-platter.jpg" alt="" loading="lazy" decoding="async">
+            <img class="story-photo-small" src="assets/images/finger-sandwiches.jpg" alt="" loading="lazy" decoding="async">
           </div>
-          <img class="about-signoff-card" src="assets/images/sandwich-platter.svg" width="480" height="300" alt="" aria-hidden="true" loading="lazy" decoding="async">
+          <div class="story-copy">
+            <p class="eyebrow">Meet Hilary</p>
+            <h2 id="about-title" class="section-title">Good food is about more than what’s on the plate</h2>
+            <p>Hilary Little is a proud Taribelang Bunda and Djakunda woman with 15 years of experience as a chef. She started Lily’s Catering to bring people together, make them feel welcome and be part of special moments.</p>
+            <p class="diet-note"><span><strong>Gluten free and vegan available.</strong> Just let us know when you ask for a quote.</span></p>
+            <div class="story-actions">
+              <a class="button" href="about.html">About Lily’s Catering</a>
+              <a class="full-menu-link" href="quote.html">Get a quote <span aria-hidden="true">→</span></a>
+            </div>
+          </div>
         </div>
       </section>
     </main>
@@ -126,18 +134,33 @@
       <div class="footer-inner">
         <div class="footer-top">
           <div class="footer-brand">
-            <p class="footer-name">Lilys Catering</p>
+            <p class="footer-name">Lily’s Catering</p>
             <p class="footer-tagline">Indigenous owned catering in Bundaberg, Queensland.</p>
+            <p class="footer-badge">Indigenous owned</p>
           </div>
-          <nav aria-label="Footer" class="footer-nav">
-            <a href="#home" class="footer-link" aria-current="page">Home</a>
-            <a href="menu.html" class="footer-link">Menu</a>
-            <a href="about.html" class="footer-link">About</a>
-            <a href="quote.html" class="footer-link">Get a quote</a>
-          </nav>
+          <div class="footer-contact">
+            <h2 class="footer-heading">Get in touch</h2>
+            <p>Catering for Bundaberg and surrounds, ready for pick-up or delivery.</p>
+            <!-- Add the approved phone number and email address here once confirmed. -->
+            <a href="quote.html" class="button button-light">Get a quote</a>
+          </div>
         </div>
-        <p class="footer-legal">© 2026 Lilys Catering</p>
+        <nav aria-label="Footer" class="footer-nav">
+          <a href="index.html" aria-current="page">Home</a>
+          <a href="menu.html">Menu</a>
+          <a href="about.html">About</a>
+          <a href="quote.html">Get a quote</a>
+        </nav>
+        <p class="footer-legal">© 2026 Lily’s Catering</p>
+        <section class="ack-panel" aria-labelledby="ack-title">
+          <svg class="ack-mark" aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="22" cy="22" r="6"/><path d="M22 4v6M22 34v6M4 22h6M34 22h6M9.3 9.3l4.2 4.2M30.5 30.5l4.2 4.2M9.3 34.7l4.2-4.2M30.5 13.5l4.2-4.2"/></svg>
+          <div>
+            <h2 class="ack-heading" id="ack-title">Acknowledgement</h2>
+            <p class="ack-text">I acknowledge and pay my respects to all First Nations peoples, their heritage and ongoing cultural connections, to Elders past and present, and to emerging Community Leaders.</p>
+          </div>
+        </section>
       </div>
     </footer>
+    <div class="mobile-quote-bar"><a href="quote.html" class="button">Get a quote</a></div>
   </body>
 </html>

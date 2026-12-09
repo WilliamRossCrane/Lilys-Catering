@@ -3,29 +3,39 @@
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>Get a quote | Lilys Catering</title>
+    <title>Get a quote | Lily’s Catering</title>
     <link rel="stylesheet" href="css/site.css">
+    <script src="js/welcome.js" defer></script>
   </head>
   <body class="quote-page">
     <header class="site-header">
       <div class="header-inner">
         <a href="index.html" class="brand">
-          <span class="brand-name">Lilys Catering</span>
+          <span class="brand-name">Lily’s Catering</span>
           <span class="brand-location">Bundaberg, Queensland</span>
         </a>
         <nav aria-label="Main" class="header-nav">
-          <a href="index.html">Home</a>
-          <a href="menu.html">Menu</a>
-          <a href="about.html">About</a>
+          <a href="index.html">Home</a><a href="menu.html">Menu</a><a href="about.html">About</a>
           <a href="quote.html" class="button nav-quote" aria-current="page">Get a quote</a>
         </nav>
       </div>
     </header>
     <main class="quote-main" aria-labelledby="quote-title">
-      <div class="quote-inner">
-        <div class="quote-intro">
+      <header class="page-banner">
+        <div class="page-inner">
+          <p class="eyebrow">Catering quotes</p>
           <h1 id="quote-title" class="section-title">Get a quote now</h1>
-          <p>Tell us when you’re getting together, how many people are coming and what you’d like on the table.</p>
+          <p class="lead">Tell us when you’re getting together, how many people are coming and what you’d like on the table.</p>
+        </div>
+      </header>
+      <div class="page-inner quote-grid">
+        <div class="quote-aside">
+          <h2>What to tell us</h2>
+          <ol class="steps" role="list">
+            <li><span class="step-number" aria-hidden="true">01</span><div><h3>Your event</h3><p>The occasion and the date.</p></div></li>
+            <li><span class="step-number" aria-hidden="true">02</span><div><h3>Your guests</h3><p>Roughly how many people are coming.</p></div></li>
+            <li><span class="step-number" aria-hidden="true">03</span><div><h3>Your menu</h3><p>The dishes you like, pick-up or delivery, and any dietary needs such as gluten free or vegan.</p></div></li>
+          </ol>
           <a href="menu.html" class="full-menu-link">View full menu <span aria-hidden="true">→</span></a>
         </div>
         <form class="quote-form" method="post" aria-labelledby="quote-form-title" aria-describedby="quote-status">
@@ -46,7 +56,7 @@
                 <input id="quote-guests" name="guest_count" type="number" inputmode="numeric" min="1" step="1" required>
               </label>
               <label class="quote-needs" for="quote-needs">Catering needs
-                <textarea id="quote-needs" name="catering_needs" rows="4" required></textarea>
+                <textarea id="quote-needs" name="catering_needs" rows="5" required placeholder="Dishes you like, pick-up or delivery, dietary needs (gluten free, vegan)"></textarea>
               </label>
             </div>
             <button type="submit" class="button">Send enquiry</button>
@@ -58,18 +68,33 @@
       <div class="footer-inner">
         <div class="footer-top">
           <div class="footer-brand">
-            <p class="footer-name">Lilys Catering</p>
+            <p class="footer-name">Lily’s Catering</p>
             <p class="footer-tagline">Indigenous owned catering in Bundaberg, Queensland.</p>
+            <p class="footer-badge">Indigenous owned</p>
           </div>
-          <nav aria-label="Footer" class="footer-nav">
-            <a href="index.html" class="footer-link">Home</a>
-            <a href="menu.html" class="footer-link">Menu</a>
-            <a href="about.html" class="footer-link">About</a>
-            <a href="quote.html" class="footer-link" aria-current="page">Get a quote</a>
-          </nav>
+          <div class="footer-contact">
+            <h2 class="footer-heading">Get in touch</h2>
+            <p>Catering for Bundaberg and surrounds, ready for pick-up or delivery.</p>
+            <!-- Add the approved phone number and email address here once confirmed. -->
+            <a href="quote.html" class="button button-light">Get a quote</a>
+          </div>
         </div>
-        <p class="footer-legal">© 2026 Lilys Catering</p>
+        <nav aria-label="Footer" class="footer-nav">
+          <a href="index.html">Home</a>
+          <a href="menu.html">Menu</a>
+          <a href="about.html">About</a>
+          <a href="quote.html" aria-current="page">Get a quote</a>
+        </nav>
+        <p class="footer-legal">© 2026 Lily’s Catering</p>
+        <section class="ack-panel" aria-labelledby="ack-title">
+          <svg class="ack-mark" aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="22" cy="22" r="6"/><path d="M22 4v6M22 34v6M4 22h6M34 22h6M9.3 9.3l4.2 4.2M30.5 30.5l4.2 4.2M9.3 34.7l4.2-4.2M30.5 13.5l4.2-4.2"/></svg>
+          <div>
+            <h2 class="ack-heading" id="ack-title">Acknowledgement</h2>
+            <p class="ack-text">I acknowledge and pay my respects to all First Nations peoples, their heritage and ongoing cultural connections, to Elders past and present, and to emerging Community Leaders.</p>
+          </div>
+        </section>
       </div>
     </footer>
+    <div class="mobile-quote-bar"><a href="quote.html" class="button">Get a quote</a></div>
   </body>
 </html>

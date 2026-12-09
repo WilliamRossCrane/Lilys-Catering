@@ -1,25 +1,28 @@
-# Lilys Catering
+# Lily’s Catering
 
-A static catering website for Bundaberg, Queensland with homepage, menu, About and quote pages.
+A static catering website for Bundaberg, Queensland: Home, Menu, About and Get a quote pages. No build step.
 
 ## Preview and deploy
 
-Open `index.html` in your browser. Publish all four HTML files at the root of the static host and keep the relative paths to `css/`, `js/` and `assets/`. No build step is needed. Mulish is bundled with its licence. Playfair Display loads when Google Fonts is available, with Georgia as the offline fallback.
+Open `index.html` in a browser. Publish the four HTML files at the root of the static host and keep the relative paths to `css/`, `js/` and `assets/`. Mulish is bundled with its licence (`assets/fonts/OFL.txt`). Playfair Display loads from Google Fonts, with Georgia as the offline fallback.
+
+## Acknowledgement
+
+- The Acknowledgement sits in the footer of every page.
+- A welcome pop-up (`js/welcome.js`) shows it once per browser session. Visitors close it with the button, the X, Escape or a click outside it.
 
 ## Menu
 
-The rotating homepage preview shows the supplied food photos and links each dish to its position in the category grid on `menu.html`.
-
-The homepage carousel rotates while in view. Visitors can pause rotation, use the arrow buttons or swipe. With the carousel focused, Left and Right move one card and Home and End go to the first and last positions. Rotation stops during hover or keyboard focus, and is off when reduced motion is enabled.
-
-On `menu.html`, selecting a dish opens its supplied photo with descriptive alt text. Fruit platters, sweet platters and fresh scones show “Photo coming soon”.
+- The Menu page shows each dish with its photo. Fruit platters, sweet platters and fresh scones show "Photo coming soon". To add a photo, put it in `assets/images/` and replace the placeholder block in `menu.html` and the placeholder card in `index.html`.
+- Sandwiches are tagged "Gluten free available" and "Vegan available".
+- The homepage carousel (`js/menu.js`) rotates while in view, with pause and arrow buttons.
 
 ## Quote requests
 
-`quote.html` contains a form preview with submission disabled. Once the owner approves a hosted form endpoint and confirms the recipient, set the form’s `action` to the approved HTTPS URL, verify the five field names with the provider, and remove the fieldset’s `disabled` attribute. Remove the preview notice and its `aria-describedby` reference. Use the provider’s confirmed submission response and verify delivery from the deployed site.
+`quote.html` is a form preview with submission disabled. Once the owner approves a hosted form endpoint and confirms the recipient, set the form's `action` to the approved HTTPS URL, verify the five field names with the provider, and remove the fieldset's `disabled` attribute. Remove the preview notice and its `aria-describedby` reference, then verify delivery from the deployed site.
 
 ## Owner handover
 
+- Confirm the Taribelang Bunda and Djakunda wording on the homepage and About page is approved.
 - Confirm what pricing, testimonials, ABN and contact details to publish.
-- Supply photos for the fruit platters, sweet platters and fresh scones when available.
-- Provide the exact approved wording or materials for any further cultural content. The homepage’s Taribelang Bunda wording draws on the [Taribelang Aboriginal Corporation](https://taribelang.com.au/).
+- Supply photos for the fruit platters, sweet platters and fresh scones.
