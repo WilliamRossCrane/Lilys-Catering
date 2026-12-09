@@ -101,31 +101,6 @@
 
 .occasion-grid p { margin: 8px 0 0; color: var(--body-ink); font-size: 15px; }
 
-/* ---------- CTA band ---------- */
-.cta-band {
-  background: var(--band);
-  color: var(--cream);
-}
-
-.cta-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 20px 40px;
-  padding-block: clamp(34px, 5vw, 60px);
-}
-
-.cta-band .section-title { font-size: clamp(26px, 3.2vw, 38px); }
-
-.cta-band p {
-  max-width: 48ch;
-  margin: 10px 0 0;
-  color: rgb(252 246 237 / 80%);
-}
-
-.cta-actions { display: flex; flex-wrap: wrap; gap: 12px; }
-
 @media (max-width: 820px) {
   .about-grid,
   .occasion-grid { grid-template-columns: minmax(0, 1fr); }
@@ -137,12 +112,9 @@
   }
 
   .about-photo { height: 100%; aspect-ratio: auto; min-height: 220px; }
-  .cta-inner { flex-direction: column; align-items: flex-start; }
 }
 
 @media (max-width: 620px) {
   .about-aside { grid-template-columns: minmax(0, 1fr); }
   .about-photo { height: auto; aspect-ratio: 4 / 3; min-height: 0; }
-  .cta-actions { width: 100%; }
-  .cta-actions .button { flex: 1 1 140px; }
 }

@@ -68,8 +68,7 @@ img { max-width: 100%; }
 .on-dark :focus-visible,
 .site-footer :focus-visible,
 .page-banner :focus-visible,
-.hero :focus-visible,
-.cta-band :focus-visible {
+.hero :focus-visible {
   outline-color: var(--apricot);
   box-shadow: 0 0 0 3px var(--band);
 }
@@ -110,8 +109,7 @@ section[id] { scroll-margin-top: 16px; }
 
 .on-dark .eyebrow,
 .hero .eyebrow,
-.page-banner .eyebrow,
-.cta-band .eyebrow { color: var(--apricot); }
+.page-banner .eyebrow { color: var(--apricot); }
 
 .section-title {
   margin: 0;

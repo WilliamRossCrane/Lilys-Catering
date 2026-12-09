@@ -3,6 +3,7 @@ import { escapeHtml } from '../html.js';
 
 export function renderHome({ site, menuCategories }) {
   const brand = escapeHtml(site.name);
+  const ownerName = escapeHtml(site.ownerName);
 
   return `    <main>
       <section class="hero">
@@ -62,7 +63,7 @@ ${renderMenuPreviewCards(menuCategories)}
           <div class="story-copy">
             <p class="eyebrow">Meet Hilary</p>
             <h2 id="about-title" class="section-title">Good food is about more than what’s on the plate</h2>
-            <p>Hilary Little is a proud Taribelang Bunda and Djakunda woman with 15 years of experience as a chef. She started ${brand} to bring people together, make them feel welcome and be part of special moments.</p>
+            <p>${ownerName} is a proud Taribelang Bunda and Djakunda woman with 15 years of experience as a chef. She started ${brand} to bring people together, make them feel welcome and be part of special moments.</p>
             <p class="diet-note"><span><strong>Gluten free and vegan available.</strong> Just let us know when you ask for a quote.</span></p>
             <div class="story-actions">
               <a class="button" href="about.html">About ${brand}</a>
