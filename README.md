@@ -4,7 +4,11 @@ A static catering website for Bundaberg, Queensland with Home, Menu, About and G
 
 ## Preview and deploy
 
-Open `index.html` in a browser. The generated site works directly from disk. Publish the four HTML files with `css/`, `js/` and `assets/` at the root of the static host. Mulish is bundled with its licence (`assets/fonts/OFL.txt`). Playfair Display loads from Google Fonts when available, with Georgia as the fallback.
+Run `npm run build`, then open `dist/index.html` directly in a browser.
+
+For a build-based static host, use `npm ci` to install dependencies, `npm run build` as the build command and `dist` as the publish directory. For manual hosting, upload the contents of `dist/` to the site root.
+
+Mulish is bundled with its licence in `src/assets/fonts/`. Playfair Display loads from Google Fonts when available, with Georgia as the fallback.
 
 ## Development
 
@@ -16,19 +20,25 @@ npm run build
 npm run check
 ```
 
-Edit the source modules, run `npm run build` and commit the generated HTML, CSS and JavaScript with the source changes. `npm run check` reports any generated files that are out of date. esbuild is a development dependency. The published site uses static HTML, CSS and vanilla JavaScript.
+Edit the website in `src/`. The build assembles the four pages, bundles CSS and JavaScript, and copies the source assets into `dist/`. This folder is generated and ignored by Git. `npm run check` reports missing, changed or extra files in `dist/` without modifying them. The published site uses static HTML, CSS and vanilla JavaScript.
 
 ## Folder structure
 
 ```text
 .
-├── index.html, menu.html, about.html, quote.html  (generated)
-├── css/site.css                                  (generated)
-├── js/site.js                                     (generated)
-├── assets/                                        (images and fonts)
+├── AGENTS.md, README.md
+├── package.json, package-lock.json
+├── dist/                                          (generated)
+│   ├── index.html, about.html, menu.html, quote.html
+│   ├── css/site.css
+│   ├── js/site.js
+│   └── assets/
 ├── scripts/
 │   └── build-site.js
 └── src/
+    ├── assets/                                    (original images, fonts and licence)
+    │   ├── fonts/
+    │   └── images/
     ├── client/                                    (browser behaviour)
     ├── components/                                (reusable markup)
     ├── data/                                      (site and menu data)
@@ -51,8 +61,9 @@ Edit the source modules, run `npm run build` and commit the generated HTML, CSS 
 
 | I want to change… | Edit |
 | --- | --- |
-| A dish, its dietary tags or its photo | [`src/data/menu.js`](src/data/menu.js) |
-| The homepage headline | [`src/pages/home.js`](src/pages/home.js) |
+| Wording on the homepage | [`src/pages/home.js`](src/pages/home.js) |
+| Dishes, dietary tags or dish photo details | [`src/data/menu.js`](src/data/menu.js) |
+| Original photo files | [`src/assets/images/`](src/assets/images/) |
 | The acknowledgement in the footer and welcome dialog | [`src/data/site.js`](src/data/site.js) |
 | The shared header, navigation or footer markup | [`src/layout.js`](src/layout.js) |
 | The markup for menu cards | [`src/components/menu-cards.js`](src/components/menu-cards.js) |
@@ -67,7 +78,7 @@ Edit the source modules, run `npm run build` and commit the generated HTML, CSS 
 ## Menu
 
 - The homepage preview and full menu use the same names, photos and dish IDs. Keep existing IDs so links to individual dishes continue to work.
-- To add a photo, save it in `assets/images/` and set the dish’s `photo.src` and `photo.alt` in the menu model. Dishes without a photo display “Photo coming soon”.
+- To add a photo, save it in `src/assets/images/` and set the dish’s `photo.src` to its published path, such as `assets/images/fruit-platters.jpg`. Set `photo.alt` to a description of the photo. Dishes without a photo display “Photo coming soon”.
 - The carousel supports pause, arrows, keyboard navigation and reduced motion.
 
 ## Quote requests

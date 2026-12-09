@@ -1,5 +1,5 @@
-import { readFile, writeFile } from 'node:fs/promises';
-import { join, relative } from 'node:path';
+import { mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
+import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
 import { menuCategories } from '../src/data/menu.js';
@@ -11,6 +11,7 @@ import { renderMenu } from '../src/pages/menu.js';
 import { renderQuote } from '../src/pages/quote.js';
 
 const root = fileURLToPath(new URL('../', import.meta.url));
+const dist = join(root, 'dist');
 const check = process.argv.includes('--check');
 
 const pages = [
@@ -50,7 +51,7 @@ const { outputFiles } = await build({
     { in: 'src/client/main.js', out: 'js/site' },
     { in: 'src/styles/site.css', out: 'css/site' },
   ],
-  outdir: root,
+  outdir: dist,
   bundle: true,
   // The classic browser bundle keeps direct file previews working.
   format: 'iife',
@@ -64,36 +65,89 @@ const { outputFiles } = await build({
   },
 });
 
-const files = pages.map((page) => ({
-  path: join(root, page.path),
-  text: renderLayout({
+const expected = new Map(pages.map((page) => [
+  page.path,
+  Buffer.from(renderLayout({
     site,
     page,
     pages,
     content: page.render({ site, menuCategories }),
-  }),
-}));
-files.push(...outputFiles);
+  })),
+]));
 
-async function readPublishedFile(path) {
+for (const file of outputFiles) {
+  expected.set(relative(dist, file.path), Buffer.from(file.contents));
+}
+
+async function readTree(directory, prefix = '') {
+  const entries = await readdir(directory, { withFileTypes: true });
+  const files = await Promise.all(entries.map(async (entry) => {
+    const filename = join(directory, entry.name);
+    const pathname = join(prefix, entry.name);
+    if (entry.isDirectory()) return readTree(filename, pathname);
+    return [[pathname, await readFile(filename)]];
+  }));
+  return files.flat();
+}
+
+for (const [pathname, contents] of await readTree(join(root, 'src', 'assets'), 'assets')) {
+  expected.set(pathname, contents);
+}
+
+const existing = new Map(await readTree(dist).catch((error) => {
+  if (error.code !== 'ENOENT') throw error;
+  return [];
+}));
+const changed = [...expected.keys()].filter((pathname) => !existing.get(pathname)?.equals(expected.get(pathname)));
+const extra = [...existing.keys()].filter((pathname) => !expected.has(pathname));
+
+async function publish() {
+  const staging = await mkdtemp(join(root, '.dist-build-'));
+  const prepared = join(staging, 'site');
+  const previous = join(staging, 'previous');
+  let keepPrevious = false;
   try {
-    return await readFile(path, 'utf8');
-  } catch (error) {
-    if (error.code !== 'ENOENT') throw error;
-    return null;
+    for (const [pathname, contents] of expected) {
+      const filename = join(prepared, pathname);
+      await mkdir(dirname(filename), { recursive: true });
+      await writeFile(filename, contents);
+    }
+
+    // Replace the complete site once every output has been written.
+    let hasPrevious = false;
+    try {
+      await rename(dist, previous);
+      hasPrevious = true;
+    } catch (error) {
+      if (error.code !== 'ENOENT') throw error;
+    }
+
+    try {
+      await rename(prepared, dist);
+    } catch (error) {
+      if (hasPrevious) {
+        try {
+          await rename(previous, dist);
+        } catch (restoreError) {
+          keepPrevious = true;
+          throw new AggregateError([error, restoreError], `The previous build is saved in ${relative(root, previous)}.`);
+        }
+      }
+      throw error;
+    }
+  } finally {
+    if (!keepPrevious) await rm(staging, { recursive: true, force: true });
   }
 }
 
-const existing = await Promise.all(files.map((file) => readPublishedFile(file.path)));
-const changed = files.filter((file, index) => file.text !== existing[index]);
-
-if (check && changed.length) {
-  const filenames = changed.map((file) => relative(root, file.path)).join(', ');
-  console.error(`Run npm run build to update these generated files.\n${filenames}`);
-  process.exitCode = 1;
+if (!changed.length && !extra.length) {
+  console.log('dist/ matches the source pages, bundles and assets.');
 } else if (check) {
-  console.log('The published files match the source modules.');
+  console.error('Run npm run build to refresh dist/.');
+  if (changed.length) console.error('Missing or changed files\n' + changed.sort().map((name) => join('dist', name)).join('\n'));
+  if (extra.length) console.error('Extra files\n' + extra.sort().map((name) => join('dist', name)).join('\n'));
+  process.exitCode = 1;
 } else {
-  await Promise.all(changed.map((file) => writeFile(file.path, file.text)));
-  console.log(`Built ${pages.length} pages, the browser script and the stylesheet.`);
+  await publish();
+  console.log(`Built ${pages.length} pages, CSS, JavaScript and assets in dist/.`);
 }

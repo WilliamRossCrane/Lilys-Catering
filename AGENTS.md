@@ -2,16 +2,17 @@
 
 ## Project
 
-Lily’s Catering is a static site built with HTML, CSS and vanilla JavaScript. Keep the generated pages usable on a static host and when opened directly from disk, starting with `index.html`.
+Lily’s Catering is a static site built with HTML, CSS and vanilla JavaScript. Edit the site in `src/` and publish the generated `dist/` directory. Keep `dist/index.html` usable when opened directly from disk.
 
 ## Where to edit
 
 - Update dishes, dietary tags and photos in `src/data/menu.js`. Home and Menu share this data. Keep dish IDs stable so menu links continue to work.
+- Store original photos and fonts in `src/assets/`. Use relative published paths such as `assets/images/fruit-platters.jpg` in templates and the menu data.
 - Update brand details and acknowledgement wording in `src/data/site.js`.
 - Edit page content in `src/pages/`. Reuse `src/layout.js` and `src/components/` for shared markup. The menu card templates live in `src/components/menu-cards.js`.
 - Register pages and generate the site through `scripts/build-site.js`. Keep browser interactions in `src/client/`.
 - Keep page-specific rules and their breakpoints together in `src/styles/pages/`. Import page and shared styles through `src/styles/site.css`.
-- Regenerate the root HTML pages, `css/site.css` and `js/site.js` from source. Include the generated changes with the corresponding source changes.
+- Regenerate `dist/` from source. Keep source, scripts and configuration in Git. The generated site is ignored by Git.
 
 ## Site conventions
 
@@ -23,6 +24,6 @@ Lily’s Catering is a static site built with HTML, CSS and vanilla JavaScript. 
 ## Validate changes
 
 - Run `npm ci` on a fresh checkout. Run `npm run build` after source changes that affect the generated site.
-- Run `npm run check` to confirm generated files match the source and `git diff --check` to check the patch.
+- Run `npm run check` to compare the pages, bundles and assets in `dist/` with the source. Run `git diff --check` to check the patch.
 - For visual or interaction changes, open the affected pages at phone and desktop widths. Check the relevant links, keyboard controls and form behaviour.
 - Update this guide when the project structure or validation workflow changes. Use Git history for routine change notes.
