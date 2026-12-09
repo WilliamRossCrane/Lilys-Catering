@@ -1,0 +1,53 @@
+/* ---------- Buttons ---------- */
+.button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 48px;
+  padding: 9px 22px;
+  border: 1px solid var(--cocoa);
+  border-radius: 6px;
+  background: var(--cocoa);
+  color: var(--card);
+  font: inherit;
+  font-weight: 700;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.button:hover { background: #5b3a2b; }
+
+.button-secondary {
+  border-color: var(--control-border);
+  background: transparent;
+  color: var(--cocoa);
+}
+
+.button-secondary:hover { background: var(--sand); }
+
+/* Buttons on dark bands */
+.button-light {
+  border-color: var(--apricot);
+  background: var(--apricot);
+  color: var(--cocoa);
+}
+
+.button-light:hover { background: #ebc2a8; }
+
+.button-outline-light {
+  border-color: rgb(252 246 237 / 55%);
+  background: transparent;
+  color: var(--cream);
+}
+
+.button-outline-light:hover { background: rgb(252 246 237 / 12%); }
+
+.full-menu-link {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--terracotta);
+  font-weight: 700;
+  text-underline-offset: .2em;
+}

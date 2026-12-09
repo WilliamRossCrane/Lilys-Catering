@@ -106,3 +106,7 @@
 @media (prefers-reduced-motion: reduce) {
   .welcome-dialog[open] { animation: none; }
 }
+
+@media (max-width: 620px) {
+  .welcome-dialog { width: calc(100% - 20px); }
+}

@@ -1,6 +1,11 @@
 @import "./base.css";
-@import "./home.css";
-@import "./pages.css";
+@import "./header.css";
+@import "./buttons.css";
+@import "./page-banner.css";
+@import "./steps.css";
+@import "./pages/home.css";
+@import "./pages/menu.css";
+@import "./pages/about.css";
+@import "./pages/quote.css";
 @import "./footer.css";
 @import "./welcome.css";
-@import "./responsive.css";

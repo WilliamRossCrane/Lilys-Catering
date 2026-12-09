@@ -16,27 +16,63 @@ npm run build
 npm run check
 ```
 
-- **Models** in `src/models/` hold menu data, brand details and the acknowledgement.
-- **Views** in `src/views/` contain the shared layout, reusable page components and each page’s content.
-- **Controllers** in `src/controllers/` and `src/client/` build the pages and handle browser interactions such as the carousel and welcome dialog.
-- **Styles** in `src/styles/` are split by role and bundled into `css/site.css`.
-
 Edit the source modules, run `npm run build` and commit the generated HTML, CSS and JavaScript with the source changes. `npm run check` reports any generated files that are out of date. esbuild is a development dependency. The published site uses static HTML, CSS and vanilla JavaScript.
+
+## Folder structure
+
+```text
+.
+├── index.html, menu.html, about.html, quote.html  (generated)
+├── css/site.css                                  (generated)
+├── js/site.js                                     (generated)
+├── assets/                                        (images and fonts)
+├── scripts/
+│   └── build-site.js
+└── src/
+    ├── client/                                    (browser behaviour)
+    ├── components/                                (reusable markup)
+    ├── data/                                      (site and menu data)
+    ├── pages/                                     (Home, Menu, About and Quote)
+    ├── styles/
+    │   ├── pages/                                 (page styles and breakpoints)
+    │   ├── base.css
+    │   ├── buttons.css
+    │   ├── footer.css
+    │   ├── header.css
+    │   ├── page-banner.css
+    │   ├── site.css                               (entry point)
+    │   ├── steps.css
+    │   └── welcome.css
+    ├── html.js
+    └── layout.js
+```
+
+## Where do I edit this?
+
+| I want to change… | Edit |
+| --- | --- |
+| A dish, its dietary tags or its photo | [`src/data/menu.js`](src/data/menu.js) |
+| The homepage headline | [`src/pages/home.js`](src/pages/home.js) |
+| The acknowledgement in the footer and welcome dialog | [`src/data/site.js`](src/data/site.js) |
+| The shared header, navigation or footer markup | [`src/layout.js`](src/layout.js) |
+| The markup for menu cards | [`src/components/menu-cards.js`](src/components/menu-cards.js) |
+| The quote form | [`src/pages/quote.js`](src/pages/quote.js) |
+| The carousel’s rotation, controls or keyboard behaviour | [`src/client/carousel.js`](src/client/carousel.js) |
+| A page’s desktop or mobile styles | Its stylesheet in [`src/styles/pages/`](src/styles/pages/) |
 
 ## Acknowledgement
 
-- Edit the acknowledgement in `src/models/site.js` to update both the footer and welcome dialog.
 - The welcome dialog appears once per browser session. Visitors can close it with the button, the X, Escape or a click outside it.
 
 ## Menu
 
-- Edit dishes in `src/models/menu.js`. The homepage preview and full menu use the same names, photos and dish IDs. Keep existing IDs so links to individual dishes continue to work.
+- The homepage preview and full menu use the same names, photos and dish IDs. Keep existing IDs so links to individual dishes continue to work.
 - To add a photo, save it in `assets/images/` and set the dish’s `photo.src` and `photo.alt` in the menu model. Dishes without a photo display “Photo coming soon”.
-- The carousel controller in `src/client/carousel.js` handles rotation, pause, arrows, keyboard navigation and reduced motion.
+- The carousel supports pause, arrows, keyboard navigation and reduced motion.
 
 ## Quote requests
 
-The quote page is a form preview with submission disabled. Once the owner approves a hosted endpoint and confirms the recipient, update the form in `src/views/pages/quote.js`. Set its `action` to the approved HTTPS URL, verify the five field names with the provider, and remove the fieldset’s `disabled` attribute. Remove the preview notice and its `aria-describedby` reference, build the site and verify delivery after deployment.
+The quote page is a form preview with submission disabled. Once the owner approves a hosted endpoint and confirms the recipient, update the form in `src/pages/quote.js`. Set its `action` to the approved HTTPS URL, verify the five field names with the provider, and remove the fieldset’s `disabled` attribute. Remove the preview notice and its `aria-describedby` reference, build the site and verify delivery after deployment.
 
 ## Owner handover
 

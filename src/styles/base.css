@@ -88,115 +88,6 @@ section[id] { scroll-margin-top: 16px; }
   padding-inline: var(--gutter);
 }
 
-/* ---------- Header ---------- */
-.site-header {
-  background: var(--cream);
-  border-bottom: 1px solid var(--line);
-}
-
-.header-inner,
-.header-nav,
-.hero-actions,
-.menu-preview-actions,
-.footer-nav {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-}
-
-.header-inner {
-  justify-content: space-between;
-  gap: 14px 32px;
-  padding-block: 16px;
-}
-
-.brand {
-  display: inline-flex;
-  flex-direction: column;
-  gap: 3px;
-  text-decoration: none;
-}
-
-.brand-name {
-  font: 700 26px/1.15 var(--heading);
-}
-
-.brand-location {
-  color: var(--body-ink);
-  font-size: 12px;
-  font-weight: 700;
-  letter-spacing: .14em;
-  text-transform: uppercase;
-}
-
-.header-nav { gap: 4px clamp(12px, 2.6vw, 36px); }
-
-.header-nav a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 44px;
-  font-weight: 700;
-  text-decoration: none;
-}
-
-.header-nav a:hover,
-.header-nav [aria-current="page"] {
-  text-decoration: underline;
-  text-underline-offset: .25em;
-  text-decoration-thickness: 2px;
-  text-decoration-color: var(--terracotta);
-}
-
-/* ---------- Buttons ---------- */
-.button {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  min-height: 48px;
-  padding: 9px 22px;
-  border: 1px solid var(--cocoa);
-  border-radius: 6px;
-  background: var(--cocoa);
-  color: var(--card);
-  font: inherit;
-  font-weight: 700;
-  text-decoration: none;
-  cursor: pointer;
-}
-
-.button:hover { background: #5b3a2b; }
-
-.button-secondary {
-  border-color: var(--control-border);
-  background: transparent;
-  color: var(--cocoa);
-}
-
-.button-secondary:hover { background: var(--sand); }
-
-.header-nav .nav-quote {
-  min-height: 44px;
-  padding: 7px 16px;
-  text-decoration: none;
-}
-
-/* Buttons on dark bands */
-.button-light {
-  border-color: var(--apricot);
-  background: var(--apricot);
-  color: var(--cocoa);
-}
-
-.button-light:hover { background: #ebc2a8; }
-
-.button-outline-light {
-  border-color: rgb(252 246 237 / 55%);
-  background: transparent;
-  color: var(--cream);
-}
-
-.button-outline-light:hover { background: rgb(252 246 237 / 12%); }
-
 /* ---------- Shared type ---------- */
 .eyebrow {
   display: flex;
@@ -234,4 +125,8 @@ section[id] { scroll-margin-top: 16px; }
   max-width: 56ch;
   color: var(--body-ink);
   font-size: 17px;
+}
+
+@media (max-width: 620px) {
+  body { font-size: 16px; }
 }

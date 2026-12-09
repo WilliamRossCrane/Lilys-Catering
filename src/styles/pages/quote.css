@@ -1,0 +1,115 @@
+/* ---------- Quote page ---------- */
+.quote-main { background: var(--beige); }
+
+.quote-grid {
+  display: grid;
+  grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr);
+  align-items: start;
+  gap: clamp(24px, 6vw, 80px);
+  padding-block: clamp(30px, 5vw, 72px);
+}
+
+.quote-aside h2 {
+  margin: 0;
+  font: 700 clamp(24px, 2.6vw, 32px)/1.2 var(--heading);
+}
+
+.quote-aside .steps {
+  grid-template-columns: minmax(0, 1fr);
+  gap: 18px;
+  margin-top: 20px;
+}
+
+.quote-aside .steps li { border-top-width: 1px; border-top-color: var(--line); }
+
+.quote-aside .steps li:first-child { border-top: 0; padding-top: 0; }
+
+.quote-aside .full-menu-link { margin-top: 16px; }
+
+.quote-form {
+  padding: clamp(18px, 3vw, 36px);
+  border: 1px solid var(--line);
+  border-top: 4px solid var(--terracotta);
+  border-radius: 12px;
+  background: var(--card);
+  box-shadow: 0 14px 34px rgb(61 40 31 / 10%);
+}
+
+.quote-form fieldset {
+  min-width: 0;
+  margin: 0;
+  padding: 0;
+  border: 0;
+}
+
+.quote-status {
+  margin: 12px 0 18px;
+  padding: 10px 14px;
+  border-inline-start: 3px solid var(--terracotta);
+  border-radius: 0 6px 6px 0;
+  background: var(--beige);
+  color: var(--body-ink);
+  font-size: 15px;
+}
+
+.quote-fields {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin: 18px 0;
+}
+
+.quote-fields label {
+  display: grid;
+  gap: 5px;
+  font-size: 13px;
+  font-weight: 700;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+}
+
+.quote-needs { grid-column: 1 / -1; }
+
+.quote-fields input,
+.quote-fields textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: 46px;
+  padding: 9px 12px;
+  border: 1px solid var(--control-border);
+  border-radius: 6px;
+  background: var(--cream);
+  color: var(--cocoa);
+  font: inherit;
+  font-size: 16px;
+  font-weight: 400;
+  letter-spacing: 0;
+  line-height: 1.4;
+  text-transform: none;
+}
+
+.quote-fields input::placeholder,
+.quote-fields textarea::placeholder { color: #7a5d4d; opacity: 1; }
+
+.quote-fields textarea { resize: vertical; }
+
+.quote-fields :disabled,
+.quote-form .button:disabled {
+  opacity: 1;
+  border-color: var(--line);
+  background: var(--beige);
+  color: var(--body-ink);
+  cursor: not-allowed;
+}
+
+@media (max-width: 820px) {
+  .quote-grid { grid-template-columns: minmax(0, 1fr); }
+}
+
+@media (max-width: 620px) {
+  .quote-page .mobile-quote-bar { display: none; }
+}
+
+@media (max-width: 580px) {
+  .quote-fields { grid-template-columns: minmax(0, 1fr); }
+}

@@ -1,5 +1,5 @@
 import { renderPageBanner, renderSteps } from '../components/content.js';
-import { renderMenuSections } from '../components/menu.js';
+import { renderMenuSections } from '../components/menu-cards.js';
 
 const steps = [
   { title: 'Your event', description: 'What’s the occasion, and when is it?' },

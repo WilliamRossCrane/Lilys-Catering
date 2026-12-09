@@ -1,4 +1,4 @@
-import { renderMenuPreviewCards } from '../components/menu.js';
+import { renderMenuPreviewCards } from '../components/menu-cards.js';
 import { escapeHtml } from '../html.js';
 
 export function renderHome({ site, menuCategories }) {
