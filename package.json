@@ -1,0 +1,12 @@
+{
+  "name": "lilys-catering",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "node src/controllers/build-site.js",
+    "check": "node src/controllers/build-site.js --check"
+  },
+  "devDependencies": {
+    "esbuild": "0.28.2"
+  }
+}

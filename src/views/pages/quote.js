@@ -1,0 +1,51 @@
+import { renderPageBanner, renderSteps } from '../components/content.js';
+
+const steps = [
+  { title: 'Your event', description: 'The occasion and the date.' },
+  { title: 'Your guests', description: 'Roughly how many people are coming.' },
+  { title: 'Your menu', description: 'The dishes you like, pick-up or delivery, and any dietary needs such as gluten free or vegan.' },
+];
+
+export function renderQuote() {
+  const banner = renderPageBanner({
+    id: 'quote-title',
+    eyebrow: 'Catering quotes',
+    title: 'Get a quote now',
+    lead: 'Tell us when you’re getting together, how many people are coming and what you’d like on the table.',
+  });
+
+  return `    <main class="quote-main" aria-labelledby="quote-title">
+${banner}
+      <div class="page-inner quote-grid">
+        <div class="quote-aside">
+          <h2>What to tell us</h2>
+${renderSteps(steps)}
+          <a href="menu.html" class="full-menu-link">View full menu <span aria-hidden="true">→</span></a>
+        </div>
+        <form class="quote-form" method="post" aria-labelledby="quote-form-title" aria-describedby="quote-status">
+          <h2 id="quote-form-title" class="card-title">Your event details</h2>
+          <p id="quote-status" class="quote-status">Form preview. Online quote requests aren’t available yet.</p>
+          <fieldset disabled>
+            <div class="quote-fields">
+              <label for="quote-name">Name
+                <input id="quote-name" name="name" autocomplete="name" required>
+              </label>
+              <label for="quote-email">Email
+                <input id="quote-email" name="email" type="email" autocomplete="email" required>
+              </label>
+              <label for="quote-date">Event date
+                <input id="quote-date" name="event_date" type="date" required>
+              </label>
+              <label for="quote-guests">Guest count
+                <input id="quote-guests" name="guest_count" type="number" inputmode="numeric" min="1" step="1" required>
+              </label>
+              <label class="quote-needs" for="quote-needs">Catering needs
+                <textarea id="quote-needs" name="catering_needs" rows="5" required placeholder="Dishes you like, pick-up or delivery, dietary needs (gluten free, vegan)"></textarea>
+              </label>
+            </div>
+            <button type="submit" class="button">Send enquiry</button>
+          </fieldset>
+        </form>
+      </div>
+    </main>`;
+}
