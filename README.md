@@ -8,6 +8,8 @@ Run `npm run build`, then open `dist/index.html` directly in a browser.
 
 For a build-based static host, use `npm ci` to install dependencies, `npm run build` as the build command and `dist` as the publish directory. For manual hosting, upload the contents of `dist/` to the site root.
 
+For Vercel, import the repository with `./` as the Root Directory. `vercel.json` selects the Other preset and publishes `dist/` after the build.
+
 Mulish is bundled with its licence in `src/assets/fonts/`. Playfair Display loads from Google Fonts when available, with Georgia as the fallback.
 
 ## Development
@@ -27,7 +29,7 @@ Edit the website in `src/`. The build assembles the four pages, bundles CSS and 
 ```text
 .
 ├── AGENTS.md, README.md
-├── package.json, package-lock.json
+├── package.json, package-lock.json, vercel.json
 ├── dist/                                          (generated)
 │   ├── index.html, about.html, menu.html, quote.html
 │   ├── css/site.css
