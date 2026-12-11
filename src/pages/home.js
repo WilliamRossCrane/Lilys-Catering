@@ -18,7 +18,7 @@ export function renderHome({ site, menuCategories }) {
             </div>
           </div>
           <div class="hero-media">
-            <img src="assets/images/antipasto-box.jpg" alt="An antipasto platter in a box with sliced cheese, cubed cheese, cured meats, green grapes, strawberries, carrot sticks, cucumber, dips and edible flowers" class="hero-photo">
+            <img src="assets/images/antipasto-box.jpg" alt="An antipasto platter in a box with sliced cheese, cubed cheese, cured meats, green grapes, strawberries, carrot sticks, cucumber, dips and edible flowers" class="hero-photo" fetchpriority="high">
           </div>
         </div>
       </section>

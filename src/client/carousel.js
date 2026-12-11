@@ -32,6 +32,7 @@ export function mountCarousel(menu) {
   let inView = false;
   let mouseOver = false;
   let paused = false;
+  const welcome = document.querySelector('[data-welcome-dialog]');
 
   function rotate(time) {
     const elapsed = previousTime ? Math.min(time - previousTime, 50) : 0;
@@ -44,7 +45,7 @@ export function mountCarousel(menu) {
 
   function updatePlayback() {
     const canPlay = inView && loopDistance > 0 && !paused && !mouseOver &&
-      !document.hidden && !viewport.matches(':focus-within');
+      !document.hidden && !welcome?.open && !viewport.matches(':focus-within');
 
     if (canPlay && !frame) {
       position = viewport.scrollLeft;
@@ -130,6 +131,7 @@ export function mountCarousel(menu) {
   viewport.addEventListener('focusin', updatePlayback);
   viewport.addEventListener('focusout', () => queueMicrotask(updatePlayback));
   document.addEventListener('visibilitychange', updatePlayback);
+  welcome?.addEventListener('close', updatePlayback);
   reducedMotion.addEventListener('change', measureTrack);
 
   measureTrack();

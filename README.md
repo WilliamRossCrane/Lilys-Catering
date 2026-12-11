@@ -10,7 +10,7 @@ For a build-based static host, use `npm ci` to install dependencies, `npm run bu
 
 For Vercel, import the repository with `./` as the Root Directory. `vercel.json` selects the Other preset and publishes `dist/` after the build.
 
-Mulish is bundled with its licence in `src/assets/fonts/`. Playfair Display loads from Google Fonts when available, with Georgia as the fallback.
+Mulish and Playfair Display are bundled with their licences in `src/assets/fonts/`. Fonts and photos work offline without third-party requests.
 
 ## Development
 
@@ -22,7 +22,7 @@ npm run build
 npm run check
 ```
 
-Edit the website in `src/`. The build assembles the four pages, bundles CSS and JavaScript, and copies the source assets into `dist/`. This folder is generated and ignored by Git. `npm run check` reports missing, changed or extra files in `dist/` without modifying them. The published site uses static HTML, CSS and vanilla JavaScript.
+Edit the website in `src/`. The build assembles the four pages, bundles CSS and JavaScript, and copies the source assets into `dist/`. It also uses Sharp to generate responsive WebP photos at widths up to 320, 480, 768, 1024 and 1440 pixels, without enlarging originals. Image markup receives dimensions, `srcset` and display sizes from `scripts/images.js`; update those sizes when changing page layouts. Keep original photos in source and do not edit generated variants. This folder is generated and ignored by Git. `npm run check` regenerates expected output in memory and reports missing, changed or extra files in `dist/` without modifying them. The published site uses static HTML, CSS and vanilla JavaScript.
 
 ## Folder structure
 
@@ -36,7 +36,8 @@ Edit the website in `src/`. The build assembles the four pages, bundles CSS and 
 │   ├── js/site.js
 │   └── assets/
 ├── scripts/
-│   └── build-site.js
+│   ├── build-site.js
+│   └── images.js                                (responsive photo generation)
 └── src/
     ├── assets/                                    (original images, fonts and licence)
     │   ├── fonts/

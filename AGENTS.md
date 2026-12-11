@@ -11,6 +11,7 @@ Lily’s Catering is a static site built with HTML, CSS and vanilla JavaScript. 
 - Update brand details and acknowledgement wording in `src/data/site.js`.
 - Edit page content in `src/pages/`. Reuse `src/layout.js` and `src/components/` for shared markup. The menu card templates live in `src/components/menu-cards.js`.
 - Register pages and generate the site through `scripts/build-site.js`. Keep browser interactions in `src/client/`.
+- The build generates responsive WebP variants using `scripts/images.js`. Keep originals in `src/assets/images/`; update the image display sizes in that script when changing layouts. Image dimensions and responsive markup are added at build time.
 - Keep page-specific rules and their breakpoints together in `src/styles/pages/`. Import page and shared styles through `src/styles/site.css`.
 - Regenerate `dist/` from source. Keep source, scripts and configuration in Git. The generated site is ignored by Git.
 

@@ -2,6 +2,7 @@ import { mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:f
 import { dirname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { build } from 'esbuild';
+import { optimiseImages } from './images.js';
 import { menuCategories } from '../src/data/menu.js';
 import { site } from '../src/data/site.js';
 import { renderLayout } from '../src/layout.js';
@@ -65,14 +66,16 @@ const { outputFiles } = await build({
   },
 });
 
+const assets = await readTree(join(root, 'src', 'assets'), 'assets');
+const images = await optimiseImages(assets);
 const expected = new Map(pages.map((page) => [
   page.path,
-  Buffer.from(renderLayout({
+  Buffer.from(images.render(renderLayout({
     site,
     page,
     pages,
     content: page.render({ site, menuCategories }),
-  })),
+  }))),
 ]));
 
 for (const file of outputFiles) {
@@ -90,7 +93,7 @@ async function readTree(directory, prefix = '') {
   return files.flat();
 }
 
-for (const [pathname, contents] of await readTree(join(root, 'src', 'assets'), 'assets')) {
+for (const [pathname, contents] of [...assets, ...images.generated]) {
   expected.set(pathname, contents);
 }
 
