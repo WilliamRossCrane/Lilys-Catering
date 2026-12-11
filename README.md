@@ -1,118 +1,190 @@
-# Lily’s Catering
+# 🌿 Acknowledgement of Country
 
-A static catering website for Bundaberg, Queensland with Home, Menu, About and Get a quote pages.
+Lily’s Catering acknowledges the Traditional Custodians of Country throughout Australia and recognises their continuing connection to Land, Water and Community.
 
-## Preview and deploy
+We pay our respects to Elders past, present and emerging.
 
-Run `npm run build`, then open `dist/index.html` directly in a browser.
+# 🍽️ Lily’s Catering Website
 
-For a build-based static host, use `npm ci` to install dependencies, `npm run build` as the build command and `dist` as the publish directory. For manual hosting, upload the contents of `dist/` to the site root.
+![Project Status](https://img.shields.io/badge/Project-In_Development-orange)
 
-For Vercel, import the repository with `./` as the Root Directory. `vercel.json` selects the Other preset and publishes `dist/` after the build.
+This project is my second real-business vibe coding website and builds upon the skills and development practices established during my Funding Connect Consulting project.
 
-Mulish and Playfair Display are bundled with their licences in `src/assets/fonts/`. Fonts and photos work offline without third-party requests.
+The website is being developed for Lily’s Catering, an Indigenous-owned catering business based in Bundaberg, Queensland.
 
-## Development
+The goal of this project is to create a professional, welcoming and accessible website that reflects the personality of the business, showcases its catering menu and provides a straightforward experience for customers looking to enquire about catering services.
 
-Use Node.js and npm to edit and regenerate the site.
+A particular focus has been placed on improving code organisation, maintainability, reusable components, website performance and the overall development workflow.
 
-```sh
-npm ci
-npm run format:check
-npm run build
-npm run check
-```
+![HTML](https://img.shields.io/badge/HTML5-E34F26?logo=html5&logoColor=white)
+![CSS](https://img.shields.io/badge/CSS-1572B6?logo=css3&logoColor=white)
+![JavaScript](https://img.shields.io/badge/JavaScript-F7DF1E?logo=javascript&logoColor=black)
+![Node.js](https://img.shields.io/badge/Node.js-339933?logo=nodedotjs&logoColor=white)
+![Vercel](https://img.shields.io/badge/Vercel-000000?logo=vercel&logoColor=white)
 
-Edit the website in `src/`. The build assembles the four pages, bundles CSS and JavaScript, and copies source assets into `dist/`. Sharp generates responsive WebP photos without enlarging originals. Pages and components call `renderImage` with display sizes; the shared renderer adds dimensions and `srcset` using build-time metadata. Keep original photos in source and do not edit generated variants.
+**Website Preview:** [lilys-catering.vercel.app](https://lilys-catering.vercel.app/)
 
-`dist/` is generated and ignored by Git. `npm run check` regenerates expected output in memory and reports missing, changed or extra files without modifying them. The published site uses static HTML, CSS and vanilla JavaScript.
+## 📌 Project Overview
 
-## How the site is assembled
+Lily’s Catering is designed to provide a digital presence for a local Indigenous-owned catering business, combining professional presentation with a warm, approachable and home-style identity.
 
-1. [Site data](src/data/site.js) and [menu data](src/data/menu.js) supply the content.
-2. The [page registry](src/pages/page-registry.js) defines published filenames and navigation order. Page templates compose shared components and return HTML.
-3. The [layout](src/layout.js) adds the document shell, header, footer and welcome dialog.
-4. The [build entry point](scripts/build-site.js) combines the pages with [responsive images](scripts/build/generate-images.js) and [browser bundles](scripts/build/bundle-assets.js), then [publishes the complete output](scripts/build/publish-output.js).
-5. In the browser, [the client entry point](src/client/main.js) mounts the interactive components. Build-only modules are never shipped to the browser.
+The website includes:
 
-## Naming, comments and formatting
+- A professional and welcoming landing page
+- An interactive catering menu with food photography
+- An About page sharing the story behind the business
+- A dedicated catering quote enquiry page
+- An interactive food carousel
+- An Acknowledgement of Country welcome component
+- Responsive layouts for desktop, tablet and mobile
+- Reusable website components
+- Centralised website and menu data
+- Automated image optimisation and static website generation
+- A structured development environment ready for Vercel deployment
 
-Use descriptive kebab-case filenames. Interactive component folders consistently use `render.js`, `client.js` and `styles.css`; keep simple components in one file. Name variables for the data they contain and functions for the operation they perform.
+The project has been designed to remain lightweight, scalable and easy to maintain as the business grows.
 
-Comments explain constraints, tradeoffs and recovery behaviour rather than repeating the code. Use short JSDoc contracts for shared data structures and renderer inputs. Keep this README as the developer overview rather than adding a guide to every folder.
+## ⚙️ Tech Stack
 
-Run `npm run format` to apply formatting and `npm run format:check` to verify it. Prettier uses two-space indentation, single quotes and a 100-column target. Embedded template formatting is disabled to preserve generated HTML; generated files, original assets and the lockfile are excluded.
+- **HTML** – Website structure and generated page content
+- **CSS** – Styling, responsive layouts and animations
+- **Vanilla JavaScript** – Interactive components and website functionality
+- **Node.js** – Static website generation and build automation
+- **esbuild** – JavaScript and CSS bundling
+- **Sharp** – Image optimisation and responsive WebP generation
+- **Prettier** – Consistent code formatting
+- **Vercel** – Website hosting and deployment
+- **GitHub** – Version control and project management
 
-## Folder structure
+## 🔋 Current Features
 
-```text
-.
-├── AGENTS.md, README.md
-├── package.json, package-lock.json, vercel.json
-├── dist/                                          (generated)
-│   ├── index.html, about.html, menu.html, quote.html
-│   ├── css/site.css
-│   ├── js/site.js
-│   └── assets/
-├── scripts/
-│   ├── build-site.js
-│   └── build/                                    (bundling, images and output publishing)
-└── src/
-    ├── assets/                                    (original images, fonts and licence)
-    │   ├── fonts/
-    │   └── images/
-    ├── client/main.js                             (mounts interactive components)
-    ├── components/
-    │   ├── carousel/                              (render.js, client.js, styles.css)
-    │   ├── welcome/                               (render.js, client.js, styles.css)
-    │   ├── header.js, footer.js, navigation.js
-    │   └── page-sections.js, menu-cards.js, responsive-image.js
-    ├── data/                                      (site and menu data)
-    ├── pages/                                     (page templates and page-registry.js)
-    ├── styles/
-    │   ├── pages/                                 (page styles and breakpoints)
-    │   ├── base.css
-    │   ├── shared.css                             (header, buttons, banners and steps)
-    │   ├── footer.css
-    │   └── site.css                               (imports styles in cascade order)
-    ├── html.js
-    └── layout.js
-```
+### 👉 Responsive Landing Page
 
-## Where do I edit this?
+A welcoming landing page introducing Lily’s Catering, its Indigenous-owned identity and catering offerings through earthy colours, food photography and approachable design.
 
-| I want to change…                                    | Edit                                                           |
-| ---------------------------------------------------- | -------------------------------------------------------------- |
-| Wording on the homepage                              | [`src/pages/home.js`](src/pages/home.js)                       |
-| Dishes, dietary tags or dish photo details           | [`src/data/menu.js`](src/data/menu.js)                         |
-| Original photo files                                 | [`src/assets/images/`](src/assets/images/)                     |
-| The acknowledgement in the footer and welcome dialog | [`src/data/site.js`](src/data/site.js)                         |
-| The shared header, navigation or footer markup       | [`src/components/`](src/components/)                           |
-| The document shell and shared component placement    | [`src/layout.js`](src/layout.js)                               |
-| The markup for menu cards                            | [`src/components/menu-cards.js`](src/components/menu-cards.js) |
-| The quote form                                       | [`src/pages/quote.js`](src/pages/quote.js)                     |
-| The carousel’s markup, behaviour or styles           | [`src/components/carousel/`](src/components/carousel/)         |
-| The welcome dialog’s markup, behaviour or styles     | [`src/components/welcome/`](src/components/welcome/)           |
-| Page registration and navigation order               | [`src/pages/page-registry.js`](src/pages/page-registry.js)     |
-| Shared styling                                       | [`src/styles/shared.css`](src/styles/shared.css)               |
-| A page’s desktop or mobile styles                    | Its stylesheet in [`src/styles/pages/`](src/styles/pages/)     |
+### 👉 Interactive Catering Menu
 
-## Acknowledgement
+A dedicated menu page showcasing available catering options through reusable food cards, descriptions, photography and dietary information.
 
-- The welcome dialog appears once per browser session. Visitors can close it with the button, the X, Escape or a click outside it.
+Menu content is managed through a centralised data file, allowing items to be updated without manually editing multiple pages.
 
-## Menu
+### 👉 Food Photography Carousel
 
-- The homepage preview and full menu use the same names, photos and dish IDs. Keep existing IDs so links to individual dishes continue to work.
-- To add a photo, save it in `src/assets/images/` and set the dish’s `photo.src` to its published path, such as `assets/images/fruit-platters.jpg`. Set `photo.alt` to a description of the photo. Dishes without a photo display “Photo coming soon”.
-- The carousel supports pause, arrows, keyboard navigation and reduced motion.
+An interactive carousel showcasing catering options, with navigation controls, keyboard support and reduced-motion support.
 
-## Quote requests
+### 👉 About the Business
 
-The quote page is a form preview with submission disabled. Once the owner approves a hosted endpoint and confirms the recipient, update the form in `src/pages/quote.js`. Set its `action` to the approved HTTPS URL, verify the five field names with the provider, and remove the fieldset’s `disabled` attribute. Remove the preview notice and its `aria-describedby` reference, build the site and verify delivery after deployment.
+A dedicated About page sharing the story, identity and values behind Lily’s Catering, with a focus on its connection to community and Indigenous ownership.
 
-## Owner handover
+### 👉 Catering Quote Form
 
-- Confirm the Taribelang Bunda and Djakunda wording on the homepage and About page is approved.
-- Confirm what pricing, testimonials, ABN and contact details to publish.
-- Supply photos for the fruit platters, sweet platters and fresh scones.
+A dedicated enquiry page designed to allow customers to provide information about their catering requirements.
+
+The form is currently presented as a preview, with submission awaiting an approved production form service.
+
+### 👉 Acknowledgement of Country
+
+A reusable welcome component recognising the Traditional Custodians of Country while providing a respectful introduction to the website.
+
+The welcome component appears once per browser session.
+
+### 👉 Reusable Component Architecture
+
+Shared website elements, including navigation, headers, footers, menu cards and interactive components, are separated into reusable modules to improve consistency and maintainability.
+
+### 👉 Automated Static Website Generation
+
+A Node.js build process assembles page templates, shared components, styles, scripts and assets into a production-ready static website.
+
+This allows the project to maintain a structured development environment without requiring a front-end framework or production backend.
+
+### 👉 Image and Performance Optimisation
+
+Uses Sharp to generate responsive WebP images and esbuild to bundle website assets.
+
+Locally hosted fonts and optimised photography help reduce unnecessary external dependencies and improve website performance.
+
+### 👉 Mobile-Friendly Design
+
+Responsive navigation, catering cards, typography, images and page layouts designed to provide a consistent experience across different screen sizes.
+
+## 📂 Project Structure
+
+The project separates development source files, reusable components, content and build processes to make the codebase easier to navigate and maintain.
+
+| Directory | Purpose |
+|---|---|
+| `src/assets/` | Original images, fonts and related assets |
+| `src/client/` | Browser-side JavaScript functionality |
+| `src/components/` | Reusable website components |
+| `src/data/` | Centralised website and menu content |
+| `src/pages/` | Individual page templates |
+| `src/styles/` | Shared and page-specific styling |
+| `scripts/` | Website build and optimisation scripts |
+| `dist/` | Generated production-ready website |
+
+All development takes place within the source directory. The production website is generated into the `dist/` directory during the build process.
+
+## 🛠️ Development & Deployment
+
+The project uses Node.js and npm to manage development dependencies and generate the static website.
+
+**Available commands:**
+
+| Command | Purpose |
+|---|---|
+| `npm ci` | Install project dependencies |
+| `npm run build` | Generate the production website |
+| `npm run check` | Verify generated website files |
+| `npm run format` | Format project source files |
+| `npm run format:check` | Verify code formatting |
+
+The website is configured for deployment through Vercel using the generated `dist/` directory.
+
+## 🧠 Learning Outcomes
+
+This project helped me develop and strengthen my skills in:
+
+- Using vibe coding and AI-assisted development workflows to build and refine a real-business website
+- Developing a consistent visual identity based on client requirements
+- Building a lightweight website without relying on front-end frameworks
+- Implementing reusable and modular website components
+- Separating website content, presentation and functionality
+- Developing a clearer and more maintainable project structure
+- Managing centralised website and menu data
+- Building automated static website generation processes using Node.js
+- Optimising website performance through responsive images and asset bundling
+- Considering accessibility, keyboard navigation and reduced-motion preferences
+- Implementing consistent code formatting and build validation
+- Preparing a real-business website for production deployment through Vercel
+- Reviewing and improving AI-generated code rather than relying solely on its initial output
+
+This project represents a progression from my previous website development work, with a greater emphasis on software development practices, maintainability, performance and long-term project sustainability.
+
+## 🚧 Project Status
+
+The core website functionality and design have been implemented.
+
+Remaining development and business requirements include:
+
+- Final approval of business content and cultural information
+- Additional catering photography
+- Confirmation of business and contact details
+- Production integration of the catering quote form
+- Final business review and approval
+
+## 🔒 Usage & Content Notice
+
+This website is being developed for a real business: Lily’s Catering.
+
+The business name, branding, photography, menu descriptions, written content, cultural statements, contact details and related business information are not open-source and may not be copied, reused, republished or adapted without permission.
+
+The code structure may be used as a personal learning reference only, but the business content and identity belong to Lily’s Catering.
+
+Please respect the cultural identity, intellectual property and business information represented throughout this project.
+
+## 📄 Licence
+
+This repository is shared for learning and development purposes only.
+
+All business content, branding, photography, menu information, cultural statements and related data are proprietary to Lily’s Catering or their respective rights holders and may not be reused without permission.
