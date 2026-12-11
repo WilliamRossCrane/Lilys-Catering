@@ -15,7 +15,7 @@ const quoteInvitation = `            <li class="dish dish-ask">
               </div>
             </li>`;
 
-export function renderMenu({ menuCategories }) {
+export function renderMenu({ menuCategories, renderImage }) {
   const banner = renderPageBanner({
     id: 'menu-title',
     eyebrow: 'Catering · Bundaberg',
@@ -26,7 +26,7 @@ export function renderMenu({ menuCategories }) {
   return `    <main id="menu" aria-labelledby="menu-title">
 ${banner}
       <div class="page-inner menu-body">
-${renderMenuSections(menuCategories, quoteInvitation)}
+${renderMenuSections(menuCategories, quoteInvitation, renderImage)}
       </div>
       <section class="process" aria-labelledby="menu-process-title">
         <div class="page-inner process-inner">

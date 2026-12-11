@@ -1,5 +1,5 @@
-import { mountCarousel } from './carousel.js';
-import { mountWelcome } from './welcome.js';
+import { mountCarousel } from '../components/carousel/client.js';
+import { mountWelcome } from '../components/welcome/client.js';
 
 const welcome = document.querySelector('[data-welcome-dialog]');
 if (welcome) mountWelcome(welcome);

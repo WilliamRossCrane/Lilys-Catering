@@ -1,7 +1,7 @@
 import { renderPageBanner } from '../components/content.js';
 import { escapeHtml } from '../html.js';
 
-export function renderAbout({ site }) {
+export function renderAbout({ site, renderImage }) {
   const banner = renderPageBanner({
     id: 'about-page-title',
     eyebrow: '100% Indigenous owned',
@@ -22,7 +22,12 @@ ${banner}
           <p>With food prepared, packaged and ready for pick-up or delivery, I make catering convenient without compromising on quality.</p>
         </div>
         <aside class="about-aside" aria-label="${brand} at a glance">
-          <img class="about-photo" src="assets/images/gourmet-sandwiches.jpg" alt="Gourmet focaccia sandwiches cut in halves, filled with ham, chicken, salami, cheese, tomato and salad leaves">
+          ${renderImage({
+              class: 'about-photo',
+              src: 'assets/images/gourmet-sandwiches.jpg',
+              alt: 'Gourmet focaccia sandwiches cut in halves, filled with ham, chicken, salami, cheese, tomato and salad leaves',
+              sizes: '(max-width: 620px) 90vw, (max-width: 820px) 44vw, min(35vw, 440px)'
+            })}
           <div class="fact-card">
             <h2>At a glance</h2>
             <ul class="fact-list" role="list">

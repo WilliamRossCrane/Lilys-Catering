@@ -1,7 +1,7 @@
-import { renderMenuPreviewCards } from '../components/menu-cards.js';
+import { renderCarousel } from '../components/carousel/render.js';
 import { escapeHtml } from '../html.js';
 
-export function renderHome({ site, menuCategories }) {
+export function renderHome({ site, menuCategories, renderImage }) {
   const brand = escapeHtml(site.name);
   const ownerName = escapeHtml(site.ownerName);
 
@@ -18,7 +18,13 @@ export function renderHome({ site, menuCategories }) {
             </div>
           </div>
           <div class="hero-media">
-            <img src="assets/images/antipasto-box.jpg" alt="An antipasto platter in a box with sliced cheese, cubed cheese, cured meats, green grapes, strawberries, carrot sticks, cucumber, dips and edible flowers" class="hero-photo" fetchpriority="high">
+            ${renderImage({
+              src: 'assets/images/antipasto-box.jpg',
+              alt: 'An antipasto platter in a box with sliced cheese, cubed cheese, cured meats, green grapes, strawberries, carrot sticks, cucumber, dips and edible flowers',
+              class: 'hero-photo',
+              fetchpriority: 'high',
+              sizes: '(max-width: 720px) min(90vw, 342px), min(38vw, 427px)'
+            })}
           </div>
         </div>
       </section>
@@ -31,34 +37,26 @@ export function renderHome({ site, menuCategories }) {
           </ul>
         </div>
       </section>
-      <section id="menu-preview" class="menu menu-preview" data-menu-carousel aria-labelledby="menu-preview-title">
-        <div class="menu-inner">
-          <div class="menu-heading">
-            <h2 id="menu-preview-title" class="section-title">On the menu</h2>
-            <div hidden class="carousel-controls">
-              <button type="button" class="rotation-button" aria-controls="menu-preview-cards">Pause rotation</button>
-              <div class="carousel-arrows">
-                <button type="button" aria-label="Previous menu item" data-step="previous" aria-controls="menu-preview-cards" class="arrow-button"><svg aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"></path></svg></button>
-                <button type="button" aria-label="Next menu item" data-step="next" aria-controls="menu-preview-cards" class="arrow-button"><svg aria-hidden="true" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"></path></svg></button>
-              </div>
-            </div>
-          </div>
-          <div class="menu-viewport" id="menu-preview-cards" tabindex="0" aria-label="Menu preview items" role="region">
-            <div class="menu-track">
-${renderMenuPreviewCards(menuCategories)}
-            </div>
-          </div>
-          <div class="menu-preview-actions">
-            <a href="menu.html" class="full-menu-link">View full menu <span aria-hidden="true">→</span></a>
-            <a href="quote.html" class="button button-secondary">Get a quote</a>
-          </div>
-        </div>
-      </section>
+${renderCarousel({ menuCategories, renderImage })}
       <section id="about" class="story" aria-labelledby="about-title">
         <div class="page-inner story-inner">
           <div class="story-photos" aria-hidden="true">
-            <img class="story-photo-main" src="assets/images/antipasto-platter.jpg" alt="" loading="lazy" decoding="async">
-            <img class="story-photo-small" src="assets/images/finger-sandwiches.jpg" alt="" loading="lazy" decoding="async">
+            ${renderImage({
+              class: 'story-photo-main',
+              src: 'assets/images/antipasto-platter.jpg',
+              alt: '',
+              loading: 'lazy',
+              decoding: 'async',
+              sizes: '(max-width: 820px) min(79vw, 458px), min(36vw, 430px)'
+            })}
+            ${renderImage({
+              class: 'story-photo-small',
+              src: 'assets/images/finger-sandwiches.jpg',
+              alt: '',
+              loading: 'lazy',
+              decoding: 'async',
+              sizes: '(max-width: 820px) min(40vw, 229px), min(18vw, 215px)'
+            })}
           </div>
           <div class="story-copy">
             <p class="eyebrow">Meet Hilary</p>

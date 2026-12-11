@@ -1,0 +1,37 @@
+import { site } from '../data/site.js';
+import { renderAbout } from './about.js';
+import { renderHome } from './home.js';
+import { renderMenu } from './menu.js';
+import { renderQuote } from './quote.js';
+
+export const pages = [
+  {
+    path: 'index.html',
+    bodyClass: 'home-page',
+    navLabel: 'Home',
+    title: `${site.name} | Bundaberg`,
+    render: renderHome,
+  },
+  {
+    path: 'menu.html',
+    bodyClass: 'menu-page',
+    navLabel: 'Menu',
+    title: `Menu | ${site.name}`,
+    render: renderMenu,
+  },
+  {
+    path: 'about.html',
+    bodyClass: 'about-page',
+    navLabel: 'About',
+    title: `About ${site.name} | Bundaberg`,
+    render: renderAbout,
+  },
+  {
+    path: 'quote.html',
+    bodyClass: 'quote-page',
+    navLabel: 'Get a quote',
+    title: `Get a quote | ${site.name}`,
+    render: renderQuote,
+  },
+];
+
