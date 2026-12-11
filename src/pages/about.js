@@ -1,4 +1,4 @@
-import { renderPageBanner } from '../components/content.js';
+import { renderPageBanner } from '../components/page-sections.js';
 import { escapeHtml } from '../html.js';
 
 export function renderAbout({ site, renderImage }) {
@@ -23,11 +23,11 @@ ${banner}
         </div>
         <aside class="about-aside" aria-label="${brand} at a glance">
           ${renderImage({
-              class: 'about-photo',
-              src: 'assets/images/gourmet-sandwiches.jpg',
-              alt: 'Gourmet focaccia sandwiches cut in halves, filled with ham, chicken, salami, cheese, tomato and salad leaves',
-              sizes: '(max-width: 620px) 90vw, (max-width: 820px) 44vw, min(35vw, 440px)'
-            })}
+            class: 'about-photo',
+            src: 'assets/images/gourmet-sandwiches.jpg',
+            alt: 'Gourmet focaccia sandwiches cut in halves, filled with ham, chicken, salami, cheese, tomato and salad leaves',
+            sizes: '(max-width: 620px) 90vw, (max-width: 820px) 44vw, min(35vw, 440px)',
+          })}
           <div class="fact-card">
             <h2>At a glance</h2>
             <ul class="fact-list" role="list">

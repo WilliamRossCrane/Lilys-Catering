@@ -11,10 +11,12 @@ export function renderPageBanner({ id, eyebrow, title, lead }) {
 }
 
 export function renderSteps(steps) {
-  const items = steps.map(({ title, description }, index) => {
-    const number = String(index + 1).padStart(2, '0');
-    return `            <li><span class="step-number" aria-hidden="true">${number}</span><div><h3>${escapeHtml(title)}</h3><p>${escapeHtml(description)}</p></div></li>`;
-  }).join('\n');
+  const items = steps
+    .map(({ title, description }, index) => {
+      const number = String(index + 1).padStart(2, '0');
+      return `            <li><span class="step-number" aria-hidden="true">${number}</span><div><h3>${escapeHtml(title)}</h3><p>${escapeHtml(description)}</p></div></li>`;
+    })
+    .join('\n');
 
   return `          <ol class="steps" role="list">
 ${items}

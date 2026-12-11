@@ -23,10 +23,14 @@ export function mountWelcome(dialog) {
       dialog.close();
     }
   });
-  dialog.addEventListener('close', () => {
-    rememberDismissal();
-    dialog.remove();
-  }, { once: true });
+  dialog.addEventListener(
+    'close',
+    () => {
+      rememberDismissal();
+      dialog.remove();
+    },
+    { once: true },
+  );
 
   dialog.hidden = false;
   dialog.showModal();

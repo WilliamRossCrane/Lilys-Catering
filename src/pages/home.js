@@ -23,7 +23,7 @@ export function renderHome({ site, menuCategories, renderImage }) {
               alt: 'An antipasto platter in a box with sliced cheese, cubed cheese, cured meats, green grapes, strawberries, carrot sticks, cucumber, dips and edible flowers',
               class: 'hero-photo',
               fetchpriority: 'high',
-              sizes: '(max-width: 720px) min(90vw, 342px), min(38vw, 427px)'
+              sizes: '(max-width: 720px) min(90vw, 342px), min(38vw, 427px)',
             })}
           </div>
         </div>
@@ -47,7 +47,7 @@ ${renderCarousel({ menuCategories, renderImage })}
               alt: '',
               loading: 'lazy',
               decoding: 'async',
-              sizes: '(max-width: 820px) min(79vw, 458px), min(36vw, 430px)'
+              sizes: '(max-width: 820px) min(79vw, 458px), min(36vw, 430px)',
             })}
             ${renderImage({
               class: 'story-photo-small',
@@ -55,7 +55,7 @@ ${renderCarousel({ menuCategories, renderImage })}
               alt: '',
               loading: 'lazy',
               decoding: 'async',
-              sizes: '(max-width: 820px) min(40vw, 229px), min(18vw, 215px)'
+              sizes: '(max-width: 820px) min(40vw, 229px), min(18vw, 215px)',
             })}
           </div>
           <div class="story-copy">

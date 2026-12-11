@@ -1,7 +1,11 @@
 /* ---------- Menu page ---------- */
-.menu-body { padding-block: clamp(28px, 4.5vw, 64px) 0; }
+.menu-body {
+  padding-block: clamp(28px, 4.5vw, 64px) 0;
+}
 
-.menu-section + .menu-section { margin-top: clamp(40px, 6vw, 76px); }
+.menu-section + .menu-section {
+  margin-top: clamp(40px, 6vw, 76px);
+}
 
 .menu-section-head {
   display: flex;
@@ -73,7 +77,9 @@
   text-align: center;
 }
 
-.dish-placeholder svg { color: var(--terracotta); }
+.dish-placeholder svg {
+  color: var(--terracotta);
+}
 
 .dish-body {
   display: flex;
@@ -88,7 +94,10 @@
   font: 700 22px/1.2 var(--heading);
 }
 
-.dish-body p { margin: 0; color: var(--body-ink); }
+.dish-body p {
+  margin: 0;
+  color: var(--body-ink);
+}
 
 .dish-tags {
   display: flex;
@@ -116,10 +125,20 @@
   color: var(--cream);
 }
 
-.dish-ask .dish-body { justify-content: center; padding: 28px; }
-.dish-ask .dish-title { color: var(--cream); }
-.dish-ask .dish-body p { color: rgb(252 246 237 / 88%); }
-.dish-ask .button { align-self: flex-start; margin-top: 8px; }
+.dish-ask .dish-body {
+  justify-content: center;
+  padding: 28px;
+}
+.dish-ask .dish-title {
+  color: var(--cream);
+}
+.dish-ask .dish-body p {
+  color: rgb(252 246 237 / 88%);
+}
+.dish-ask .button {
+  align-self: flex-start;
+  margin-top: 8px;
+}
 
 /* ---------- Event planning ---------- */
 .process {
@@ -127,17 +146,29 @@
   background: var(--sand);
 }
 
-.process-inner { padding-block: clamp(36px, 5.5vw, 70px); }
+.process-inner {
+  padding-block: clamp(36px, 5.5vw, 70px);
+}
 
-.process .section-title { font-size: clamp(28px, 3.4vw, 42px); }
+.process .section-title {
+  font-size: clamp(28px, 3.4vw, 42px);
+}
 
-.process-actions { margin-top: 28px; }
+.process-actions {
+  margin-top: 28px;
+}
 
 @media (max-width: 820px) {
-  .menu-section-head { align-items: flex-start; }
+  .menu-section-head {
+    align-items: flex-start;
+  }
 }
 
 @media (max-width: 620px) {
-  .dish-grid { grid-template-columns: minmax(0, 1fr); }
-  .process-actions .button { flex: 1 1 100%; }
+  .dish-grid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+  .process-actions .button {
+    flex: 1 1 100%;
+  }
 }

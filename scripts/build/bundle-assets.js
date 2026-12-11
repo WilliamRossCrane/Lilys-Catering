@@ -1,15 +1,15 @@
 import { build } from 'esbuild';
 
-export async function bundle(root, dist) {
+export async function bundleAssets(projectDirectory, outputDirectory) {
   const { outputFiles } = await build({
-    absWorkingDir: root,
+    absWorkingDir: projectDirectory,
     entryPoints: [
       { in: 'src/client/main.js', out: 'js/site' },
       { in: 'src/styles/site.css', out: 'css/site' },
     ],
-    outdir: dist,
+    outdir: outputDirectory,
     bundle: true,
-    // The classic browser bundle keeps direct file previews working.
+    // A classic script avoids module-loading restrictions when opened from disk.
     format: 'iife',
     minifyIdentifiers: true,
     minifyWhitespace: true,

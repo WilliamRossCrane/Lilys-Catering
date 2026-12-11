@@ -4,6 +4,16 @@ import { renderHome } from './home.js';
 import { renderMenu } from './menu.js';
 import { renderQuote } from './quote.js';
 
+/**
+ * @typedef {Object} PageDefinition
+ * @property {string} path Published filename, also used for navigation links.
+ * @property {string} bodyClass Page-specific styling hook.
+ * @property {string} navLabel Label shared by header and footer navigation.
+ * @property {string} title Browser document title.
+ * @property {function(Object): string} render Receives site data, menu data and renderImage.
+ */
+
+/** @type {PageDefinition[]} Order here also determines navigation order. */
 export const pages = [
   {
     path: 'index.html',
@@ -34,4 +44,3 @@ export const pages = [
     render: renderQuote,
   },
 ];
-

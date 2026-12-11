@@ -1,9 +1,13 @@
-import { renderPageBanner, renderSteps } from '../components/content.js';
+import { renderPageBanner, renderSteps } from '../components/page-sections.js';
 
 const steps = [
   { title: 'Your event', description: 'The occasion and the date.' },
   { title: 'Your guests', description: 'Roughly how many people are coming.' },
-  { title: 'Your menu', description: 'The dishes you like, pick-up or delivery, and any dietary needs such as gluten free or vegan.' },
+  {
+    title: 'Your menu',
+    description:
+      'The dishes you like, pick-up or delivery, and any dietary needs such as gluten free or vegan.',
+  },
 ];
 
 export function renderQuote() {

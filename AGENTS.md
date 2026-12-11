@@ -10,9 +10,10 @@ Lily’s Catering is a static site built with HTML, CSS and vanilla JavaScript. 
 - Store original photos and fonts in `src/assets/`. Use relative published paths such as `assets/images/fruit-platters.jpg` in templates and the menu data.
 - Update brand details and acknowledgement wording in `src/data/site.js`.
 - Edit page content in `src/pages/`. Reuse `src/layout.js` and `src/components/` for shared markup. The menu card templates live in `src/components/menu-cards.js`.
-- Register pages and generate the site through `scripts/build-site.js`. Keep browser interactions in `src/client/`.
-- The build generates responsive WebP variants using `scripts/images.js`. Keep originals in `src/assets/images/`; update the image display sizes in that script when changing layouts. Image dimensions and responsive markup are added at build time.
-- Keep page-specific rules and their breakpoints together in `src/styles/pages/`. Import page and shared styles through `src/styles/site.css`.
+- Register pages in `src/pages/page-registry.js`. `scripts/build-site.js` coordinates rendering and validation; bundling, image generation and safe output publishing live in `scripts/build/`.
+- Interactive components live in `src/components/<name>/`, with `render.js` for markup, `client.js` for browser behaviour and `styles.css` for component styles and breakpoints. `src/client/main.js` only mounts components. Keep simple shared markup in single component files.
+- The build generates responsive WebP variants using `scripts/build/generate-images.js`. Keep originals in `src/assets/images/`. Render photos with the injected `renderImage` helper from `src/components/responsive-image.js`; pass display sizes from the page or component using the photo. Do not rewrite generated HTML to add image attributes.
+- Keep page-specific rules and their breakpoints together in `src/styles/pages/`. `src/styles/shared.css` holds shared header, button, banner and step styles; `base.css` holds fonts, tokens and defaults. Import all styles through `src/styles/site.css`, preserving cascade order.
 - Regenerate `dist/` from source. Keep source, scripts and configuration in Git. The generated site is ignored by Git.
 
 ## Site conventions
@@ -25,6 +26,8 @@ Lily’s Catering is a static site built with HTML, CSS and vanilla JavaScript. 
 ## Validate changes
 
 - Run `npm ci` on a fresh checkout. Run `npm run build` after source changes that affect the generated site.
+- Use descriptive kebab-case filenames and comments that explain constraints or intent. Document shared inputs with short JSDoc contracts. Keep the component `render.js`, `client.js`, `styles.css` naming convention.
+- Run `npm run format` after source edits and `npm run format:check` before handover. Preserve embedded HTML template content; generated output and original assets are excluded from formatting.
 - Run `npm run check` to compare the pages, bundles and assets in `dist/` with the source. Run `git diff --check` to check the patch.
 - For visual or interaction changes, open the affected pages at phone and desktop widths. Check the relevant links, keyboard controls and form behaviour.
 - Update this guide when the project structure or validation workflow changes. Use Git history for routine change notes.

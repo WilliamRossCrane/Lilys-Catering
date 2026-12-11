@@ -1,11 +1,18 @@
 import { escapeHtml } from '../html.js';
 
 const missingPhoto = 'Photo coming soon';
-const cameraIcon = '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>';
+const cameraIcon =
+  '<svg aria-hidden="true" width="26" height="26" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M4 8h3l2-2.5h6L17 8h3a1 1 0 0 1 1 1v9a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1V9a1 1 0 0 1 1-1Z"/><circle cx="12" cy="13" r="3.5"/></svg>';
 
 function renderPreviewCard(dish, categoryName, renderImage) {
   const media = dish.photo
-    ? renderImage({ class: 'menu-preview-media', ...dish.photo, loading: 'lazy', decoding: 'async', sizes: '(max-width: 580px) 90vw, (max-width: 960px) 44vw, min(29vw, 367px)' })
+    ? renderImage({
+        class: 'menu-preview-media',
+        ...dish.photo,
+        loading: 'lazy',
+        decoding: 'async',
+        sizes: '(max-width: 580px) 90vw, (max-width: 960px) 44vw, min(29vw, 367px)',
+      })
     : `<p class="menu-preview-media menu-preview-placeholder">${missingPhoto}</p>`;
 
   return `              <article class="menu-card">
@@ -18,14 +25,22 @@ function renderPreviewCard(dish, categoryName, renderImage) {
 }
 
 export function renderMenuPreviewCards(categories, renderImage) {
-  return categories.flatMap((category) =>
-    category.dishes.map((dish) => renderPreviewCard(dish, category.name, renderImage))
-  ).join('\n');
+  return categories
+    .flatMap((category) =>
+      category.dishes.map((dish) => renderPreviewCard(dish, category.name, renderImage)),
+    )
+    .join('\n');
 }
 
 function renderDish(dish, renderImage) {
   const media = dish.photo
-    ? renderImage({ class: 'dish-photo', ...dish.photo, loading: 'lazy', decoding: 'async', sizes: '(max-width: 620px) 90vw, min(44vw, 563px)' })
+    ? renderImage({
+        class: 'dish-photo',
+        ...dish.photo,
+        loading: 'lazy',
+        decoding: 'async',
+        sizes: '(max-width: 620px) 90vw, min(44vw, 563px)',
+      })
     : `<div class="dish-placeholder">${cameraIcon}<span>${missingPhoto}</span></div>`;
   const tags = dish.tags?.length
     ? `\n                <ul class="dish-tags" role="list">${dish.tags.map((tag) => `<li>${escapeHtml(tag)}</li>`).join('')}</ul>`
@@ -51,13 +66,15 @@ function renderMenuCategory(category, finalCard, renderImage) {
             <h2 id="${id}" class="menu-section-title">${escapeHtml(category.name)}</h2>${note}
           </div>
           <ul class="dish-grid" role="list">
-${category.dishes.map(dish => renderDish(dish, renderImage)).join('\n')}${finalCard ? `\n${finalCard}` : ''}
+${category.dishes.map((dish) => renderDish(dish, renderImage)).join('\n')}${finalCard ? `\n${finalCard}` : ''}
           </ul>
         </section>`;
 }
 
 export function renderMenuSections(categories, finalCard, renderImage) {
-  return categories.map((category, index) =>
-    renderMenuCategory(category, index === categories.length - 1 ? finalCard : '', renderImage)
-  ).join('\n');
+  return categories
+    .map((category, index) =>
+      renderMenuCategory(category, index === categories.length - 1 ? finalCard : '', renderImage),
+    )
+    .join('\n');
 }

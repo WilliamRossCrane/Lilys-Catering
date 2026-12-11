@@ -8,7 +8,8 @@ export function mountCarousel(menu) {
   const rotationButton = controls.querySelector('.rotation-button');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 
-  // Repeat enough cards to fill the widest viewport as the track wraps.
+  // Three copies cover the widest CSS layout while the track wraps. Hide them from
+  // assistive technology and keyboard navigation to avoid announcing duplicate dishes.
   const repeatedCards = cards.slice(0, 3).map((card) => {
     const repeat = card.cloneNode(true);
     const originalLink = card.querySelector('.menu-item');
@@ -44,8 +45,14 @@ export function mountCarousel(menu) {
   }
 
   function updatePlayback() {
-    const canPlay = inView && loopDistance > 0 && !paused && !mouseOver &&
-      !document.hidden && !welcome?.open && !viewport.matches(':focus-within');
+    const canPlay =
+      inView &&
+      loopDistance > 0 &&
+      !paused &&
+      !mouseOver &&
+      !document.hidden &&
+      !welcome?.open &&
+      !viewport.matches(':focus-within');
 
     if (canPlay && !frame) {
       position = viewport.scrollLeft;
@@ -70,7 +77,9 @@ export function mountCarousel(menu) {
 
     controls.hidden = !scrollable;
     rotationButton.hidden = !looping;
-    repeatedCards.forEach((card) => { card.hidden = !looping; });
+    repeatedCards.forEach((card) => {
+      card.hidden = !looping;
+    });
     viewport.classList.toggle('is-looping', looping);
 
     const first = cards[0].getBoundingClientRect().left;
@@ -105,11 +114,20 @@ export function mountCarousel(menu) {
     const current = Math.min(lastSlideIndex, Math.round(viewport.scrollLeft / cardSpacing));
     let index;
     switch (event.key) {
-      case 'ArrowLeft': index = Math.max(0, current - 1); break;
-      case 'ArrowRight': index = Math.min(lastSlideIndex, current + 1); break;
-      case 'Home': index = 0; break;
-      case 'End': index = lastSlideIndex; break;
-      default: return;
+      case 'ArrowLeft':
+        index = Math.max(0, current - 1);
+        break;
+      case 'ArrowRight':
+        index = Math.min(lastSlideIndex, current + 1);
+        break;
+      case 'Home':
+        index = 0;
+        break;
+      case 'End':
+        index = lastSlideIndex;
+        break;
+      default:
+        return;
     }
     event.preventDefault();
     goTo(index);

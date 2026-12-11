@@ -9,7 +9,8 @@ export const menuCategories = [
       {
         id: 'gourmet-sandwiches',
         name: 'Gourmet sandwiches',
-        description: 'Focaccia sandwiches with ham, chicken or salami, cheese, tomato and fresh salad.',
+        description:
+          'Focaccia sandwiches with ham, chicken or salami, cheese, tomato and fresh salad.',
         photo: {
           src: 'assets/images/gourmet-sandwiches.jpg',
           alt: 'Gourmet focaccia sandwiches cut in halves, filled with ham, chicken, salami, cheese, tomato and salad leaves',
@@ -19,7 +20,8 @@ export const menuCategories = [
       {
         id: 'tiered-sandwiches',
         name: 'Two and three tier sandwiches',
-        description: 'Classic finger sandwiches with ham, cheese, tomato and fresh leaves, in two or three tier sets.',
+        description:
+          'Classic finger sandwiches with ham, cheese, tomato and fresh leaves, in two or three tier sets.',
         photo: {
           src: 'assets/images/finger-sandwiches.jpg',
           alt: 'A box of soft white finger sandwiches with ham, cheese, tomato and rocket, topped with edible flowers',
@@ -36,7 +38,8 @@ export const menuCategories = [
       {
         id: 'antipasto-platters',
         name: 'Antipasto platters',
-        description: 'Cheeses, cured meats, fresh fruit, dips, olives and nuts, finished with edible flowers.',
+        description:
+          'Cheeses, cured meats, fresh fruit, dips, olives and nuts, finished with edible flowers.',
         photo: {
           src: 'assets/images/antipasto-platter.jpg',
           alt: 'Close view of an antipasto platter with sliced cheese, kabana sticks, salami, strawberries, blueberries, carrot, mixed nuts, olives and edible flowers',

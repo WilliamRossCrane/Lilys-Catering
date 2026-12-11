@@ -1,10 +1,14 @@
-import { renderPageBanner, renderSteps } from '../components/content.js';
+import { renderPageBanner, renderSteps } from '../components/page-sections.js';
 import { renderMenuSections } from '../components/menu-cards.js';
 
 const steps = [
   { title: 'Your event', description: 'What’s the occasion, and when is it?' },
   { title: 'Your guests', description: 'Roughly how many people are coming?' },
-  { title: 'Your menu', description: 'Which dishes caught your eye, and are there any dietary requirements we should know about?' },
+  {
+    title: 'Your menu',
+    description:
+      'Which dishes caught your eye, and are there any dietary requirements we should know about?',
+  },
 ];
 
 const quoteInvitation = `            <li class="dish dish-ask">
