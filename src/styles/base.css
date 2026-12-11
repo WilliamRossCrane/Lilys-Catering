@@ -50,6 +50,20 @@
   box-sizing: border-box;
 }
 
+/* Native navigation keeps links and history intact; unsupported browsers navigate normally. */
+@media (prefers-reduced-motion: no-preference) {
+  @view-transition {
+    navigation: auto;
+  }
+
+  ::view-transition-group(root),
+  ::view-transition-old(root),
+  ::view-transition-new(root) {
+    animation-duration: 150ms;
+    animation-timing-function: ease-out;
+  }
+}
+
 /* Matches the footer, so any extra height on tall screens reads as part of it. */
 html {
   background: var(--band-deep);
