@@ -19,8 +19,8 @@ ${renderMenuPreviewCards(menuCategories, renderImage)}
             </div>
           </div>
           <div class="menu-preview-actions">
-            <a href="menu.html" class="full-menu-link">View full menu <span aria-hidden="true">→</span></a>
-            <a href="quote.html" class="button button-secondary">Get a quote</a>
+            <a href="menu.html" class="full-menu-link">View the menu <span aria-hidden="true">→</span></a>
+            <a href="quote.html" class="button button-secondary">Get a catering quote</a>
           </div>
         </div>
       </section>`;

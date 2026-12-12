@@ -87,6 +87,16 @@ A dedicated enquiry page designed to allow customers to provide information abou
 
 The form is currently presented as a preview, with submission awaiting an approved production form service.
 
+Menu enquiry links carry a stable dish ID to the quote page, where recognised choices
+are preselected. Unknown IDs are ignored. The form remains disabled, including when
+a dish is selected.
+
+Before enabling submissions, confirm the form endpoint and recipient with the owner.
+Then configure delivery, remove the disabled preview state, and implement accessible
+success and failure messages. Test a real enquiry reaching the approved recipient
+and a failed request preserving the visitor’s details before publishing. Do not
+promise a response time until it has been confirmed by the owner.
+
 ### 👉 Acknowledgement of Country
 
 A reusable welcome component recognising the Traditional Custodians of Country while providing a respectful introduction to the website.

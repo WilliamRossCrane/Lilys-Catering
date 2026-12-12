@@ -20,6 +20,7 @@ ${banner}
           <p>With 15 years of experience as a chef and an established background in catering, I bring knowledge, skill and a genuine passion for creating quality food. I believe good food is about more than just what’s on the plate. It’s about bringing people together, making people feel welcome and being part of special moments and occasions.</p>
           <p>As a 100% Indigenous-owned catering business, I provide catering for all types of events and occasions, from corporate functions to private celebrations and family gatherings. My focus is on quality food, presentation and friendly service.</p>
           <p>With food prepared, packaged and ready for pick-up or delivery, I make catering convenient without compromising on quality.</p>
+          <a href="quote.html" class="button">Get a catering quote</a>
         </div>
         <aside class="about-aside" aria-label="${brand} at a glance">
           ${renderImage({
@@ -28,7 +29,8 @@ ${banner}
             fetchpriority: 'high',
             src: 'assets/images/gourmet-sandwiches.jpg',
             alt: 'Gourmet focaccia sandwiches cut in halves, filled with ham, chicken, salami, cheese, tomato and salad leaves',
-            sizes: '(max-width: 620px) 90vw, (max-width: 820px) 44vw, min(35vw, 440px)',
+            sizes:
+              '(max-width: 620px) 90vw, (max-width: 820px) 44vw, (max-width: 1257px) 35vw, 440px',
           })}
           <div class="fact-card">
             <h2>At a glance</h2>

@@ -174,8 +174,12 @@
     height: 48px;
   }
 
-  body:not(.quote-page) .site-footer {
-    padding-bottom: 72px;
+  .menu-page main a {
+    scroll-margin-bottom: 100px;
+  }
+
+  .menu-page main {
+    padding-bottom: calc(80px + env(safe-area-inset-bottom));
   }
 
   .mobile-quote-bar {

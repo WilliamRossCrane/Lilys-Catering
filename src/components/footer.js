@@ -14,7 +14,7 @@ export function renderFooter(site, page, pages) {
             <h2 class="footer-heading">Get in touch</h2>
             <p>Catering for Bundaberg and surrounds, ready for pick-up or delivery.</p>
             <!-- Add the approved phone number and email address here once confirmed. -->
-            <a href="quote.html" class="button button-light">Get a quote</a>
+            <a href="quote.html" class="button button-light">Get a catering quote</a>
           </div>
         </div>
         <nav aria-label="Footer" class="footer-nav">
@@ -30,5 +30,5 @@ ${renderNavigation(pages, page)}
         </section>
       </div>
     </footer>
-    <div class="mobile-quote-bar"><a href="quote.html" class="button">Get a quote</a></div>`;
+    ${page.path === 'menu.html' ? '<div class="mobile-quote-bar" hidden><a href="quote.html" class="button">Get a catering quote</a></div>' : ''}`;
 }

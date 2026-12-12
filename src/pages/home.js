@@ -13,8 +13,8 @@ export function renderHome({ site, menuCategories, renderImage }) {
             <h1 class="hero-title">Good food that brings <em class="hero-emphasis">people</em> together</h1>
             <p class="hero-summary">Platters, sandwiches and scones for workplaces, families and community events around Bundaberg.</p>
             <div class="hero-actions">
-              <a href="quote.html" class="button button-light">Get a quote now</a>
-              <a href="menu.html" class="button button-outline-light">See the menu</a>
+              <a href="quote.html" class="button button-light">Get a catering quote</a>
+              <a href="menu.html" class="button button-outline-light">View the menu</a>
             </div>
           </div>
           <div class="hero-media">
@@ -23,7 +23,8 @@ export function renderHome({ site, menuCategories, renderImage }) {
               alt: 'An antipasto platter in a box with sliced cheese, cubed cheese, cured meats, green grapes, strawberries, carrot sticks, cucumber, dips and edible flowers',
               class: 'hero-photo',
               fetchpriority: 'high',
-              sizes: '(max-width: 720px) min(90vw, 342px), min(38vw, 427px)',
+              sizes:
+                '(max-width: 380px) 90vw, (max-width: 720px) 342px, (max-width: 1123px) 38vw, 427px',
             })}
           </div>
         </div>
@@ -47,7 +48,8 @@ ${renderCarousel({ menuCategories, renderImage })}
               alt: '',
               loading: 'eager',
               decoding: 'async',
-              sizes: '(max-width: 820px) min(79vw, 458px), min(36vw, 430px)',
+              sizes:
+                '(max-width: 579px) 79vw, (max-width: 820px) 458px, (max-width: 1194px) 36vw, 430px',
             })}
             ${renderImage({
               class: 'story-photo-small',
@@ -55,7 +57,8 @@ ${renderCarousel({ menuCategories, renderImage })}
               alt: '',
               loading: 'eager',
               decoding: 'async',
-              sizes: '(max-width: 820px) min(40vw, 229px), min(18vw, 215px)',
+              sizes:
+                '(max-width: 572px) 40vw, (max-width: 820px) 229px, (max-width: 1194px) 18vw, 215px',
             })}
           </div>
           <div class="story-copy">
@@ -65,7 +68,7 @@ ${renderCarousel({ menuCategories, renderImage })}
             <p class="diet-note"><span><strong>Gluten free and vegan available.</strong> Just let us know when you ask for a quote.</span></p>
             <div class="story-actions">
               <a class="button" href="about.html">About ${brand}</a>
-              <a class="full-menu-link" href="quote.html">Get a quote <span aria-hidden="true">→</span></a>
+              <a class="full-menu-link" href="quote.html">Get a catering quote <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>

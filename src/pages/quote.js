@@ -1,4 +1,5 @@
 import { renderPageBanner, renderSteps } from '../components/page-sections.js';
+import { escapeHtml } from '../html.js';
 
 const steps = [
   { title: 'Your event', description: 'The occasion and the date.' },
@@ -10,11 +11,11 @@ const steps = [
   },
 ];
 
-export function renderQuote() {
+export function renderQuote({ menuCategories }) {
   const banner = renderPageBanner({
     id: 'quote-title',
     eyebrow: 'Catering quotes',
-    title: 'Get a quote now',
+    title: 'Get a catering quote',
     lead: 'Tell us when you’re getting together, how many people are coming and what you’d like on the table.',
   });
 
@@ -24,11 +25,12 @@ ${banner}
         <div class="quote-aside">
           <h2>What to tell us</h2>
 ${renderSteps(steps)}
-          <a href="menu.html" class="full-menu-link">View full menu <span aria-hidden="true">→</span></a>
+          <a href="menu.html" class="full-menu-link">View the menu <span aria-hidden="true">→</span></a>
         </div>
         <form class="quote-form" method="post" aria-labelledby="quote-form-title" aria-describedby="quote-status">
           <h2 id="quote-form-title" class="card-title">Your event details</h2>
           <p id="quote-status" class="quote-status">Form preview. Online quote requests aren’t available yet.</p>
+          <p data-selected-dish hidden></p>
           <fieldset disabled>
             <div class="quote-fields">
               <label for="quote-name">Name
@@ -43,11 +45,23 @@ ${renderSteps(steps)}
               <label for="quote-guests">Guest count
                 <input id="quote-guests" name="guest_count" type="number" inputmode="numeric" min="1" step="1" required>
               </label>
-              <label class="quote-needs" for="quote-needs">Catering needs
-                <textarea id="quote-needs" name="catering_needs" rows="5" required placeholder="Dishes you like, pick-up or delivery, dietary needs (gluten free, vegan)"></textarea>
+              <label class="quote-needs" for="quote-dish">Food preference (optional)
+                <select id="quote-dish" name="dish">
+                  <option value="">Not sure yet — help me choose</option>
+${menuCategories
+  .flatMap((category) => category.dishes)
+  .map(
+    (dish) =>
+      `                  <option value="${escapeHtml(dish.id)}">${escapeHtml(dish.name)}</option>`,
+  )
+  .join('\n')}
+                </select>
+              </label>
+              <label class="quote-needs" for="quote-needs">Extra details (optional)
+                <textarea id="quote-needs" name="catering_needs" rows="3" placeholder="Other dishes, pick-up or delivery, and any dietary needs"></textarea>
               </label>
             </div>
-            <button type="submit" class="button">Send enquiry</button>
+            <button type="submit" class="button">Request a catering quote</button>
           </fieldset>
         </form>
       </div>

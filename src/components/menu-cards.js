@@ -11,7 +11,7 @@ function renderPreviewCard(dish, categoryName, renderImage) {
         ...dish.photo,
         loading: 'eager',
         decoding: 'async',
-        sizes: '(max-width: 580px) 90vw, (max-width: 960px) 44vw, min(29vw, 367px)',
+        sizes: '(max-width: 580px) 90vw, (max-width: 960px) 44vw, (max-width: 1265px) 29vw, 367px',
       })
     : `<p class="menu-preview-media menu-preview-placeholder">${missingPhoto}</p>`;
 
@@ -39,7 +39,7 @@ function renderDish(dish, renderImage) {
         ...dish.photo,
         loading: 'eager',
         decoding: 'async',
-        sizes: '(max-width: 620px) 90vw, min(44vw, 563px)',
+        sizes: '(max-width: 620px) 90vw, (max-width: 1279px) 44vw, 563px',
       })
     : `<div class="dish-placeholder">${cameraIcon}<span>${missingPhoto}</span></div>`;
   const tags = dish.tags?.length
@@ -51,6 +51,7 @@ function renderDish(dish, renderImage) {
               <div class="dish-body">
                 <h3 class="dish-title">${escapeHtml(dish.name)}</h3>
                 <p>${escapeHtml(dish.description)}</p>${tags}
+                <a class="full-menu-link" href="quote.html?dish=${encodeURIComponent(dish.id)}" aria-label="Enquire about ${escapeHtml(dish.name)}">Enquire about this dish <span aria-hidden="true">→</span></a>
               </div>
             </li>`;
 }

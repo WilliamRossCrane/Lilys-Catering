@@ -15,7 +15,7 @@ const quoteInvitation = `            <li class="dish dish-ask">
               <div class="dish-body">
                 <h3 class="dish-title">Something else in mind?</h3>
                 <p>Tell us about your event and what you’d like on the table, and we’ll put a quote together.</p>
-                <a href="quote.html" class="button button-light">Get a quote</a>
+                <a href="quote.html" class="button button-light">Get a catering quote</a>
               </div>
             </li>`;
 
@@ -36,7 +36,7 @@ ${renderMenuSections(menuCategories, quoteInvitation, renderImage)}
         <div class="page-inner process-inner">
           <h2 id="menu-process-title" class="section-title">Planning your event?</h2>
 ${renderSteps(steps)}
-          <div class="process-actions"><a href="quote.html" class="button">Get a quote</a></div>
+          <div class="process-actions"><a href="quote.html" class="button">Get a catering quote</a></div>
         </div>
       </section>
     </main>`;
