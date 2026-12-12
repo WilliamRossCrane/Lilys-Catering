@@ -1,6 +1,5 @@
 @import './base.css';
 @import '../components/ownership-badge/styles.css';
-@import '../components/page-transition/styles.css';
 @import './shared.css';
 @import '../components/carousel/styles.css';
 @import './pages/home.css';

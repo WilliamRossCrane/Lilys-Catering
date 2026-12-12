@@ -51,51 +51,6 @@
   box-sizing: border-box;
 }
 
-/* Native navigation keeps links and history intact; unsupported browsers navigate normally. */
-@media (prefers-reduced-motion: no-preference) {
-  @view-transition {
-    navigation: auto;
-  }
-
-  main {
-    view-transition-name: page-content;
-  }
-
-  /* Keep the site chrome still and fade only the main content, without resizing it. */
-  ::view-transition-group(root),
-  ::view-transition-group(page-content) {
-    animation: none;
-  }
-
-  ::view-transition-old(root) {
-    display: none;
-  }
-
-  ::view-transition-new(root) {
-    animation: none;
-  }
-
-  ::view-transition-old(page-content) {
-    animation: page-fade-out 150ms ease-out both;
-  }
-
-  ::view-transition-new(page-content) {
-    animation: page-fade-in 150ms ease-out both;
-  }
-
-  @keyframes page-fade-out {
-    to {
-      opacity: 0;
-    }
-  }
-
-  @keyframes page-fade-in {
-    from {
-      opacity: 0;
-    }
-  }
-}
-
 /* Matches the footer, so any extra height on tall screens reads as part of it. */
 html {
   background: var(--band-deep);

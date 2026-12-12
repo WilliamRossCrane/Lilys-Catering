@@ -18,6 +18,10 @@ const { images: imageMetadataBySource, generated: generatedAssets } =
   await generateImages(sourceAssets);
 const renderImage = createImageRenderer(imageMetadataBySource);
 const expectedFiles = new Map([...sourceAssets, ...generatedAssets]);
+const renderedPages = pages.map((page) => ({
+  ...page,
+  content: page.render({ site, menuCategories, renderImage }),
+}));
 for (const page of pages) {
   expectedFiles.set(
     page.path,
@@ -26,7 +30,14 @@ for (const page of pages) {
         site,
         page,
         pages,
-        content: page.render({ site, menuCategories, renderImage }),
+        content: renderedPages
+          .map((item) =>
+            item.content.replace(
+              '<main',
+              `<main data-page-path="${item.path}" data-page-class="${item.bodyClass}" data-page-title="${item.title.replaceAll('&', '&amp;').replaceAll('"', '&quot;')}"${item.path === page.path ? '' : ' hidden'}`,
+            ),
+          )
+          .join('\n'),
       }),
     ),
   );

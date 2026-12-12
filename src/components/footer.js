@@ -30,5 +30,5 @@ ${renderNavigation(pages, page)}
         </section>
       </div>
     </footer>
-    ${page.path === 'menu.html' ? '<div class="mobile-quote-bar" hidden><a href="quote.html" class="button">Get a catering quote</a></div>' : ''}`;
+    <div class="mobile-quote-bar" hidden><a href="quote.html" class="button">Get a catering quote</a></div>`;
 }

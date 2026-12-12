@@ -56,7 +56,8 @@
   text-decoration-color: var(--terracotta);
 }
 
-.header-nav .nav-quote {
+.header-nav .nav-quote,
+.header-nav .nav-quote:is(:hover, :focus-visible, :active) {
   min-height: 44px;
   padding: 7px 16px;
   text-decoration: none;
