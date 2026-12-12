@@ -112,16 +112,16 @@ Responsive navigation, catering cards, typography, images and page layouts desig
 
 The project separates development source files, reusable components, content and build processes to make the codebase easier to navigate and maintain.
 
-| Directory | Purpose |
-|---|---|
-| `src/assets/` | Original images, fonts and related assets |
-| `src/client/` | Browser-side JavaScript functionality |
-| `src/components/` | Reusable website components |
-| `src/data/` | Centralised website and menu content |
-| `src/pages/` | Individual page templates |
-| `src/styles/` | Shared and page-specific styling |
-| `scripts/` | Website build and optimisation scripts |
-| `dist/` | Generated production-ready website |
+| Directory         | Purpose                                   |
+| ----------------- | ----------------------------------------- |
+| `src/assets/`     | Original images, fonts and related assets |
+| `src/client/`     | Browser-side JavaScript functionality     |
+| `src/components/` | Reusable website components               |
+| `src/data/`       | Centralised website and menu content      |
+| `src/pages/`      | Individual page templates                 |
+| `src/styles/`     | Shared and page-specific styling          |
+| `scripts/`        | Website build and optimisation scripts    |
+| `dist/`           | Generated production-ready website        |
 
 All development takes place within the source directory. The production website is generated into the `dist/` directory during the build process.
 
@@ -131,13 +131,13 @@ The project uses Node.js and npm to manage development dependencies and generate
 
 **Available commands:**
 
-| Command | Purpose |
-|---|---|
-| `npm ci` | Install project dependencies |
-| `npm run build` | Generate the production website |
-| `npm run check` | Verify generated website files |
-| `npm run format` | Format project source files |
-| `npm run format:check` | Verify code formatting |
+| Command                | Purpose                         |
+| ---------------------- | ------------------------------- |
+| `npm ci`               | Install project dependencies    |
+| `npm run build`        | Generate the production website |
+| `npm run check`        | Verify generated website files  |
+| `npm run format`       | Format project source files     |
+| `npm run format:check` | Verify code formatting          |
 
 The website is configured for deployment through Vercel using the generated `dist/` directory.
 

@@ -11,7 +11,17 @@ export function renderLayout({ site, page, pages, content }) {
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${escapeHtml(page.title)}</title>
-    <link rel="stylesheet" href="css/site.css">
+    <script>
+      // Local files cannot reliably use cross-document view transitions.
+      if (location.protocol === 'file:' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
+        document.documentElement.classList.add('local-page', 'local-page-loading');
+        // Keep the page usable if the main bundle fails to load.
+        setTimeout(() => document.documentElement.classList.remove('local-page-loading'), 1500);
+      }
+    </script>
+    <link rel="preload" href="assets/fonts/mulish-latin.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="assets/fonts/playfair-display-latin.woff2" as="font" type="font/woff2" crossorigin>
+${page.bodyClass === 'home-page' ? '    <link rel="preload" href="assets/fonts/playfair-display-latin-italic.woff2" as="font" type="font/woff2" crossorigin>\n' : ''}    <link rel="stylesheet" href="css/site.css">
     <script src="js/site.js" defer></script>
   </head>
   <body class="${escapeHtml(page.bodyClass)}">
