@@ -24,6 +24,8 @@ ${banner}
         <aside class="about-aside" aria-label="${brand} at a glance">
           ${renderImage({
             class: 'about-photo',
+            loading: 'eager',
+            fetchpriority: 'high',
             src: 'assets/images/gourmet-sandwiches.jpg',
             alt: 'Gourmet focaccia sandwiches cut in halves, filled with ham, chicken, salami, cheese, tomato and salad leaves',
             sizes: '(max-width: 620px) 90vw, (max-width: 820px) 44vw, min(35vw, 440px)',

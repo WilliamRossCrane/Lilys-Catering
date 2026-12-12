@@ -2,6 +2,7 @@ import { createServer } from 'node:http';
 import { readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { createHash } from 'node:crypto';
 
 const root = fileURLToPath(new URL('../dist/', import.meta.url));
 const types = {
@@ -15,7 +16,7 @@ const types = {
   '.woff2': 'font/woff2',
 };
 
-// Serve generated output locally, without caching edits or exposing the source tree.
+// Revalidate cached assets so navigation reuses bytes while rebuilds stay up to date.
 const server = createServer(async (request, response) => {
   try {
     const pathname = decodeURIComponent(new URL(request.url, 'http://localhost').pathname);
@@ -25,9 +26,15 @@ const server = createServer(async (request, response) => {
       return;
     }
     const content = await readFile(path);
+    const etag = `"${createHash('sha256').update(content).digest('hex')}"`;
+    response.setHeader('Cache-Control', 'no-cache');
+    response.setHeader('ETag', etag);
+    if (request.headers['if-none-match'] === etag) {
+      response.writeHead(304).end();
+      return;
+    }
     response.writeHead(200, {
       'Content-Type': types[extname(path)] || 'application/octet-stream',
-      'Cache-Control': 'no-store',
     });
     response.end(request.method === 'HEAD' ? undefined : content);
   } catch {

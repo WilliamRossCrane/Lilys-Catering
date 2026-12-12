@@ -12,6 +12,14 @@ export function renderLayout({ site, page, pages, content }) {
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>${escapeHtml(page.title)}</title>
     <script>
+      // Keep content hidden until its images are decoded, even when native transitions skip.
+      document.documentElement.classList.add('content-loading');
+      window.addEventListener('pagereveal', event => {
+        if (document.documentElement.classList.contains('content-loading')) {
+          event.viewTransition?.skipTransition();
+        }
+      });
+      setTimeout(() => document.documentElement.classList.remove('content-loading'), 3500);
       // Local files cannot reliably use cross-document view transitions.
       if (location.protocol === 'file:' && !matchMedia('(prefers-reduced-motion: reduce)').matches) {
         document.documentElement.classList.add('local-page', 'local-page-loading');

@@ -1,11 +1,45 @@
-/** Fade local-file navigation; hosted pages use native cross-document transitions. */
-export function mountPageTransition() {
-  if (location.protocol !== 'file:') return;
+/** This small catalogue loads all photos before revealing content, including carousel copies. */
+async function waitForPageContent() {
+  // Font metrics and mounted components must settle before choosing responsive images.
+  await document.fonts.ready;
+  const images = [...document.querySelectorAll('main img')];
+  await Promise.allSettled(
+    images.map(async (image) => {
+      if (!image.complete) {
+        await new Promise((resolve) => {
+          const finish = () => {
+            image.removeEventListener('load', finish);
+            image.removeEventListener('error', finish);
+            resolve();
+          };
+          image.addEventListener('load', finish);
+          image.addEventListener('error', finish);
+        });
+      }
+      try {
+        await image.decode();
+      } catch {
+        // A responsive source change can cancel decoding; retry the selected source once.
+        if (image.naturalWidth) await image.decode().catch(() => {});
+      }
+    }),
+  );
+}
 
+/** Prepare content before native transitions, with a fade fallback for local files. */
+export function mountPageTransition() {
   const root = document.documentElement;
   const reducedMotion = matchMedia('(prefers-reduced-motion: reduce)');
-  const reveal = () => root.classList.remove('local-page-loading', 'local-page-leaving');
-  document.fonts.ready.then(reveal);
+  const reveal = () =>
+    root.classList.remove('content-loading', 'local-page-loading', 'local-page-leaving');
+  Promise.race([
+    waitForPageContent(),
+    // A failed request must not hold the whole page indefinitely.
+    new Promise((resolve) => setTimeout(resolve, 3000)),
+  ]).then(() => {
+    reveal();
+  });
+  if (location.protocol !== 'file:') return;
   window.addEventListener('pageshow', (event) => {
     if (event.persisted) reveal();
   });

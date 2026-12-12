@@ -23,9 +23,9 @@ export function createImageRenderer(imageMetadataBySource) {
         const fallback =
           image.variants.find((variant) => variant.width >= 768) ?? image.variants.at(-1);
         Object.assign(output, {
-          src: fallback.path,
-          srcset: image.variants.map((variant) => `${variant.path} ${variant.width}w`).join(', '),
           sizes,
+          srcset: image.variants.map((variant) => `${variant.path} ${variant.width}w`).join(', '),
+          src: fallback.path,
           width: image.width,
           height: image.height,
         });

@@ -45,7 +45,7 @@ ${renderCarousel({ menuCategories, renderImage })}
               class: 'story-photo-main',
               src: 'assets/images/antipasto-platter.jpg',
               alt: '',
-              loading: 'lazy',
+              loading: 'eager',
               decoding: 'async',
               sizes: '(max-width: 820px) min(79vw, 458px), min(36vw, 430px)',
             })}
@@ -53,7 +53,7 @@ ${renderCarousel({ menuCategories, renderImage })}
               class: 'story-photo-small',
               src: 'assets/images/finger-sandwiches.jpg',
               alt: '',
-              loading: 'lazy',
+              loading: 'eager',
               decoding: 'async',
               sizes: '(max-width: 820px) min(40vw, 229px), min(18vw, 215px)',
             })}

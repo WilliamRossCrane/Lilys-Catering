@@ -9,7 +9,7 @@ function renderPreviewCard(dish, categoryName, renderImage) {
     ? renderImage({
         class: 'menu-preview-media',
         ...dish.photo,
-        loading: 'lazy',
+        loading: 'eager',
         decoding: 'async',
         sizes: '(max-width: 580px) 90vw, (max-width: 960px) 44vw, min(29vw, 367px)',
       })
@@ -37,7 +37,7 @@ function renderDish(dish, renderImage) {
     ? renderImage({
         class: 'dish-photo',
         ...dish.photo,
-        loading: 'lazy',
+        loading: 'eager',
         decoding: 'async',
         sizes: '(max-width: 620px) 90vw, min(44vw, 563px)',
       })
