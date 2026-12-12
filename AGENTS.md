@@ -25,6 +25,8 @@ Lily’s Catering is a static site built with HTML, CSS and vanilla JavaScript. 
 
 ## Validate changes
 
+- Use `npm run preview` to serve the generated site at `http://127.0.0.1:4173` when checking native page transitions. Rebuild after source changes; the preview does not rebuild automatically.
+
 - Run `npm ci` on a fresh checkout. Run `npm run build` after source changes that affect the generated site.
 - Use descriptive kebab-case filenames and comments that explain constraints or intent. Document shared inputs with short JSDoc contracts. Keep the component `render.js`, `client.js`, `styles.css` naming convention.
 - Run `npm run format` after source edits and `npm run format:check` before handover. Preserve embedded HTML template content; generated output and original assets are excluded from formatting.

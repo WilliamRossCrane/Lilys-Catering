@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "preview": "node scripts/preview-site.js",
     "build": "node scripts/build-site.js",
     "check": "node scripts/build-site.js --check",
     "format": "prettier --write .",

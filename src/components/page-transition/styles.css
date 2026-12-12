@@ -1,10 +1,10 @@
 @media (prefers-reduced-motion: no-preference) {
-  .local-page body {
+  .local-page main {
     transition: opacity 180ms ease-out;
   }
 
-  .local-page-loading body,
-  .local-page-leaving body {
+  .local-page-loading main,
+  .local-page-leaving main {
     opacity: 0;
   }
 }

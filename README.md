@@ -24,6 +24,11 @@ A particular focus has been placed on improving code organisation, maintainabili
 
 **Website Preview:** [lilys-catering.vercel.app](https://lilys-catering.vercel.app/)
 
+For a local preview, run `npm run build`, then `npm run preview` and open
+[localhost](http://127.0.0.1:4173). This serves the generated site over HTTP so native
+page transitions can run. Rebuild after source edits and refresh the browser.
+Stop the server with Ctrl+C.
+
 ## 📌 Project Overview
 
 Lily’s Catering is designed to provide a digital presence for a local Indigenous-owned catering business, combining professional presentation with a warm, approachable and home-style identity.
