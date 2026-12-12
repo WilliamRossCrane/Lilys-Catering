@@ -1,0 +1,16 @@
+@media (prefers-reduced-motion: no-preference) {
+  .ownership-badge-seen::before {
+    animation: ownership-dot-pulse 1800ms ease-out infinite;
+  }
+
+  /* Animate only the ring: the dot remains solid and the label stays still. */
+  @keyframes ownership-dot-pulse {
+    from {
+      box-shadow: 0 0 0 0 rgb(223 171 141 / 40%);
+    }
+    80%,
+    to {
+      box-shadow: 0 0 0 6px rgb(223 171 141 / 0%);
+    }
+  }
+}

@@ -16,7 +16,7 @@ function renderPreviewCard(dish, categoryName, renderImage) {
     : `<p class="menu-preview-media menu-preview-placeholder">${missingPhoto}</p>`;
 
   return `              <article class="menu-card">
-                ${media}
+                ${dish.photo ? `<div class="food-photo-frame">${media}</div>` : media}
                 <div class="menu-preview-copy">
                   <p class="category">${escapeHtml(categoryName)}</p>
                   <h3 class="card-title"><a class="menu-item" href="menu.html#${escapeHtml(dish.id)}">${escapeHtml(dish.name)}</a></h3>
@@ -47,7 +47,7 @@ function renderDish(dish, renderImage) {
     : '';
 
   return `            <li id="${escapeHtml(dish.id)}" class="dish">
-              ${media}
+              ${dish.photo ? `<div class="food-photo-frame">${media}</div>` : media}
               <div class="dish-body">
                 <h3 class="dish-title">${escapeHtml(dish.name)}</h3>
                 <p>${escapeHtml(dish.description)}</p>${tags}

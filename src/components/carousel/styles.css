@@ -33,6 +33,8 @@
   overflow-x: auto;
   scroll-snap-type: x mandatory;
   padding-bottom: 12px;
+  padding-top: 4px;
+  margin-top: -4px;
 }
 
 .menu-viewport.is-looping {
@@ -156,6 +158,71 @@
 .arrow-button:hover,
 .rotation-button:hover {
   background: var(--sand);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .arrow-button svg {
+    transition: transform 160ms ease;
+  }
+
+  .arrow-button[data-step='previous']:focus-visible svg {
+    transform: translateX(-2px);
+  }
+
+  .arrow-button[data-step='next']:focus-visible svg {
+    transform: translateX(2px);
+  }
+
+  .menu-card {
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease,
+      border-color 180ms ease;
+  }
+
+  img.menu-preview-media {
+    transition: transform 200ms ease;
+  }
+
+  .arrow-button,
+  .rotation-button {
+    transition:
+      background-color 160ms ease,
+      transform 160ms ease;
+  }
+
+  .arrow-button:active,
+  .rotation-button:active {
+    transform: scale(0.96);
+  }
+
+  .menu-card:focus-within {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgb(61 40 31 / 12%);
+  }
+
+  .menu-card:focus-within img.menu-preview-media {
+    transform: scale(1.025);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .arrow-button[data-step='previous']:hover svg {
+    transform: translateX(-2px);
+  }
+
+  .arrow-button[data-step='next']:hover svg {
+    transform: translateX(2px);
+  }
+
+  .menu-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 8px rgb(61 40 31 / 12%);
+  }
+
+  .menu-card:hover img.menu-preview-media {
+    transform: scale(1.025);
+  }
 }
 
 @media (max-width: 960px) {

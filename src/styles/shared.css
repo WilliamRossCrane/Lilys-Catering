@@ -49,7 +49,7 @@
 }
 
 .header-nav a:hover,
-.header-nav [aria-current='page'] {
+.header-nav a:focus-visible {
   text-decoration: underline;
   text-underline-offset: 0.25em;
   text-decoration-thickness: 2px;
@@ -146,6 +146,79 @@
   color: var(--terracotta);
   font-weight: 700;
   text-underline-offset: 0.2em;
+}
+
+/* Interaction feedback never delays content or moves surrounding layout. */
+@media (prefers-reduced-motion: no-preference) {
+  .button:not(:disabled):not([aria-disabled='true']) {
+    transition:
+      background-color 160ms ease,
+      box-shadow 160ms ease,
+      transform 160ms ease;
+  }
+
+  .button:not(:disabled):not([aria-disabled='true']):focus-visible {
+    transform: translateY(-2px);
+  }
+
+  .button:not(:disabled):not([aria-disabled='true']):active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .full-menu-link span[aria-hidden] {
+    transition: transform 160ms ease;
+  }
+
+  .full-menu-link:focus-visible span[aria-hidden] {
+    transform: translateX(3px);
+  }
+
+  .header-nav a:not(.button) {
+    position: relative;
+  }
+
+  .header-nav a:not(.button)::after {
+    content: '';
+    position: absolute;
+    inset: auto 0 7px;
+    height: 2px;
+    background: var(--terracotta);
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform 160ms ease;
+  }
+
+  .header-nav a:not(.button):is(:hover, :focus-visible) {
+    text-decoration: none;
+  }
+
+  .header-nav a:not(.button):focus-visible::after {
+    transform: scaleX(1);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .button:not(:disabled):not([aria-disabled='true']):hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgb(61 40 31 / 14%);
+  }
+
+  .button:not(:disabled):not([aria-disabled='true']):active {
+    transform: translateY(0) scale(0.98);
+  }
+
+  .full-menu-link:hover span[aria-hidden] {
+    transform: translateX(3px);
+  }
+
+  .header-nav a:not(.button):hover::after {
+    transform: scaleX(1);
+  }
+}
+
+.food-photo-frame {
+  overflow: hidden;
+  flex-shrink: 0;
 }
 
 /* ---------- Page banner ---------- */

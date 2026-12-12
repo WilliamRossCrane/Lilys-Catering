@@ -54,6 +54,38 @@
   box-shadow: 0 0 0 3px rgb(145 75 54 / 22%);
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .dish {
+    transition:
+      transform 180ms ease,
+      box-shadow 180ms ease;
+  }
+
+  .dish-photo {
+    transition: transform 200ms ease;
+  }
+
+  .dish:focus-within {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgb(61 40 31 / 12%);
+  }
+
+  .dish:focus-within .dish-photo {
+    transform: scale(1.025);
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
+  .dish:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgb(61 40 31 / 12%);
+  }
+
+  .dish:hover .dish-photo {
+    transform: scale(1.025);
+  }
+}
+
 .dish-photo {
   display: block;
   width: 100%;

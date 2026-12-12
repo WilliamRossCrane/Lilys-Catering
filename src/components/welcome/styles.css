@@ -11,10 +11,6 @@
   overflow: auto;
 }
 
-.welcome-dialog[open] {
-  animation: welcome-in 0.4s cubic-bezier(0.16, 1, 0.3, 1) both;
-}
-
 .welcome-dialog::backdrop {
   background: rgb(47 30 23 / 78%);
   backdrop-filter: blur(5px);
@@ -103,21 +99,14 @@
   width: 100%;
 }
 
-@keyframes welcome-in {
-  from {
-    opacity: 0;
-    transform: translateY(18px) scale(0.97);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
+.welcome-card .button.welcome-enter:not(:disabled):is(:hover, :focus-visible, :active) {
+  transform: none;
+  box-shadow: none;
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .welcome-dialog[open] {
-    animation: none;
-  }
+.welcome-card .welcome-enter:focus-visible {
+  outline: 2px solid var(--apricot);
+  outline-offset: 3px;
 }
 
 @media (max-width: 620px) {
