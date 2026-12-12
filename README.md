@@ -86,17 +86,17 @@ A dedicated About page sharing the story, identity and values behind Lily’s Ca
 
 A dedicated enquiry page designed to allow customers to provide information about their catering requirements.
 
-The form is currently presented as a preview, with submission awaiting an approved production form service.
+The form posts to the supplied Formspree endpoint in `src/data/site.js`.
+Recipient settings are managed in the Lily’s Catering form’s Formspree dashboard.
 
 Menu enquiry links carry a stable dish ID to the quote page, where recognised choices
-are preselected. Unknown IDs are ignored. The form remains disabled, including when
-a dish is selected.
+are preselected. Unknown IDs are ignored. Fields are disabled while sending to prevent
+duplicates. Errors preserve the visitor’s details; success clears the form and shows
+confirmation. Without JavaScript, submission uses a normal POST.
 
-Before enabling submissions, confirm the form endpoint and recipient with the owner.
-Then configure delivery, remove the disabled preview state, and implement accessible
-success and failure messages. Test a real enquiry reaching the approved recipient
-and a failed request preserving the visitor’s details before publishing. Do not
-promise a response time until it has been confirmed by the owner.
+Before publishing, verify recipient delivery with an owner-approved test enquiry.
+Mocked browser checks verify the UI, not inbox delivery. Do not promise a response
+time until it has been confirmed by the owner.
 
 ### 👉 Acknowledgement of Country
 

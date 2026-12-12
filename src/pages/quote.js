@@ -11,7 +11,7 @@ const steps = [
   },
 ];
 
-export function renderQuote({ menuCategories }) {
+export function renderQuote({ site, menuCategories }) {
   const banner = renderPageBanner({
     id: 'quote-title',
     eyebrow: 'Catering quotes',
@@ -27,11 +27,12 @@ ${banner}
 ${renderSteps(steps)}
           <a href="menu.html" class="full-menu-link">View the menu <span aria-hidden="true">→</span></a>
         </div>
-        <form class="quote-form" method="post" aria-labelledby="quote-form-title" aria-describedby="quote-status">
+        <form class="quote-form" action="${escapeHtml(site.quoteEndpoint)}" method="post" aria-labelledby="quote-form-title" aria-describedby="quote-status">
           <h2 id="quote-form-title" class="card-title">Your event details</h2>
-          <p id="quote-status" class="quote-status">Form preview. Online quote requests aren’t available yet.</p>
+          <p id="quote-status" class="quote-status" role="status" aria-live="polite" tabindex="-1">Send your event details to request a quote. This isn’t a confirmed booking.</p>
+          <input type="hidden" name="_subject" value="Lily’s Catering — quote enquiry">
           <p data-selected-dish hidden></p>
-          <fieldset disabled>
+          <fieldset>
             <div class="quote-fields">
               <label for="quote-name">Name
                 <input id="quote-name" name="name" autocomplete="name" required>

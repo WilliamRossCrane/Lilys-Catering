@@ -22,7 +22,7 @@ Lily’s Catering is a static site built with HTML, CSS and vanilla JavaScript. 
 - Use the existing colour and type tokens, semantic HTML and Australian English. Use the brand spelling from the site model.
 - Preserve keyboard navigation, visible focus and reduced-motion behaviour when changing interactive components. Give informative images descriptive alt text and decorative images empty alt text.
 - Use owner-confirmed information for prices, contact details and cultural wording. See the owner handover in `README.md`.
-- Keep the quote form as a disabled preview until the owner confirms a hosted endpoint and recipient. Follow the setup steps in `README.md` when enabling it.
+- The quote form uses the user-supplied Formspree endpoint in `src/data/site.js`. Recipient delivery is managed in Formspree. Preserve native POST fallback, accessible status messages and entered details on failures; never substitute a different recipient or endpoint without owner approval.
 
 ## Validate changes
 
