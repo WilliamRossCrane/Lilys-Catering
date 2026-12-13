@@ -1,6 +1,6 @@
 import { escapeHtml } from '../html.js';
 
-/** @param {{id: string, eyebrow: string, title: string, lead: string}} content Escaped banner text and heading ID. */
+/** @param {{id: string, eyebrow: string, title: string, lead: string}} content Plain text and a unique heading ID; escaped here. */
 export function renderPageBanner({ id, eyebrow, title, lead }) {
   return `      <header class="page-banner">
         <div class="page-inner">

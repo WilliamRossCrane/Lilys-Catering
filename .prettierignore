@@ -1,5 +1,7 @@
+# Dependencies, generated output and build recovery copies.
 node_modules/
 dist/
 .dist-build-*/
+# Preserve original assets and the npm-managed lockfile.
 src/assets/
 package-lock.json

@@ -18,6 +18,7 @@ const { images: imageMetadataBySource, generated: generatedAssets } =
   await generateImages(sourceAssets);
 const renderImage = createImageRenderer(imageMetadataBySource);
 const expectedFiles = new Map([...sourceAssets, ...generatedAssets]);
+// Render once, then include every panel in each entry so navigation needs no page fetch.
 const renderedPages = pages.map((page) => ({
   ...page,
   content: page.render({ site, menuCategories, renderImage }),

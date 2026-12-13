@@ -8,6 +8,7 @@ function rememberDismissal() {
   }
 }
 
+/** @param {HTMLDialogElement} dialog Dismissible welcome shown once per browser session. */
 export function mountWelcome(dialog) {
   if (typeof dialog.showModal !== 'function') return;
 

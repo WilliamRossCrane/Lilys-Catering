@@ -29,6 +29,7 @@ export function mountQuoteForm(form) {
   form.addEventListener('submit', async (event) => {
     event.preventDefault();
     if (pending || !form.reportValidity()) return;
+    // Disabled controls are omitted from FormData, so capture values before locking the form.
     const data = new FormData(form);
     data.set('food_preference', selection.selectedOptions[0].textContent);
     pending = true;

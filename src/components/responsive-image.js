@@ -22,6 +22,7 @@ export function createImageRenderer(imageMetadataBySource) {
       if (name === 'src' && image) {
         const fallback =
           image.variants.find((variant) => variant.width >= 768) ?? image.variants.at(-1);
+        // Put responsive hints before src so the preload scanner can choose the right file.
         Object.assign(output, {
           sizes,
           srcset: image.variants.map((variant) => `${variant.path} ${variant.width}w`).join(', '),

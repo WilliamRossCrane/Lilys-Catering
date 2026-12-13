@@ -1,7 +1,11 @@
 import { mkdir, mkdtemp, readFile, readdir, rename, rm, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
 
-/** @returns {Promise<Array<[string, Buffer]>>} Relative paths and bytes, suitable for a Map. */
+/**
+ * @param {string} directory Directory to read recursively.
+ * @param {string} prefix Published path prefix, independent of the source directory.
+ * @returns {Promise<Array<[string, Buffer]>>} Relative paths and bytes, suitable for a Map.
+ */
 export async function readDirectoryFiles(directory, prefix = '') {
   const entries = await readdir(directory, { withFileTypes: true });
   const files = await Promise.all(
@@ -33,7 +37,7 @@ export async function publishOutput(projectDirectory, outputDirectory, expectedF
       await writeFile(filename, contents);
     }
 
-    // Replace the complete site once every output has been written.
+    // Retain the previous build until the prepared directory has been moved into place.
     let hasPrevious = false;
     try {
       await rename(outputDirectory, previous);

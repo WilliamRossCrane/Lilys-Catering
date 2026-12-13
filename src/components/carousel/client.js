@@ -46,7 +46,7 @@ export function mountCarousel(carousel) {
   function rotate(time) {
     const elapsed = previousTime ? Math.min(time - previousTime, 50) : 0;
     previousTime = time;
-    // Retain fractions of a pixel between frames.
+    // Keep a fractional position: reading rounded scrollLeft each frame causes uneven motion.
     position = (position + elapsed * 0.034) % loopDistance;
     viewport.scrollLeft = position;
     frame = requestAnimationFrame(rotate);

@@ -13,7 +13,6 @@ export function renderFooter(site, page, pages) {
           <div class="footer-contact">
             <h2 class="footer-heading">Get in touch</h2>
             <p>Catering for Bundaberg and surrounds, ready for pick-up or delivery.</p>
-            <!-- Add the approved phone number and email address here once confirmed. -->
             <a href="quote.html" class="button button-light">Get a catering quote</a>
           </div>
         </div>
