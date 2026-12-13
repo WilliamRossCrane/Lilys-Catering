@@ -32,5 +32,6 @@ Lily’s Catering is a static site built with HTML, CSS and vanilla JavaScript. 
 - Use descriptive kebab-case filenames and comments that explain constraints or intent. Document shared inputs with short JSDoc contracts. Keep the component `render.js`, `client.js`, `styles.css` naming convention.
 - Run `npm run format` after source edits and `npm run format:check` before handover. Preserve embedded HTML template content; generated output and original assets are excluded from formatting.
 - Run `npm run check` to compare the pages, bundles and assets in `dist/` with the source. Run `git diff --check` to check the patch.
+- `npm run validate` runs formatting validation, the build and output verification together. Button variants share colour and motion rules through custom properties in `src/styles/shared.css`; avoid state rules that change navigation button spacing.
 - For visual or interaction changes, open the affected pages at phone and desktop widths. Check the relevant links, keyboard controls and form behaviour.
 - Update this guide when the project structure or validation workflow changes. Use Git history for routine change notes.

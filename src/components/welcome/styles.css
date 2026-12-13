@@ -99,9 +99,10 @@
   width: 100%;
 }
 
-.welcome-card .button.welcome-enter:not(:disabled):is(:hover, :focus-visible, :active) {
-  transform: none;
-  box-shadow: none;
+.welcome-enter {
+  --button-lift: none;
+  --button-press: none;
+  --button-shadow: none;
 }
 
 .welcome-card .welcome-enter:focus-visible {

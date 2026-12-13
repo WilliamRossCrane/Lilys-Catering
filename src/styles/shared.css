@@ -48,7 +48,7 @@
   text-decoration: none;
 }
 
-.header-nav a:focus-visible {
+.header-nav a:not(.button):focus-visible {
   text-decoration: underline;
   text-underline-offset: 0.25em;
   text-decoration-thickness: 2px;
@@ -56,7 +56,7 @@
 }
 
 @media (hover: hover) and (pointer: fine) {
-  .header-nav a:hover {
+  .header-nav a:not(.button):hover {
     text-decoration: underline;
     text-underline-offset: 0.25em;
     text-decoration-color: var(--terracotta);
@@ -81,6 +81,11 @@
 }
 
 .header-nav .nav-quote {
+  /* Navigation feedback changes colour without shifting the surrounding links. */
+  --button-lift: none;
+  --button-press: none;
+  --button-shadow: none;
+  --button-touch-filter: none;
   min-height: 44px;
   padding: 7px 16px;
   text-decoration: none;
@@ -112,6 +117,8 @@
 
 /* ---------- Buttons ---------- */
 .button {
+  --button-background: var(--cocoa);
+  --button-hover-background: #5b3a2b;
   display: inline-flex;
   align-items: center;
   justify-content: center;
@@ -119,7 +126,7 @@
   padding: 9px 22px;
   border: 1px solid var(--cocoa);
   border-radius: 6px;
-  background: var(--cocoa);
+  background: var(--button-background);
   color: var(--card);
   font: inherit;
   font-weight: 700;
@@ -127,39 +134,32 @@
   cursor: pointer;
 }
 
-.button:hover {
-  background: #5b3a2b;
+@media (hover: hover) and (pointer: fine) {
+  .button:hover {
+    background: var(--button-hover-background);
+  }
 }
 
 .button-secondary {
+  --button-background: transparent;
+  --button-hover-background: var(--sand);
   border-color: var(--control-border);
-  background: transparent;
   color: var(--cocoa);
-}
-
-.button-secondary:hover {
-  background: var(--sand);
 }
 
 /* Buttons on dark bands */
 .button-light {
+  --button-background: var(--apricot);
+  --button-hover-background: #ebc2a8;
   border-color: var(--apricot);
-  background: var(--apricot);
   color: var(--cocoa);
 }
 
-.button-light:hover {
-  background: #ebc2a8;
-}
-
 .button-outline-light {
+  --button-background: transparent;
+  --button-hover-background: rgb(252 246 237 / 12%);
   border-color: rgb(252 246 237 / 55%);
-  background: transparent;
   color: var(--cream);
-}
-
-.button-outline-light:hover {
-  background: rgb(252 246 237 / 12%);
 }
 
 .full-menu-link {
@@ -172,7 +172,7 @@
   text-underline-offset: 0.2em;
 }
 
-/* Interaction feedback never delays content or moves surrounding layout. */
+/* Components opt out of button motion through custom properties, not state overrides. */
 @media (prefers-reduced-motion: no-preference) {
   .button:not(:disabled):not([aria-disabled='true']) {
     transition:
@@ -182,11 +182,11 @@
   }
 
   .button:not(:disabled):not([aria-disabled='true']):focus-visible {
-    transform: translateY(-2px);
+    transform: var(--button-lift, translateY(-2px));
   }
 
   .button:not(:disabled):not([aria-disabled='true']):active {
-    transform: translateY(0) scale(0.98);
+    transform: var(--button-press, translateY(0) scale(0.98));
   }
 
   .full-menu-link span[aria-hidden] {
@@ -223,12 +223,12 @@
 
 @media (prefers-reduced-motion: no-preference) and (hover: hover) and (pointer: fine) {
   .button:not(:disabled):not([aria-disabled='true']):hover {
-    transform: translateY(-2px);
-    box-shadow: 0 4px 10px rgb(61 40 31 / 14%);
+    transform: var(--button-lift, translateY(-2px));
+    box-shadow: var(--button-shadow, 0 4px 10px rgb(61 40 31 / 14%));
   }
 
   .button:not(:disabled):not([aria-disabled='true']):active {
-    transform: translateY(0) scale(0.98);
+    transform: var(--button-press, translateY(0) scale(0.98));
   }
 
   .full-menu-link:hover span[aria-hidden] {
@@ -245,39 +245,12 @@
   flex-shrink: 0;
 }
 
-.header-nav .button.nav-quote:not(:disabled):not([aria-disabled='true']) {
-  transform: none;
-  box-shadow: none;
-  filter: none;
-  transition: background-color 160ms ease;
-}
-
 .header-nav .button.nav-quote:is(:hover, :focus-visible, :active) {
-  background: #5b3a2b;
-  text-decoration: none;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .header-nav .button.nav-quote:not(:disabled):not([aria-disabled='true']) {
-    transition: none;
-  }
+  background: var(--button-hover-background);
 }
 
 /* Touch feedback should end on release, rather than retaining simulated hover states. */
 @media (hover: none) {
-  .button:hover {
-    background: var(--cocoa);
-  }
-  .button-secondary:hover {
-    background: transparent;
-  }
-  .button-light:hover {
-    background: var(--apricot);
-  }
-  .button-outline-light:hover {
-    background: transparent;
-  }
-
   .header-nav a:not(.button):active {
     color: var(--terracotta);
     text-decoration: none;
@@ -286,7 +259,7 @@
   }
 
   .button:not(:disabled):active {
-    filter: brightness(0.92);
+    filter: var(--button-touch-filter, brightness(0.92));
   }
 }
 

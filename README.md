@@ -147,13 +147,29 @@ The project uses Node.js and npm to manage development dependencies and generate
 
 **Available commands:**
 
-| Command                | Purpose                         |
-| ---------------------- | ------------------------------- |
-| `npm ci`               | Install project dependencies    |
-| `npm run build`        | Generate the production website |
-| `npm run check`        | Verify generated website files  |
-| `npm run format`       | Format project source files     |
-| `npm run format:check` | Verify code formatting          |
+| Command                | Purpose                                   |
+| ---------------------- | ----------------------------------------- |
+| `npm ci`               | Install project dependencies              |
+| `npm run build`        | Generate the production website           |
+| `npm run check`        | Verify generated website files            |
+| `npm run format`       | Format project source files               |
+| `npm run format:check` | Verify code formatting                    |
+| `npm run validate`     | Check formatting, build and verify output |
+
+### Maintenance checks
+
+Run `npm run format` after editing, then `npm run validate` before handover.
+Use `npm run preview` for browser checks after rebuilding. Check all four pages at
+phone and desktop widths, including browser Back/Forward, dish enquiry links,
+keyboard focus and quote form failure/success with intercepted requests.
+Do not send real test enquiries without the owner's approval.
+
+Button variants declare their colours in `src/styles/shared.css`. Shared interaction
+rules read those colours; components can disable lift, press and shadow through the
+`--button-lift`, `--button-press` and `--button-shadow` properties. Keep responsive
+spacing in the component's breakpoint rules rather than repeating it in hover states.
+The sticky mobile header provides the persistent quote link; no separate bottom bar
+or reserved bottom-bar spacing is needed.
 
 The website is configured for deployment through Vercel using the generated `dist/` directory.
 
@@ -186,7 +202,7 @@ Remaining development and business requirements include:
 - Final approval of business content and cultural information
 - Additional catering photography
 - Confirmation of business and contact details
-- Production integration of the catering quote form
+- Owner-approved verification of Formspree recipient delivery
 - Final business review and approval
 
 ## 🔒 Usage & Content Notice

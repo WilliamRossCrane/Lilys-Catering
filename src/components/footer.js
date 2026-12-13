@@ -29,6 +29,5 @@ ${renderNavigation(pages, page)}
           </div>
         </section>
       </div>
-    </footer>
-    <div class="mobile-quote-bar" hidden><a href="quote.html" class="button">Get a catering quote</a></div>`;
+    </footer>`;
 }
