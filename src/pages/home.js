@@ -68,7 +68,7 @@ ${renderCarousel({ menuCategories, renderImage })}
             <p class="diet-note"><span><strong>Gluten free and vegan available.</strong> Just let us know when you ask for a quote.</span></p>
             <div class="story-actions">
               <a class="button" href="about.html">About ${brand}</a>
-              <a class="full-menu-link" href="quote.html">Get a catering quote <span aria-hidden="true">→</span></a>
+              <a class="full-menu-link" href="quote.html">Get a quote <span aria-hidden="true">→</span></a>
             </div>
           </div>
         </div>

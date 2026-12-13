@@ -36,7 +36,7 @@ ${renderMenuSections(menuCategories, quoteInvitation, renderImage)}
         <div class="page-inner process-inner">
           <h2 id="menu-process-title" class="section-title">Planning your event?</h2>
 ${renderSteps(steps)}
-          <div class="process-actions"><a href="quote.html" class="button">Get a catering quote</a></div>
+          <div class="process-actions"><a href="quote.html" class="button">Get a quote</a></div>
         </div>
       </section>
     </main>`;

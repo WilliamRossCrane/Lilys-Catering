@@ -39,7 +39,7 @@ export const pages = [
   {
     path: 'quote.html',
     bodyClass: 'quote-page',
-    navLabel: 'Get a catering quote',
+    navLabel: 'Get a quote',
     title: `Get a catering quote | ${site.name}`,
     render: renderQuote,
   },
