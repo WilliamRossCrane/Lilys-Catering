@@ -6,5 +6,6 @@
 @import './pages/menu.css';
 @import './pages/about.css';
 @import './pages/quote.css';
+@import '../components/quote-form/styles.css';
 @import './footer.css';
 @import '../components/welcome/styles.css';

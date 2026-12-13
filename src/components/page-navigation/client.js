@@ -1,4 +1,7 @@
-/** Switch pre-rendered pages instantly while preserving real links and browser history. */
+/**
+ * Switch pre-rendered pages instantly while preserving real links and browser history.
+ * @param {(page: HTMLElement) => void} onPageChange Mount components after their panel is visible.
+ */
 export function mountPageNavigation(onPageChange) {
   const pages = new Map(
     [...document.querySelectorAll('main[data-page-path]')].map((page) => [
@@ -9,7 +12,7 @@ export function mountPageNavigation(onPageChange) {
   const directory = new URL('.', location.href);
   const findPage = (url) => pages.get(url.pathname.split('/').pop() || 'index.html');
 
-  function show(url, focus = false) {
+  function showPage(url, focusPage = false) {
     const target = findPage(url);
     if (!target) return;
     pages.forEach((page) => {
@@ -30,7 +33,7 @@ export function mountPageNavigation(onPageChange) {
     }
     if (anchor && target.contains(anchor)) anchor.scrollIntoView({ behavior: 'instant' });
     else window.scrollTo({ top: 0, behavior: 'instant' });
-    if (focus) {
+    if (focusPage) {
       target.setAttribute('tabindex', '-1');
       target.focus({ preventScroll: true });
     }
@@ -57,8 +60,8 @@ export function mountPageNavigation(onPageChange) {
       return;
     }
     event.preventDefault();
-    show(url, true);
+    showPage(url, true);
   });
-  window.addEventListener('popstate', () => show(new URL(location.href), true));
-  show(new URL(location.href));
+  window.addEventListener('popstate', () => showPage(new URL(location.href), true));
+  showPage(new URL(location.href));
 }

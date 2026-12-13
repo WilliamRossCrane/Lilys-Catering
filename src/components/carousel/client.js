@@ -1,10 +1,18 @@
-export function mountCarousel(menu) {
-  const viewport = menu.querySelector('.menu-viewport');
+const mountedCarousels = new WeakSet();
+
+/**
+ * Mount once: revisiting Home must not duplicate cards, listeners or observers.
+ * @param {HTMLElement} carousel Visible carousel root.
+ */
+export function mountCarousel(carousel) {
+  if (mountedCarousels.has(carousel)) return;
+  mountedCarousels.add(carousel);
+  const viewport = carousel.querySelector('.menu-viewport');
   const track = viewport.querySelector('.menu-track');
   const cards = Array.from(track.children);
   if (cards.length < 2) return;
 
-  const controls = menu.querySelector('.carousel-controls');
+  const controls = carousel.querySelector('.carousel-controls');
   const rotationButton = controls.querySelector('.rotation-button');
   const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
 

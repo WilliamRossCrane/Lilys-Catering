@@ -24,6 +24,11 @@ function renderPreviewCard(dish, categoryName, renderImage) {
               </article>`;
 }
 
+/**
+ * @param {typeof import('../data/menu.js').menuCategories} categories Ordered menu data.
+ * @param {ReturnType<typeof import('./responsive-image.js').createImageRenderer>} renderImage Build-bound image renderer.
+ * @returns {string}
+ */
 export function renderMenuPreviewCards(categories, renderImage) {
   return categories
     .flatMap((category) =>
@@ -72,6 +77,12 @@ ${category.dishes.map((dish) => renderDish(dish, renderImage)).join('\n')}${fina
         </section>`;
 }
 
+/**
+ * @param {typeof import('../data/menu.js').menuCategories} categories Ordered menu data.
+ * @param {string} finalCard Trusted invitation markup appended to the final category.
+ * @param {ReturnType<typeof import('./responsive-image.js').createImageRenderer>} renderImage Build-bound image renderer.
+ * @returns {string}
+ */
 export function renderMenuSections(categories, finalCard, renderImage) {
   return categories
     .map((category, index) =>

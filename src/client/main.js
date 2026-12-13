@@ -12,12 +12,7 @@ if (welcome) mountWelcome(welcome);
 
 mountOwnershipBadges(document.querySelectorAll('.welcome-badge, .footer-badge'));
 
-const mountedCarousels = new WeakSet();
 mountPageNavigation((page) => {
   page.querySelectorAll('.quote-form').forEach(mountQuoteForm);
-  page.querySelectorAll('[data-menu-carousel]').forEach((carousel) => {
-    if (mountedCarousels.has(carousel)) return;
-    mountCarousel(carousel);
-    mountedCarousels.add(carousel);
-  });
+  page.querySelectorAll('[data-menu-carousel]').forEach(mountCarousel);
 });

@@ -1,5 +1,6 @@
 import { escapeHtml } from '../html.js';
 
+/** @param {{id: string, eyebrow: string, title: string, lead: string}} content Escaped banner text and heading ID. */
 export function renderPageBanner({ id, eyebrow, title, lead }) {
   return `      <header class="page-banner">
         <div class="page-inner">
@@ -10,6 +11,7 @@ export function renderPageBanner({ id, eyebrow, title, lead }) {
       </header>`;
 }
 
+/** @param {Array<{title: string, description: string}>} steps Ordered instructions. */
 export function renderSteps(steps) {
   const items = steps
     .map(({ title, description }, index) => {

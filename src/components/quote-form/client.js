@@ -1,6 +1,9 @@
 const mountedForms = new WeakSet();
 
-/** Submit to Formspree, preserving drafts across page switches and failed requests. */
+/**
+ * Submit to Formspree, preserving drafts across page switches and failed requests.
+ * @param {HTMLFormElement} form Visible quote form; dish preselection runs on every visit.
+ */
 export function mountQuoteForm(form) {
   const selection = form.querySelector('[name="dish"]');
   const dish = new URLSearchParams(location.search).get('dish');

@@ -9,7 +9,7 @@ export function renderHeader(site, page, pages) {
           <span class="brand-location">${escapeHtml(site.location)}</span>
         </a>
         <nav aria-label="Main" class="header-nav">
-${renderNavigation(pages, page, true)}
+${renderNavigation(pages, page, { isHeader: true })}
         </nav>
       </div>
     </header>`;

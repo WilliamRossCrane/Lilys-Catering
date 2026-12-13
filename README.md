@@ -141,6 +141,15 @@ The project separates development source files, reusable components, content and
 
 All development takes place within the source directory. The production website is generated into the `dist/` directory during the build process.
 
+The quote page owns its banner, instructions and layout; `src/components/quote-form/`
+owns the form markup (`render.js`), fields and responsive styles (`styles.css`), and
+submission handling (`client.js`). Carousel and form components handle repeat mounts
+internally, so the client entry point only selects and mounts visible components.
+Shared renderer contracts are documented with JSDoc at their exported functions.
+
+Keep missing-photo markup and styles: some menu items intentionally have no photo.
+Keep font licence files alongside the font assets even though templates do not link to them.
+
 ## 🛠️ Development & Deployment
 
 The project uses Node.js and npm to manage development dependencies and generate the static website.
