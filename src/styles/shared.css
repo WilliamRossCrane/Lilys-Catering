@@ -251,15 +251,34 @@
 
 /* Touch feedback should end on release, rather than retaining simulated hover states. */
 @media (hover: none) {
-  .header-nav a:not(.button):active {
-    color: var(--terracotta);
-    text-decoration: none;
-    background: var(--beige);
-    border-radius: 4px;
-  }
-
   .button:not(:disabled):active {
     filter: var(--button-touch-filter, brightness(0.92));
+  }
+}
+
+/* Suppress native tap flashes and simulated hover on phones; retain keyboard outlines. */
+@media (max-width: 820px), (hover: none) {
+  .site-header a {
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .header-nav a:not(.button):is(:hover, :focus, :active) {
+    color: inherit;
+    background: transparent;
+    text-decoration: none;
+    box-shadow: none;
+  }
+
+  .header-nav a:not(.button)::after {
+    content: none;
+  }
+
+  .header-nav .button.nav-quote:not(:disabled):not([aria-disabled='true']) {
+    background: var(--button-background);
+    transform: none;
+    filter: none;
+    box-shadow: none;
+    transition: none;
   }
 }
 
