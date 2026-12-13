@@ -37,6 +37,7 @@
 }
 
 .quote-form {
+  min-width: 0;
   padding: clamp(18px, 3vw, 36px);
   border: 1px solid var(--line);
   border-top: 4px solid var(--terracotta);
@@ -70,6 +71,7 @@
 }
 
 .quote-fields label {
+  min-width: 0;
   display: grid;
   gap: 5px;
   font-size: 13px;
@@ -86,6 +88,7 @@
 .quote-fields select,
 .quote-fields textarea {
   width: 100%;
+  max-width: 100%;
   min-width: 0;
   min-height: 46px;
   padding: 9px 12px;
@@ -99,6 +102,24 @@
   letter-spacing: 0;
   line-height: 1.4;
   text-transform: none;
+}
+
+/* Native date controls can otherwise impose their intrinsic width in mobile Safari. */
+.quote-fields input[type='date'] {
+  appearance: none;
+  min-inline-size: 0;
+  inline-size: 100%;
+}
+
+.quote-fields input[type='date']::-webkit-date-and-time-value {
+  min-width: 0;
+  text-align: left;
+}
+
+@media (max-width: 580px) {
+  .quote-form .button {
+    width: 100%;
+  }
 }
 
 .quote-fields input::placeholder,
