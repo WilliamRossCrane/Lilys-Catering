@@ -1,0 +1,179 @@
+{
+  "backend": {
+    "name": "git-gateway",
+    "branch": "feature/content-editor"
+  },
+  "local_backend": {
+    "url": "http://127.0.0.1:8081/api/v1"
+  },
+  "media_folder": "src/assets/images",
+  "public_folder": "assets/images",
+  "site_url": "http://127.0.0.1:4174",
+  "display_url": "http://127.0.0.1:4174",
+  "collections": [
+    {
+      "name": "menu",
+      "label": "Menu",
+      "description": "Edit dishes or add a new one. Save locally to update the website preview.",
+      "files": [
+        {
+          "name": "menu",
+          "label": "Menu text and photos",
+          "file": "src/data/menu.json",
+          "format": "json",
+          "fields": [
+            {
+              "name": "categories",
+              "label": "Menu categories",
+              "widget": "list",
+              "collapsed": true,
+              "summary": "{{fields.name}}",
+              "allow_add": false,
+              "allow_remove": false,
+              "allow_reorder": false,
+              "min": 3,
+              "max": 3,
+              "fields": [
+                {
+                  "name": "id",
+                  "label": "ID",
+                  "widget": "hidden"
+                },
+                {
+                  "name": "name",
+                  "label": "Category name",
+                  "widget": "string"
+                },
+                {
+                  "name": "note",
+                  "label": "Category introduction",
+                  "widget": "text",
+                  "required": false
+                },
+                {
+                  "name": "dishes",
+                  "label": "Dishes",
+                  "widget": "list",
+                  "collapsed": true,
+                  "summary": "{{fields.name}}",
+                  "allow_add": true,
+                  "allow_remove": false,
+                  "allow_reorder": false,
+                  "fields": [
+                    {
+                      "name": "id",
+                      "label": "ID",
+                      "widget": "hidden",
+                      "default": ""
+                    },
+                    {
+                      "name": "name",
+                      "label": "Dish name",
+                      "widget": "string"
+                    },
+                    {
+                      "name": "description",
+                      "label": "Description",
+                      "widget": "text"
+                    },
+                    {
+                      "name": "tags",
+                      "label": "Dietary tags",
+                      "widget": "list",
+                      "required": false,
+                      "hint": "Only add dietary options confirmed by the owner.",
+                      "field": {
+                        "name": "tag",
+                        "label": "Tag",
+                        "widget": "string"
+                      }
+                    },
+                    {
+                      "name": "photo",
+                      "label": "Photo",
+                      "widget": "object",
+                      "required": false,
+                      "fields": [
+                        {
+                          "name": "src",
+                          "label": "Image",
+                          "widget": "image",
+                          "required": false,
+                          "allow_multiple": false,
+                          "choose_url": false,
+                          "hint": "Choose or upload a JPG or PNG."
+                        },
+                        {
+                          "name": "alt",
+                          "label": "Image description",
+                          "widget": "string",
+                          "required": false,
+                          "hint": "Describe the food shown. Required when a photo is selected."
+                        }
+                      ]
+                    }
+                  ],
+                  "label_singular": "Dish"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "about",
+      "label": "About us",
+      "files": [
+        {
+          "name": "about",
+          "label": "About us",
+          "file": "src/data/about.json",
+          "format": "json",
+          "fields": [
+            {
+              "name": "lead",
+              "label": "Introduction",
+              "widget": "text"
+            },
+            {
+              "name": "greeting",
+              "label": "Opening paragraph",
+              "widget": "text"
+            },
+            {
+              "name": "paragraphs",
+              "label": "Our story",
+              "widget": "list",
+              "label_singular": "Paragraph",
+              "field": {
+                "name": "paragraph",
+                "label": "Paragraph",
+                "widget": "text"
+              }
+            },
+            {
+              "name": "photo",
+              "label": "Page photo",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "src",
+                  "label": "Image",
+                  "widget": "image",
+                  "choose_url": false,
+                  "allow_multiple": false
+                },
+                {
+                  "name": "alt",
+                  "label": "Image description",
+                  "widget": "string"
+                }
+              ]
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

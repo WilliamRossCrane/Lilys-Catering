@@ -1,3 +1,31 @@
+## Content editor prototype
+
+On `feature/content-editor`, run `npm ci` (Node.js 22 or newer), then `npm run editor`.
+Open [the local editor](http://127.0.0.1:4174/editor/) and choose **Open editor** if prompted.
+
+- **Menu:** edit an existing dish or use **Add dish** inside a category. Enter a name,
+  description, optional dietary tags and a JPG/PNG photo with an image description.
+- **About us:** edit the introduction, opening paragraph, story paragraphs and page photo.
+- Use **Save locally → Save changes**, then **View preview**. The server rebuilds
+  automatically; refresh the preview tab after the status says it is ready.
+
+Content lives in [menu.json](src/data/menu.json) and [about.json](src/data/about.json).
+The menu adapter in [menu.js](src/data/menu.js) preserves missing-photo placeholders.
+New dishes receive stable IDs automatically; existing IDs and categories are protected.
+Existing dishes cannot be removed through this prototype. About changes affect the
+About page; the short Home introduction and business facts remain separately maintained.
+
+The editor and local file server are **not included in the public build**. Saving does
+not commit, push or deploy. Stop the editor with Ctrl+C before switching branches;
+it refuses to start outside the experiment branch. Ports 4174 and 8081 are local-only.
+Do not expose the file server to a network: it intentionally has no client authentication.
+
+Run `npm test` for editor content validation, and `npm run validate` for the site build.
+The prototype uses [Decap CMS local mode](https://decapcms.org/docs/decap-proxy/).
+Client accounts, remote publishing and rollback are not connected. The installed CMS
+development dependencies currently report npm audit advisories; review these before
+making an online editor available. The visitor-facing bundle does not include Decap.
+
 # 🌿 Acknowledgement of Country
 
 Lily’s Catering acknowledges the Traditional Custodians of Country throughout Australia and recognises their continuing connection to Land, Water and Community.

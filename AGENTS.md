@@ -6,7 +6,9 @@ Lily’s Catering is a static site built with HTML, CSS and vanilla JavaScript. 
 
 ## Where to edit
 
-- Update dishes, dietary tags and photos in `src/data/menu.js`. Home and Menu share this data. Keep dish IDs stable so menu links continue to work.
+- Update dishes, dietary tags and photos in `src/data/menu.json`; `src/data/menu.js` adapts that content for templates. Home and Menu share this data. Keep dish IDs stable so menu links continue to work.
+- About page story text and its photo live in `src/data/about.json`. The Home introduction and business facts remain separate.
+- The branch-only Decap prototype lives in `src/editor/` and runs with `npm run editor`. It writes local files and rebuilds the preview; it must not be copied into `dist/`. Stop it before switching branches. Client authentication and remote publishing are not configured.
 - Store original photos and fonts in `src/assets/`. Use relative published paths such as `assets/images/fruit-platters.jpg` in templates and the menu data.
 - Update brand details and acknowledgement wording in `src/data/site.js`.
 - Edit page content in `src/pages/`. Reuse `src/layout.js` and `src/components/` for shared markup. The menu card templates live in `src/components/menu-cards.js`.
@@ -26,6 +28,8 @@ Lily’s Catering is a static site built with HTML, CSS and vanilla JavaScript. 
 - The quote form uses the user-supplied Formspree endpoint in `src/data/site.js`. Recipient delivery is managed in Formspree. Preserve native POST fallback, accessible status messages and entered details on failures; never substitute a different recipient or endpoint without owner approval.
 
 ## Validate changes
+
+- Run `npm test` when changing editor content handling. Build validators reject invalid content before replacing the previous output.
 
 - Use `npm run preview` to serve the generated site at `http://127.0.0.1:4173` when checking navigation. Rebuild after source changes; the preview does not rebuild automatically.
 

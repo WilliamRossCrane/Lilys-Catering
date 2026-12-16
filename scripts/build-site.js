@@ -8,12 +8,17 @@ import { site } from '../src/data/site.js';
 import { pages } from '../src/pages/page-registry.js';
 import { renderLayout } from '../src/layout.js';
 import { createImageRenderer } from '../src/components/responsive-image.js';
+import { validateMenu } from './build/validate-menu.js';
+import { validateAbout } from './build/validate-about.js';
+import about from '../src/data/about.json' with { type: 'json' };
 
 const projectDirectory = fileURLToPath(new URL('../', import.meta.url));
 const outputDirectory = join(projectDirectory, 'dist');
 const checkOnly = process.argv.includes('--check');
 
 const sourceAssets = await readDirectoryFiles(join(projectDirectory, 'src', 'assets'), 'assets');
+validateMenu(menuCategories, new Set(sourceAssets.map(([path]) => path)));
+validateAbout(about, new Set(sourceAssets.map(([path]) => path)));
 const { images: imageMetadataBySource, generated: generatedAssets } =
   await generateImages(sourceAssets);
 const renderImage = createImageRenderer(imageMetadataBySource);

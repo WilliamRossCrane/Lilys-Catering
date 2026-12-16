@@ -1,25 +1,22 @@
 import { renderPageBanner } from '../components/page-sections.js';
 import { escapeHtml } from '../html.js';
+import about from '../data/about.json' with { type: 'json' };
 
 export function renderAbout({ site, renderImage }) {
   const banner = renderPageBanner({
     id: 'about-page-title',
     eyebrow: '100% Indigenous owned',
     title: `About ${site.name}`,
-    lead: 'Quality food, beautiful presentation and friendly service, right here in Bundaberg.',
+    lead: about.lead,
   });
   const brand = escapeHtml(site.name);
-  const ownerName = escapeHtml(site.ownerName);
 
   return `    <main aria-labelledby="about-page-title">
 ${banner}
       <div class="page-inner about-grid">
         <div class="about-copy">
-          <p class="about-greeting">My name is ${ownerName}, and I am a proud Taribelang Bunda and Djakunda woman.</p>
-          <p>My passion for food has been a big part of my journey. I take great pride in my work and in being able to share my knowledge, skills and experience with others.</p>
-          <p>With 15 years of experience as a chef and an established background in catering, I bring knowledge, skill and a genuine passion for creating quality food. I believe good food is about more than just what’s on the plate. It’s about bringing people together, making people feel welcome and being part of special moments and occasions.</p>
-          <p>As a 100% Indigenous-owned catering business, I provide catering for all types of events and occasions, from corporate functions to private celebrations and family gatherings. My focus is on quality food, presentation and friendly service.</p>
-          <p>With food prepared, packaged and ready for pick-up or delivery, I make catering convenient without compromising on quality.</p>
+          <p class="about-greeting">${escapeHtml(about.greeting)}</p>
+${about.paragraphs.map((paragraph) => `          <p>${escapeHtml(paragraph)}</p>`).join('\n')}
           <a href="quote.html" class="button">Get a catering quote</a>
         </div>
         <aside class="about-aside" aria-label="${brand} at a glance">
@@ -27,8 +24,7 @@ ${banner}
             class: 'about-photo',
             loading: 'eager',
             fetchpriority: 'high',
-            src: 'assets/images/gourmet-sandwiches.jpg',
-            alt: 'Gourmet focaccia sandwiches cut in halves, filled with ham, chicken, salami, cheese, tomato and salad leaves',
+            ...about.photo,
             sizes:
               '(max-width: 620px) 90vw, (max-width: 820px) 44vw, (max-width: 1257px) 35vw, 440px',
           })}

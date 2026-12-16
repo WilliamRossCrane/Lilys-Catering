@@ -8,6 +8,14 @@
       "args": ["run", "preview"],
       "isBackground": true,
       "problemMatcher": []
+    },
+    {
+      "label": "Menu editor prototype",
+      "type": "shell",
+      "command": "npm",
+      "args": ["run", "editor"],
+      "isBackground": true,
+      "problemMatcher": []
     }
   ]
 }
