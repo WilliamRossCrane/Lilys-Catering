@@ -7,13 +7,28 @@ async function startEditor() {
   const config = await response.json();
   window.CMS.registerLocale('en-local', {
     auth: { login: 'Open editor' },
+    collection: { sidebar: { collections: 'Website pages' } },
     editor: {
+      editor: {
+        onLeavePage:
+          'You have unsaved changes. Leave without saving? Choose Cancel to keep editing.',
+        confirmLoadBackup:
+          'Restore your unfinished edits? Choose Cancel to use the last saved version.',
+      },
       editorToolbar: {
-        publish: 'Save locally',
-        publishNow: 'Save changes',
+        backCollection: 'Editing %{collectionLabel}',
+        publish: 'Save changes',
+        publishNow: 'Confirm save',
         publishing: 'Saving…',
         published: 'Saved locally',
         deployButtonLabel: 'View preview',
+      },
+      editorWidgets: {
+        image: {
+          choose: 'Choose or upload photo',
+          chooseDifferent: 'Replace photo',
+          remove: 'Remove photo',
+        },
       },
     },
     toast: { entryPublished: 'Saved locally', onFailToPublishEntry: 'Could not save: %{details}' },
@@ -107,12 +122,30 @@ async function startEditor() {
   });
 
   const status = document.querySelector('#build-status');
+  const preview = document.querySelector('#website-preview');
+  const guidance = document.querySelector('#editing-guidance');
+  function updateNavigation() {
+    const section = location.hash.includes('/collections/about') ? 'about' : 'menu';
+    preview.href = `/${section}.html`;
+    preview.textContent = `View ${section === 'about' ? 'About us' : 'Menu'} preview ↗`;
+    guidance.textContent =
+      section === 'about'
+        ? 'Update the About us story and photo. The Home introduction and business facts are separate.'
+        : 'Add or edit dishes below. These appear on Home, Menu and the quote form.';
+    document.querySelectorAll('[data-editor-section]').forEach((link) => {
+      if (link.dataset.editorSection === section) link.setAttribute('aria-current', 'page');
+      else link.removeAttribute('aria-current');
+    });
+  }
+  window.addEventListener('hashchange', updateNavigation);
+  updateNavigation();
   async function updateBuildStatus() {
     try {
       const result = await fetch('/editor/status').then((response) => response.json());
       status.textContent = ` ${result.message}`;
     } catch {
-      status.textContent = ' Editor server is offline. Restart npm run editor.';
+      status.textContent =
+        'The editor is disconnected. Ask your website developer to restart it. Your entered text is still here.';
     }
   }
   await updateBuildStatus();

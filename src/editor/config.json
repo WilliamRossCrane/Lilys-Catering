@@ -74,7 +74,8 @@
                     {
                       "name": "description",
                       "label": "Description",
-                      "widget": "text"
+                      "widget": "text",
+                      "hint": "A short description customers will see on the website."
                     },
                     {
                       "name": "tags",
@@ -105,19 +106,21 @@
                         },
                         {
                           "name": "alt",
-                          "label": "Image description",
+                          "label": "Describe this photo",
                           "widget": "string",
                           "required": false,
-                          "hint": "Describe the food shown. Required when a photo is selected."
+                          "hint": "Helps people who cannot see the photo. For example: Fresh fruit platter with melon and berries."
                         }
                       ]
                     }
                   ],
                   "label_singular": "Dish"
                 }
-              ]
+              ],
+              "hint": "Choose a category, then open a dish to edit it or select Add dish."
             }
-          ]
+          ],
+          "preview_path": "menu.html"
         }
       ]
     },
@@ -133,24 +136,28 @@
           "fields": [
             {
               "name": "lead",
-              "label": "Introduction",
-              "widget": "text"
+              "label": "Short introduction",
+              "widget": "text",
+              "hint": "The sentence directly below the About page heading."
             },
             {
               "name": "greeting",
               "label": "Opening paragraph",
-              "widget": "text"
+              "widget": "text",
+              "hint": "Introduce yourself at the start of your story."
             },
             {
               "name": "paragraphs",
-              "label": "Our story",
+              "label": "Story paragraphs",
               "widget": "list",
               "label_singular": "Paragraph",
               "field": {
                 "name": "paragraph",
                 "label": "Paragraph",
                 "widget": "text"
-              }
+              },
+              "summary": "{{fields.paragraph}}",
+              "hint": "Open a paragraph to edit it. Add paragraph creates another part of your story."
             },
             {
               "name": "photo",
@@ -162,16 +169,19 @@
                   "label": "Image",
                   "widget": "image",
                   "choose_url": false,
-                  "allow_multiple": false
+                  "allow_multiple": false,
+                  "hint": "Choose or upload a JPG or PNG photo."
                 },
                 {
                   "name": "alt",
-                  "label": "Image description",
-                  "widget": "string"
+                  "label": "Describe this photo",
+                  "widget": "string",
+                  "hint": "Helps people who cannot see the photo. For example: Fresh fruit platter with melon and berries."
                 }
               ]
             }
-          ]
+          ],
+          "preview_path": "about.html"
         }
       ]
     }

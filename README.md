@@ -3,10 +3,13 @@
 On `feature/content-editor`, run `npm ci` (Node.js 22 or newer), then `npm run editor`.
 Open [the local editor](http://127.0.0.1:4174/editor/) and choose **Open editor** if prompted.
 
+Use the persistent **Edit menu** and **Edit About us** links to go straight to each form.
+The preview link follows the section you are editing. Unsaved changes trigger a leave warning.
+
 - **Menu:** edit an existing dish or use **Add dish** inside a category. Enter a name,
   description, optional dietary tags and a JPG/PNG photo with an image description.
 - **About us:** edit the introduction, opening paragraph, story paragraphs and page photo.
-- Use **Save locally → Save changes**, then **View preview**. The server rebuilds
+- Use **Save changes → Confirm save**, then **View preview**. The server rebuilds
   automatically; refresh the preview tab after the status says it is ready.
 
 Content lives in [menu.json](src/data/menu.json) and [about.json](src/data/about.json).

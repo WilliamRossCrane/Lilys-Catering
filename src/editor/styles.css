@@ -1,0 +1,67 @@
+body {
+  margin: 0;
+  height: 100dvh;
+  display: flex;
+  flex-direction: column;
+  font-family: system-ui, sans-serif;
+}
+
+.editor-notice {
+  padding: 14px 20px;
+  background: #f2e5d6;
+  color: #3d281f;
+  font-size: 14px;
+}
+
+.editor-notice nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 10px 0;
+}
+
+.editor-notice a {
+  padding: 10px 14px;
+  border: 1px solid #745344;
+  border-radius: 6px;
+  color: inherit;
+  font-weight: 600;
+  text-decoration: none;
+}
+
+.editor-notice a[aria-current] {
+  background: #3d281f;
+  color: #fff;
+}
+
+.editor-notice a:focus-visible {
+  outline: 3px solid #a44c30;
+  outline-offset: 3px;
+}
+
+.editor-notice p {
+  margin: 6px 0;
+}
+.editor-notice small,
+#build-status {
+  display: block;
+  margin-top: 6px;
+}
+
+/* Contain Decap's fixed toolbar below our navigation, without covering form fields. */
+#nc-root {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  contain: layout;
+}
+
+@media (max-width: 600px) {
+  .editor-notice {
+    padding: 10px 12px;
+    font-size: 12px;
+  }
+  .editor-notice a {
+    padding: 10px;
+  }
+}
