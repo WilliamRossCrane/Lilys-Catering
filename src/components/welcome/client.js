@@ -18,11 +18,10 @@ export function mountWelcome(dialog) {
     // The welcome remains dismissible when storage is unavailable.
   }
 
-  dialog.addEventListener('click', (event) => {
-    if (event.target === dialog || event.target.closest('[data-dismiss-welcome]')) {
-      rememberDismissal();
-      dialog.close();
-    }
+  // The entire acknowledgement dismisses on click; native buttons retain keyboard access.
+  dialog.addEventListener('click', () => {
+    rememberDismissal();
+    dialog.close();
   });
   dialog.addEventListener(
     'close',

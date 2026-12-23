@@ -18,6 +18,8 @@
 
 .welcome-card {
   position: relative;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   padding: clamp(28px, 6vw, 46px);
   background:
     radial-gradient(ellipse at 90% 100%, rgb(223 171 141 / 14%) 0%, transparent 55%), var(--band);
@@ -91,23 +93,47 @@
   cursor: pointer;
 }
 
-.welcome-close:hover {
-  background: rgb(252 246 237 / 12%);
-}
-
-.welcome-card .button {
-  width: 100%;
-}
-
 .welcome-enter {
-  --button-lift: none;
-  --button-press: none;
-  --button-shadow: none;
+  display: block;
+  width: 100%;
+  min-height: 48px;
+  padding: 9px 22px;
+  border: 1px solid var(--apricot);
+  border-radius: 6px;
+  background: var(--apricot);
+  color: var(--cocoa);
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* Keep this dismiss control independent of the site's animated call-to-action buttons. */
+@media (prefers-reduced-motion: no-preference) {
+  .welcome-enter {
+    transition: background-color 180ms ease;
+  }
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .welcome-enter:hover {
+    background: #cc987a;
+  }
+}
+
+.welcome-enter:active {
+  background: #cc987a;
+}
+
+/* Initial focus announces the dialog title without drawing a ring around the button. */
+.welcome-name:focus {
+  outline: none;
+  box-shadow: none;
 }
 
 .welcome-card .welcome-enter:focus-visible {
   outline: 2px solid var(--apricot);
   outline-offset: 3px;
+  box-shadow: none;
 }
 
 @media (max-width: 620px) {

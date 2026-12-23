@@ -20,6 +20,8 @@ export function mountPageNavigation(onPageChange) {
     });
     document.body.className = target.dataset.pageClass;
     document.title = target.dataset.pageTitle;
+    document.querySelector('meta[name="description"]').content = target.dataset.pageDescription;
+    document.querySelector('link[rel="canonical"]').href = target.dataset.pageCanonical;
     document.querySelectorAll('nav a').forEach((link) => {
       if (findPage(new URL(link.href)) === target) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');

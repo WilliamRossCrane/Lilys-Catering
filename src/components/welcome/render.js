@@ -5,11 +5,11 @@ export function renderWelcome(site) {
       <div class="welcome-card">
         <button type="button" class="welcome-close" aria-label="Close welcome message" data-dismiss-welcome>&#x2715;</button>
         <p class="welcome-badge">Indigenous owned</p>
-        <h2 class="welcome-name" id="welcome-title">Welcome to ${escapeHtml(site.name)}</h2>
+        <h2 class="welcome-name" id="welcome-title" tabindex="-1" autofocus>Welcome to ${escapeHtml(site.name)}</h2>
         <div class="welcome-divider"></div>
         <p class="welcome-heading">Acknowledgement</p>
         <p class="welcome-text">${escapeHtml(site.acknowledgement)}</p>
-        <button type="button" class="button button-light welcome-enter" data-dismiss-welcome autofocus>Enter site</button>
+        <button type="button" class="welcome-enter" data-dismiss-welcome>Enter site</button>
       </div>
     </dialog>`;
 }
