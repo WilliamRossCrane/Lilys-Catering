@@ -18,6 +18,8 @@
 
 .welcome-card {
   position: relative;
+  cursor: pointer;
+  -webkit-tap-highlight-color: transparent;
   padding: clamp(28px, 6vw, 46px);
   background:
     radial-gradient(ellipse at 90% 100%, rgb(223 171 141 / 14%) 0%, transparent 55%), var(--band);
@@ -91,18 +93,20 @@
   cursor: pointer;
 }
 
-.welcome-close:hover {
-  background: rgb(252 246 237 / 12%);
-}
-
 .welcome-card .button {
   width: 100%;
 }
 
 .welcome-enter {
+  --button-hover-background: var(--button-background);
   --button-lift: none;
   --button-press: none;
   --button-shadow: none;
+  --button-touch-filter: none;
+}
+
+.welcome-card .welcome-enter {
+  transition: none;
 }
 
 .welcome-card .welcome-enter:focus-visible {
