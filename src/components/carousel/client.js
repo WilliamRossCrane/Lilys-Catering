@@ -41,14 +41,31 @@ export function mountCarousel(carousel) {
   let inView = false;
   let mouseOver = false;
   let paused = false;
+  let interacting = false;
+  let touching = false;
+  let resumeTimer;
   const welcome = document.querySelector('[data-welcome-dialog]');
+
+  function paintPosition() {
+    track.style.transform = `translate3d(${-position}px, 0, 0)`;
+  }
+
+  function stopRotation() {
+    if (!frame) return;
+    cancelAnimationFrame(frame);
+    frame = 0;
+    track.style.transform = '';
+    track.style.willChange = '';
+    // Return to native scrolling for touch, arrow controls and keyboard navigation.
+    viewport.scrollLeft = position;
+  }
 
   function rotate(time) {
     const elapsed = previousTime ? Math.min(time - previousTime, 50) : 0;
     previousTime = time;
-    // Keep a fractional position: reading rounded scrollLeft each frame causes uneven motion.
+    // Transforms retain subpixel movement; scrollLeft can round each frame into visible steps.
     position = (position + elapsed * 0.034) % loopDistance;
-    viewport.scrollLeft = position;
+    paintPosition();
     frame = requestAnimationFrame(rotate);
   }
 
@@ -57,18 +74,22 @@ export function mountCarousel(carousel) {
       inView &&
       loopDistance > 0 &&
       !paused &&
+      !interacting &&
       !mouseOver &&
       !document.hidden &&
       !welcome?.open &&
-      !viewport.matches(':focus-within');
+      !viewport.matches(':focus-visible') &&
+      !viewport.querySelector(':focus-visible');
 
     if (canPlay && !frame) {
-      position = viewport.scrollLeft;
+      position = viewport.scrollLeft % loopDistance;
+      viewport.scrollTo({ left: 0, behavior: 'instant' });
+      track.style.willChange = 'transform';
+      paintPosition();
       previousTime = 0;
       frame = requestAnimationFrame(rotate);
     } else if (!canPlay && frame) {
-      cancelAnimationFrame(frame);
-      frame = 0;
+      stopRotation();
     }
   }
 
@@ -78,7 +99,21 @@ export function mountCarousel(carousel) {
     updatePlayback();
   }
 
+  // Swipes and arrow clicks pause only while the user is moving through the cards.
+  // Keep this separate from the explicit Pause button, which must stay paused.
+  function pauseForInteraction() {
+    interacting = true;
+    clearTimeout(resumeTimer);
+    updatePlayback();
+    resumeTimer = setTimeout(() => {
+      if (touching) return;
+      interacting = false;
+      updatePlayback();
+    }, 900);
+  }
+
   function measureTrack() {
+    stopRotation();
     const visible = Number(getComputedStyle(viewport).getPropertyValue('--visible-cards'));
     const scrollable = cards.length > visible;
     const looping = scrollable && !reducedMotion.matches;
@@ -94,7 +129,6 @@ export function mountCarousel(carousel) {
     cardSpacing = cards[1].getBoundingClientRect().left - first;
     loopDistance = looping ? repeatedCards[0].getBoundingClientRect().left - first : 0;
     lastSlideIndex = looping ? cards.length - 1 : Math.max(0, cards.length - visible);
-    if (frame) position = viewport.scrollLeft;
     updatePlayback();
   }
 
@@ -105,8 +139,22 @@ export function mountCarousel(carousel) {
   function step(direction) {
     if (!lastSlideIndex) return;
 
-    setPaused(true);
-    const current = Math.round(viewport.scrollLeft / cardSpacing);
+    pauseForInteraction();
+    let current = Math.round(viewport.scrollLeft / cardSpacing);
+    if (loopDistance && current >= cards.length) {
+      current %= cards.length;
+      goTo(current);
+    }
+    if (loopDistance && current === 0 && direction < 0) {
+      // The repeated first card looks identical, so shift there before moving backwards.
+      goTo(cards.length);
+      requestAnimationFrame(() => goTo(cards.length - 1, 'smooth'));
+      return;
+    }
+    if (loopDistance && current === cards.length - 1 && direction > 0) {
+      goTo(cards.length, 'smooth');
+      return;
+    }
     const count = lastSlideIndex + 1;
     const next = (current + direction + count) % count;
     const wraps = current + direction !== next;
@@ -152,8 +200,26 @@ export function mountCarousel(carousel) {
     updatePlayback();
   });
   viewport.addEventListener('pointerdown', (event) => {
-    if (event.pointerType === 'touch' && loopDistance > 0) setPaused(true);
+    if (event.pointerType !== 'mouse') touching = true;
+    pauseForInteraction();
   });
+  function endTouch() {
+    if (!touching) return;
+    touching = false;
+    pauseForInteraction();
+  }
+  window.addEventListener('pointerup', endTouch);
+  window.addEventListener('pointercancel', endTouch);
+  viewport.addEventListener('scroll', () => {
+    if (interacting) pauseForInteraction();
+  });
+  viewport.addEventListener(
+    'wheel',
+    (event) => {
+      if (event.deltaX || event.shiftKey) pauseForInteraction();
+    },
+    { passive: true },
+  );
   viewport.addEventListener('focusin', updatePlayback);
   viewport.addEventListener('focusout', () => queueMicrotask(updatePlayback));
   document.addEventListener('visibilitychange', updatePlayback);
