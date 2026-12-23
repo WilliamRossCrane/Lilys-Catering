@@ -7,8 +7,9 @@ Lily’s Catering is a static site built with HTML, CSS and vanilla JavaScript. 
 ## Where to edit
 
 - Update dishes, dietary tags and photos in `src/data/menu.json`; `src/data/menu.js` adapts that content for templates. Home and Menu share this data. Keep dish IDs stable so menu links continue to work.
-- About page story text and its photo live in `src/data/about.json`. The Home introduction and business facts remain separate.
+- Home introduction, main photo and short story live in `src/data/home.json`; About story text and its photo live in `src/data/about.json`. Business facts, page headings, decorative Home story photos and layout remain code-maintained.
 - The branch-only Decap prototype lives in `src/editor/` and runs with `npm run editor`. It writes local files and rebuilds the preview; it must not be copied into `dist/`. Stop it before switching branches. Client authentication and remote publishing are not configured.
+- `npm run build:editor` prepares a separate `.editor-preview/` test deployment using Decap Turbo email login. It requires `EDITOR_TURBO_SITE_ID` and `EDITOR_PREVIEW_URL`; never deploy this output to the live site. Drafts and publishing target `feature/content-editor`. Account connection and online verification remain required.
 - Store original photos and fonts in `src/assets/`. Use relative published paths such as `assets/images/fruit-platters.jpg` in templates and the menu data.
 - Update brand details and acknowledgement wording in `src/data/site.js`.
 - Keep `site.url` set to the primary public HTTPS address. The build uses it for canonical URLs, `sitemap.xml` and `robots.txt`. Search descriptions live in the page registry and stay synchronised during panel navigation.

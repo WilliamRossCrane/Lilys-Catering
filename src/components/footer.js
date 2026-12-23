@@ -20,6 +20,7 @@ export function renderFooter(site, page, pages) {
 ${renderNavigation(pages, page)}
         </nav>
         <p class="footer-legal">© ${escapeHtml(site.copyrightYear)} ${escapeHtml(site.name)}</p>
+${site.staffLoginUrl ? `        <p class="footer-legal"><a href="${escapeHtml(site.staffLoginUrl)}">Staff login</a></p>` : ''}
         <section class="ack-panel" aria-labelledby="ack-title">
           <svg class="ack-mark" aria-hidden="true" width="44" height="44" viewBox="0 0 44 44" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="22" cy="22" r="6"/><path d="M22 4v6M22 34v6M4 22h6M34 22h6M9.3 9.3l4.2 4.2M30.5 30.5l4.2 4.2M9.3 34.7l4.2-4.2M30.5 13.5l4.2-4.2"/></svg>
           <div>

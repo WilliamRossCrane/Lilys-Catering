@@ -1,9 +1,9 @@
 import { renderCarousel } from '../components/carousel/render.js';
 import { escapeHtml } from '../html.js';
+import home from '../data/home.json' with { type: 'json' };
 
 export function renderHome({ site, menuCategories, renderImage }) {
   const brand = escapeHtml(site.name);
-  const ownerName = escapeHtml(site.ownerName);
 
   return `    <main>
       <section class="hero">
@@ -11,7 +11,7 @@ export function renderHome({ site, menuCategories, renderImage }) {
           <div class="hero-copy">
             <p class="eyebrow">Indigenous owned catering · Bundaberg</p>
             <h1 class="hero-title">Good food that brings <em class="hero-emphasis">people</em> together</h1>
-            <p class="hero-summary">Platters, sandwiches and scones for workplaces, families and community events around Bundaberg.</p>
+            <p class="hero-summary">${escapeHtml(home.introduction)}</p>
             <div class="hero-actions">
               <a href="quote.html" class="button button-light">Get a catering quote</a>
               <a href="menu.html" class="button button-outline-light">View the menu</a>
@@ -19,8 +19,7 @@ export function renderHome({ site, menuCategories, renderImage }) {
           </div>
           <div class="hero-media">
             ${renderImage({
-              src: 'assets/images/antipasto-box.jpg',
-              alt: 'An antipasto platter in a box with sliced cheese, cubed cheese, cured meats, green grapes, strawberries, carrot sticks, cucumber, dips and edible flowers',
+              ...home.photo,
               class: 'hero-photo',
               fetchpriority: 'high',
               sizes:
@@ -64,7 +63,7 @@ ${renderCarousel({ menuCategories, renderImage })}
           <div class="story-copy">
             <p class="eyebrow">Meet Hilary</p>
             <h2 id="about-title" class="section-title">Good food is about more than what’s on the plate</h2>
-            <p>${ownerName} is a proud Taribelang Bunda and Djakunda woman with 15 years of experience as a chef. She started ${brand} to bring people together, make them feel welcome and be part of special moments.</p>
+            <p>${escapeHtml(home.story)}</p>
             <p class="diet-note"><span><strong>Gluten free and vegan available.</strong> Just let us know when you ask for a quote.</span></p>
             <div class="story-actions">
               <a class="button" href="about.html">About ${brand}</a>

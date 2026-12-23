@@ -5,6 +5,17 @@ import about from '../src/data/about.json' with { type: 'json' };
 import { validateMenu } from '../scripts/build/validate-menu.js';
 import { validateAbout } from '../scripts/build/validate-about.js';
 import { assignDishIds, validateEditorPhoto } from '../src/editor/content.js';
+import home from '../src/data/home.json' with { type: 'json' };
+import { validateHome } from '../scripts/build/validate-home.js';
+
+test('Home requires its introduction, short story and an existing described photo', () => {
+  const photos = new Set([home.photo.src]);
+  assert.doesNotThrow(() => validateHome(home, photos));
+  assert.throws(() => validateHome({ ...home, story: '' }, photos));
+  assert.throws(() => validateHome({ ...home, introduction: '' }, photos));
+  assert.throws(() => validateHome({ ...home, photo: { ...home.photo, alt: '' } }, photos));
+  assert.throws(() => validateHome(home, new Set()));
+});
 
 const assets = new Set(
   content.categories

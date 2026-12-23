@@ -1,9 +1,43 @@
 ## Content editor prototype
 
+### Email login test build
+
+The email-login integration is prepared, but no account or online deployment is connected yet.
+The ordinary website build stays unchanged. The separate test build includes a **Staff login**
+footer link and uses drafts before publishing to `feature/content-editor`.
+
+1. Create a site in [Decap Turbo](https://decapcms.org/docs/turbo-getting-started/) and connect
+   only the `WilliamRossCrane/Lilys-Catering` repository. Set its branch to `feature/content-editor`
+   and config path to `src/editor/config.json`. Review the provider permissions and plan before connecting.
+2. Add the exact test website origin to Turbo’s allowed admin URLs. Set up client access using
+   invited email accounts; do not grant repository access to the client.
+3. In a **separate test hosting project**, set `EDITOR_TURBO_SITE_ID` to the public Turbo site UUID
+   and `EDITOR_PREVIEW_URL` to that project’s HTTPS origin. These values are not passwords.
+4. Build with `npm run build:editor` and publish `.editor-preview/`, using this experiment branch.
+   Do not change the production project’s build command or output directory.
+5. Verify sign-in, sign-out, denied access for an uninvited account, draft saving, and publishing
+   to the test branch. Connect branch/PR previews before promising draft website previews.
+
+The editor’s side preview shows draft content; **View preview** opens the last deployed test website.
+Publishing creates repository changes, not proof that a deployment succeeded. Keep the local-only
+dependency advisory review above the release gate; online authentication has not been end-to-end tested.
+
+### Local editing
+
+Choose **Home — text & main photo**, **Menu — dishes & photos**, or **About us — story & photo**
+at the top of the editor. Change the labelled text or use **Replace photo** beside it.
+Check the side preview, choose **Save changes → Confirm save**, then open the website preview.
+Wait for “Preview ready” and refresh that website tab. Local saves do not change the live site.
+
+Home exposes the welcome paragraph, main image and short Meet Hilary story. Menu exposes
+dishes and their photos. About exposes the longer story and its image. The editor does not
+expose layouts, colours, fonts, headings, navigation, business facts or form settings.
+Home content is stored in [home.json](src/data/home.json).
+
 On `feature/content-editor`, run `npm ci` (Node.js 22 or newer), then `npm run editor`.
 Open [the local editor](http://127.0.0.1:4174/editor/) and choose **Open editor** if prompted.
 
-Use the persistent **Edit menu** and **Edit About us** links to go straight to each form.
+Use the persistent **Home**, **Menu** and **About us** links to go straight to each form.
 The preview link follows the section you are editing. Unsaved changes trigger a leave warning.
 
 - **Menu:** edit an existing dish or use **Add dish** inside a category. Enter a name,
@@ -16,7 +50,7 @@ Content lives in [menu.json](src/data/menu.json) and [about.json](src/data/about
 The menu adapter in [menu.js](src/data/menu.js) preserves missing-photo placeholders.
 New dishes receive stable IDs automatically; existing IDs and categories are protected.
 Existing dishes cannot be removed through this prototype. About changes affect the
-About page; the short Home introduction and business facts remain separately maintained.
+About page; the short Home introduction is edited under Home and business facts remain code-maintained.
 
 The editor and local file server are **not included in the public build**. Saving does
 not commit, push or deploy. Stop the editor with Ctrl+C before switching branches;

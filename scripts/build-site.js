@@ -12,9 +12,13 @@ import { validateMenu } from './build/validate-menu.js';
 import { validateAbout } from './build/validate-about.js';
 import about from '../src/data/about.json' with { type: 'json' };
 import { escapeHtml } from '../src/html.js';
+import home from '../src/data/home.json' with { type: 'json' };
+import { validateHome } from './build/validate-home.js';
 
 const projectDirectory = fileURLToPath(new URL('../', import.meta.url));
-const outputDirectory = join(projectDirectory, 'dist');
+const editorPreview = process.argv.includes('--editor-preview');
+const outputDirectory = join(projectDirectory, editorPreview ? '.editor-preview' : 'dist');
+const renderSite = editorPreview ? { ...site, staffLoginUrl: 'editor/', noIndex: true } : site;
 const checkOnly = process.argv.includes('--check');
 const publicUrl = new URL(site.url);
 if (publicUrl.protocol !== 'https:' || publicUrl.search || publicUrl.hash) {
@@ -28,6 +32,7 @@ const publishedPages = pages.map((page) => ({
 const sourceAssets = await readDirectoryFiles(join(projectDirectory, 'src', 'assets'), 'assets');
 validateMenu(menuCategories, new Set(sourceAssets.map(([path]) => path)));
 validateAbout(about, new Set(sourceAssets.map(([path]) => path)));
+validateHome(home, new Set(sourceAssets.map(([path]) => path)));
 const { images: imageMetadataBySource, generated: generatedAssets } =
   await generateImages(sourceAssets);
 const renderImage = createImageRenderer(imageMetadataBySource);
@@ -52,7 +57,7 @@ for (const page of publishedPages) {
     page.path,
     Buffer.from(
       renderLayout({
-        site,
+        site: renderSite,
         page,
         pages,
         content: renderedPages

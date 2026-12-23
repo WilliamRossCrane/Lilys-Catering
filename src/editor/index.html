@@ -11,25 +11,39 @@
     <header class="editor-notice">
       <strong>Lily’s Catering · Website editor</strong>
       <nav aria-label="Edit website content">
+        <a href="/editor/?section=home#/collections/home/entries/home" data-editor-section="home"
+          >Home — text &amp; main photo</a
+        >
         <!-- Separate URLs preserve the browser's unsaved-change guard when switching forms. -->
         <a href="/editor/?section=menu#/collections/menu/entries/menu" data-editor-section="menu"
-          >Edit menu</a
+          >Menu — dishes &amp; photos</a
         >
         <a
           href="/editor/?section=about#/collections/about/entries/about"
           data-editor-section="about"
-          >Edit About us</a
+          >About us — story &amp; photo</a
         >
         <a id="website-preview" href="/menu.html" target="_blank" rel="noopener"
           >View Menu preview ↗</a
         >
       </nav>
-      <p id="editing-guidance"></p>
       <p>
+        <strong
+          >1. Choose a section above. 2. Change the text or replace a photo. 3. Check the preview
+          and save.</strong
+        >
+      </p>
+      <p>
+        Your changes only affect content. The website’s layout, colours and buttons stay the same.
+      </p>
+      <p id="editing-guidance"></p>
+      <p id="save-guidance">
         Finished editing? Choose <strong>Save changes → Confirm save</strong>, then open the
         preview.
       </p>
-      <small>Practice editor — saves stay on this computer. The live website is unchanged.</small>
+      <small id="editor-environment"
+        >Practice editor — saves stay on this computer. The live website is unchanged.</small
+      >
       <span id="build-status" role="status" aria-live="polite"></span>
     </header>
     <div id="nc-root"></div>

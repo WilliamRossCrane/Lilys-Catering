@@ -1,10 +1,25 @@
 import { assignDishIds, validateEditorPhoto } from './content.js';
 
-/* This interface is served only by the local editor server, never by the public build. */
+/* The editor runs locally or in a separate test build, never in the public dist/ output. */
 async function startEditor() {
   const response = await fetch('/editor/config.json');
   if (!response.ok) throw new Error('Could not load the menu editor configuration.');
   const config = await response.json();
+  const local = Boolean(config.local_backend);
+  if (!local) {
+    if (
+      config.backend.name !== 'turbo-github' ||
+      config.backend.branch !== 'feature/content-editor'
+    ) {
+      throw new Error(
+        'This editor must be connected to the test branch. Contact your website developer.',
+      );
+    }
+    document.querySelector('#save-guidance').textContent =
+      'Save a draft, check the preview, then publish to the test branch. Publishing does not update the live website.';
+    document.querySelector('#editor-environment').textContent =
+      'Test editor — sign in with your invited email account. Changes stay on the test branch.';
+  }
   window.CMS.registerLocale('en-local', {
     auth: { login: 'Open editor' },
     collection: { sidebar: { collections: 'Website pages' } },
@@ -17,10 +32,11 @@ async function startEditor() {
       },
       editorToolbar: {
         backCollection: 'Editing %{collectionLabel}',
-        publish: 'Save changes',
-        publishNow: 'Confirm save',
-        publishing: 'Saving…',
-        published: 'Saved locally',
+        publish: local ? 'Save changes' : 'Publish to test branch',
+        publishNow: local ? 'Confirm save' : 'Confirm publish to test branch',
+        publishing: local ? 'Saving…' : 'Publishing to test branch…',
+        published: local ? 'Saved locally' : 'Published to test branch',
+        save: local ? 'Save' : 'Save draft',
         deployButtonLabel: 'View preview',
       },
       editorWidgets: {
@@ -31,7 +47,10 @@ async function startEditor() {
         },
       },
     },
-    toast: { entryPublished: 'Saved locally', onFailToPublishEntry: 'Could not save: %{details}' },
+    toast: {
+      entryPublished: local ? 'Saved locally' : 'Published to test branch',
+      onFailToPublishEntry: 'Could not save: %{details}',
+    },
   });
   window.CMS.init({ config: { ...config, locale: 'en-local', load_config_file: false } });
   window.CMS.registerPreviewStyle('/css/site.css');
@@ -39,6 +58,21 @@ async function startEditor() {
     'body { padding: 24px; } .dish-grid { grid-template-columns: 1fr; }',
     { raw: true },
   );
+  window.CMS.registerPreviewTemplate('home', ({ entry, getAsset }) => {
+    const h = window.h;
+    const home = entry.get('data').toJS();
+    return h(
+      'article',
+      {},
+      h('h1', { className: 'section-title' }, 'Home'),
+      h('h2', {}, 'Welcome text'),
+      h('p', {}, home.introduction),
+      home.photo?.src &&
+        h('img', { src: getAsset(home.photo.src).toString(), alt: home.photo.alt || '' }),
+      h('h2', {}, 'Meet Hilary'),
+      h('p', {}, home.story),
+    );
+  });
   window.CMS.registerPreviewTemplate('menu', ({ entry, getAsset }) => {
     const h = window.h;
     const categories = entry.getIn(['data', 'categories'])?.toJS() || [];
@@ -107,7 +141,10 @@ async function startEditor() {
     handler: ({ entry }) => {
       let data = entry.get('data');
       if (!data.has('categories')) {
-        validateEditorPhoto(data.get('photo')?.toJS(), 'About us');
+        validateEditorPhoto(
+          data.get('photo')?.toJS(),
+          data.has('introduction') ? 'Home' : 'About us',
+        );
         return data;
       }
       const categories = assignDishIds(data.get('categories').toJS());
@@ -125,13 +162,27 @@ async function startEditor() {
   const preview = document.querySelector('#website-preview');
   const guidance = document.querySelector('#editing-guidance');
   function updateNavigation() {
-    const section = location.hash.includes('/collections/about') ? 'about' : 'menu';
-    preview.href = `/${section}.html`;
-    preview.textContent = `View ${section === 'about' ? 'About us' : 'Menu'} preview ↗`;
-    guidance.textContent =
-      section === 'about'
-        ? 'Update the About us story and photo. The Home introduction and business facts are separate.'
-        : 'Add or edit dishes below. These appear on Home, Menu and the quote form.';
+    const section = location.hash.match(/\/collections\/(home|menu|about)(?:\/|$)/)?.[1] || 'home';
+    const sections = {
+      home: {
+        label: 'Home',
+        path: 'index.html',
+        hint: 'Home: change the welcome paragraph, main photo or short Meet Hilary story. To change the moving menu cards, choose Menu above.',
+      },
+      menu: {
+        label: 'Menu',
+        path: 'menu.html',
+        hint: 'Menu: open Sandwiches, Platters or Baking, then choose a dish. To add one, select Add dish. Its name, description and photo appear on the website; its name is also added to the quote form.',
+      },
+      about: {
+        label: 'About us',
+        path: 'about.html',
+        hint: 'About us: edit the introduction, open a story paragraph, or replace the page photo. This does not change the shorter Home story.',
+      },
+    };
+    preview.href = `/${sections[section].path}`;
+    preview.textContent = `View ${sections[section].label} on website ↗`;
+    guidance.textContent = sections[section].hint;
     document.querySelectorAll('[data-editor-section]').forEach((link) => {
       if (link.dataset.editorSection === section) link.setAttribute('aria-current', 'page');
       else link.removeAttribute('aria-current');
@@ -148,8 +199,13 @@ async function startEditor() {
         'The editor is disconnected. Ask your website developer to restart it. Your entered text is still here.';
     }
   }
-  await updateBuildStatus();
-  setInterval(updateBuildStatus, 2000);
+  if (local) {
+    await updateBuildStatus();
+    setInterval(updateBuildStatus, 2000);
+  } else {
+    status.textContent =
+      'The side preview shows your edits. Website previews require a successful test deployment; saved drafts do not change the website.';
+  }
 }
 
 startEditor().catch((error) => {

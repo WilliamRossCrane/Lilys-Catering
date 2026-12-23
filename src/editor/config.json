@@ -12,6 +12,56 @@
   "display_url": "http://127.0.0.1:4174",
   "collections": [
     {
+      "name": "home",
+      "label": "Home",
+      "description": "Change the welcome text, main photo or short Meet Hilary story.",
+      "files": [
+        {
+          "name": "home",
+          "label": "Home text and main photo",
+          "file": "src/data/home.json",
+          "format": "json",
+          "preview_path": "index.html",
+          "fields": [
+            {
+              "name": "introduction",
+              "label": "1. Welcome text",
+              "widget": "text",
+              "hint": "The short paragraph beneath the large heading at the top of Home. Keep it to one or two sentences."
+            },
+            {
+              "name": "photo",
+              "label": "2. Main photo",
+              "widget": "object",
+              "fields": [
+                {
+                  "name": "src",
+                  "label": "Image",
+                  "widget": "image",
+                  "choose_url": false,
+                  "allow_multiple": false,
+                  "hint": "Choose or upload a JPG or PNG photo."
+                },
+                {
+                  "name": "alt",
+                  "label": "Describe this photo",
+                  "widget": "string",
+                  "hint": "Helps people who cannot see the photo. For example: Fresh fruit platter with melon and berries."
+                }
+              ],
+              "hint": "The large photo at the top of Home. Choose Replace photo, upload a JPG or PNG, then select it."
+            },
+            {
+              "name": "story",
+              "label": "3. Meet Hilary — short story",
+              "widget": "text",
+              "hint": "The paragraph beside the food photos further down Home. The longer About us story is edited separately."
+            }
+          ]
+        }
+      ]
+    },
+    {
       "name": "menu",
       "label": "Menu",
       "description": "Edit dishes or add a new one. Save locally to update the website preview.",
@@ -183,7 +233,8 @@
           ],
           "preview_path": "about.html"
         }
-      ]
+      ],
+      "description": "Change the introduction, longer story or photo on the About us page."
     }
   ]
 }

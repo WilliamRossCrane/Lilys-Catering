@@ -10,6 +10,7 @@ export function renderLayout({ site, page, pages, content }) {
   <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
+${site.noIndex ? '    <meta name="robots" content="noindex, nofollow">' : ''}
     <title>${escapeHtml(page.title)}</title>
     <meta name="description" content="${escapeHtml(page.description)}">
     <link rel="canonical" href="${escapeHtml(page.canonicalUrl)}">
