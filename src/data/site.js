@@ -1,4 +1,6 @@
 export const site = {
+  // Update when the primary public domain changes; never derive this from a preview URL.
+  url: 'https://lilys-catering.vercel.app/',
   name: 'Lily’s Catering',
   ownerName: 'Hilary Wuruki',
   location: 'Bundaberg, Queensland',

@@ -10,6 +10,7 @@ import { renderQuote } from './quote.js';
  * @property {string} bodyClass Page-specific styling hook.
  * @property {string} navLabel Label shared by header and footer navigation.
  * @property {string} title Browser document title.
+ * @property {string} description Search description, separate from visible page copy.
  * @property {function(Object): string} render Receives site data, menu data and renderImage.
  */
 
@@ -20,6 +21,8 @@ export const pages = [
     bodyClass: 'home-page',
     navLabel: 'Home',
     title: `${site.name} | Bundaberg`,
+    description:
+      'Lily’s Catering provides Indigenous-owned catering in Bundaberg, with platters, sandwiches and scones for workplaces, celebrations and family events.',
     render: renderHome,
   },
   {
@@ -27,6 +30,8 @@ export const pages = [
     bodyClass: 'menu-page',
     navLabel: 'Menu',
     title: `Menu | ${site.name}`,
+    description:
+      'Explore Lily’s Catering menu: gourmet sandwiches, antipasto, fruit and sweet platters, and fresh scones for events in Bundaberg.',
     render: renderMenu,
   },
   {
@@ -34,6 +39,8 @@ export const pages = [
     bodyClass: 'about-page',
     navLabel: 'About',
     title: `About ${site.name} | Bundaberg`,
+    description:
+      'Meet Hilary Wuruki, the chef behind Lily’s Catering, a 100% Indigenous-owned catering business in Bundaberg with 15 years of chef experience.',
     render: renderAbout,
   },
   {
@@ -41,6 +48,8 @@ export const pages = [
     bodyClass: 'quote-page',
     navLabel: 'Get a quote',
     title: `Get a catering quote | ${site.name}`,
+    description:
+      'Request a quote from Lily’s Catering for your Bundaberg event. Share your event date, guest numbers, menu preferences and dietary requirements.',
     render: renderQuote,
   },
 ];
